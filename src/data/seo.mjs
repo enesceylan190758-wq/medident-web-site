@@ -355,6 +355,16 @@ export function resolveHreflangPaths(lang, pathNoLang) {
   return { [lang]: withSlash };
 }
 
+/**
+ * x-default dili — bir hreflang kümesindeki TÜM sayfalarda aynı olmalı.
+ * Öncelik: TR → EN → DE → FR → sayfanın kendi dili. (Eskiden TR yoksa "sayfanın kendi dili"
+ * seçiliyordu; DE/EN/IT kümesinde her sayfa farklı x-default veriyordu.)
+ */
+export function xDefaultLangFor(map, lang) {
+  for (const l of ["tr", "en", "de", "fr"]) if (map[l]) return l;
+  return lang;
+}
+
 export function absFromPath(lang, pathNoLang) {
   const p = (pathNoLang || "").replace(/^\/+/, "");
   const base = langPrefix[lang] || "";

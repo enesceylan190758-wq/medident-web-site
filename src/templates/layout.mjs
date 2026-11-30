@@ -1,8 +1,8 @@
 // Base layout: <head> (SEO + tracking), header, footer, floating widgets.
-import { site, langPrefix, htmlLang, ogLocale } from "../data/site.mjs";
+import { site, langPrefix, htmlLang, ogLocale, partialLangs } from "../data/site.mjs";
 import { i18n } from "../data/i18n.mjs";
 import { services } from "../data/content.mjs";
-import { resolveHreflangPaths, hoursLocalized } from "../data/seo.mjs";
+import { resolveHreflangPaths, hoursLocalized, xDefaultLangFor } from "../data/seo.mjs";
 import { rtlLangs, L } from "../data/locale.mjs";
 import { icons } from "./icons.mjs";
 
@@ -38,9 +38,8 @@ function head({ lang, title, description, path, image, jsonld = [], ogType = "we
   const alts = Object.entries(hreflangMap)
     .map(([l, p]) => `<link rel="alternate" hreflang="${htmlLang[l]}" href="${absUrl(l, p)}">`)
     .join("\n    ");
-  const xDefaultHref = hreflangMap[site.defaultLang]
-    ? absUrl(site.defaultLang, hreflangMap[site.defaultLang])
-    : absUrl(lang, hreflangMap[lang] || path);
+  const xDefLang = xDefaultLangFor(hreflangMap, lang);
+  const xDefaultHref = absUrl(xDefLang, hreflangMap[xDefLang] || path);
   const ogLocales = site.languages
     .filter((l) => l !== lang)
     .map((l) => `<meta property="og:locale:alternate" content="${ogLocale[l]}">`)
@@ -136,6 +135,10 @@ function langSwitch(lang, path) {
       }
       return `<a href="${url(l, map[l] || path)}" class="${l === lang ? "is-active" : ""}" hreflang="${htmlLang[l]}">${l.toUpperCase()}</a>`;
     })
+    .join("")}${partialLangs
+    // Kısmi diller (IT) yalnız karşılık sayfası olan kümelerde görünür — yetim kalmasın.
+    .filter((l) => map[l] && Object.keys(map).length > 1)
+    .map((l) => `<a href="${url(l, map[l])}" class="${l === lang ? "is-active" : ""}" hreflang="${htmlLang[l]}">${l.toUpperCase()}</a>`)
     .join("")}</div>`;
 }
 

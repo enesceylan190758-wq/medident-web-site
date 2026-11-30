@@ -10,6 +10,7 @@ import { intlImplantPage } from "./src/templates/pages.mjs";
 import { services, doctors, legacyBlog } from "./src/data/content.mjs";
 import {
   resolveHreflangPaths,
+  xDefaultLangFor,
   unemittedBlogPaths,
   sitemapPriority,
   sitemapChangefreq,
@@ -270,9 +271,9 @@ function writeSitemap() {
             `    <xhtml:link rel="alternate" hreflang="${htmlLang[l]}" href="${absUrl(l, pathNoLang)}"/>`
         )
         .join("\n");
-      // x-default: TR karşılığı varsa o, yoksa sayfanın kendi dili (layout.mjs ile aynı kural).
-      // Eskiden TR öneki ile yazılıyordu → /preise/ gibi var olmayan adresler çıkıyordu.
-      const xDefaultHref = map.tr ? absUrl("tr", map.tr) : absUrl(p.lang, map[p.lang] || p.path);
+      // x-default: kümedeki tüm sayfalarda aynı (TR → EN → DE → FR → kendi dili; layout.mjs ile aynı kural).
+      const xDefLang = xDefaultLangFor(map, p.lang);
+      const xDefaultHref = absUrl(xDefLang, map[xDefLang] || p.path);
       return `  <url>
     <loc>${p.loc}</loc>
     <lastmod>${today}</lastmod>
