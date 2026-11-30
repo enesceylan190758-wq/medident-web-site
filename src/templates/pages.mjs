@@ -18,6 +18,9 @@ import { contactSection, priceCalcSection, brandsSection, xraySection } from "./
 
 const src = (file) => asset(`/assets/img/${file}`);
 const crumbHome = (lang) => ({ name: i18n[lang].breadcrumbHome, href: url(lang, ""), url: site.domain + url(lang, "") });
+// Kısmi dillerde (IT) /it/ ana sayfası yok (404) → indexlenen IT sayfasında "Home" EN ana sayfasına gider (logo ile aynı).
+// Yalnız indexlenen IT SEO sayfasında (intlSeoPage) kullanılır; noindex reklam sayfalarına dokunulmaz.
+const crumbHomeIndexed = (lang) => (site.languages.includes(lang) ? crumbHome(lang) : { ...crumbHome(lang), href: url("en", ""), url: site.domain + url("en", "") });
 
 const faqHeading = { tr: "Sık sorulan sorular", en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة", ru: "Частые вопросы" };
 const keyPointsHeading = { tr: "Öne çıkan noktalar", en: "Key points", de: "Wichtige Punkte", ar: "أبرز النقاط", ru: "Ключевые моменты" };
@@ -2070,7 +2073,7 @@ export function intlImplantPage(lang, key) {
   const t = i18n[lang];
   const p = t[key];
   const slug = p.slug;
-  const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const crumbs = [key === "intlSeoPage" ? crumbHomeIndexed(lang) : crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
   const wa = waHref(p.waMessage);
   const table = `<div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);">
     <table style="width:100%;border-collapse:collapse;font-size:15px;">
