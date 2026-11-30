@@ -45,6 +45,16 @@ function turkeyTeethRelated(lang, selfPath = "") {
   </div></section>`;
 }
 
+/** TR iç link: gurbetçi seyahat sayfası (`istanbulda-implant-ve-zirkonyum/`) yetim kalmasın —
+ *  TR implant / zirkonyum / Almanya blog yazılarından bağlantı. */
+const GURBETCI_SAYFASI = "istanbulda-implant-ve-zirkonyum/";
+function gurbetciRelated(lang, slug = "") {
+  if (lang !== "tr" || !/implant|zirkon|almanya/i.test(slug)) return "";
+  return `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">Almanya'dan veya Avrupa'dan mı geliyorsunuz? Seyahat planı ve pakete dahil olanlar için: <a href="${url("tr", GURBETCI_SAYFASI)}" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Almanya'dan İstanbul'a implant ve zirkonyum</a>.</p>
+  </div></section>`;
+}
+
 /** Visible "medically reviewed by …" block with confirmed doctor name + title. */
 function reviewedByBlock(lang) {
   if (!reviewingDoctor) return "";
@@ -586,6 +596,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
     </article>
   </div></section>
   ${turkeyTeethRelated(lang)}
+  ${gurbetciRelated(lang, article.slug)}
   ${contactSection(lang)}`;
   const ogImage = article.coverImage ? site.domain + asset(`/assets/img/${article.coverImage}`) : undefined;
   const jsonld = [
