@@ -435,7 +435,7 @@ export function servicePage(lang, service, article = null) {
         ${ticari ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${ticari}</p>` : ""}
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
           <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
-          <a href="${waHref()}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
+          <a href="${waHref(null, lang)}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
         </div>
       </article>
     </div>
@@ -537,7 +537,7 @@ export function doctorPage(lang, doctor) {
         <p>${L(doctor.bio, lang)}</p>
         <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
           <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
-          <a href="${waHref()}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
+          <a href="${waHref(null, lang)}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
         </div>
       </div>
     </div>
@@ -620,7 +620,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
       ${svc || maliyet ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${svc ? `<a class="btn btn-ghost" href="${url(lang, "hizmetler/" + svc.slug + "/")}">${L(svc.titles, lang)} ${icons.arrowSm}</a>` : ""}${maliyet}</p>` : ""}
       <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
         <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
-        <a href="${waHref()}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
+        <a href="${waHref(null, lang)}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
       </div>
     </article>
   </div></section>
