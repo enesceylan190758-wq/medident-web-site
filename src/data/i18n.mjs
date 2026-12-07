@@ -1208,6 +1208,16 @@ export const i18n = {
       tableTitle: "Vollständige Preisliste",
       tableTreatment: "Behandlung",
       tablePrice: "Preis",
+      quickAnswerTitle: "Kurz gesagt: Was kostet Zahnbehandlung in Istanbul?",
+      quickAnswer: [
+        { label: "Zahnimplantat", value: "Ab 400 € pro Implantat (Straumann, Osstem oder Neodent, je nach Marke und Fall)." },
+        { label: "All-on-4 / Vollversorgung", value: "Ab 3.450 € pro Kiefer, ab 6.900 € für beide Kiefer (10–12 Implantate)." },
+        { label: "Zirkonkrone", value: "Ab 200 € pro Zahn (siehe Preisliste unten für Mengenstaffeln)." },
+        { label: "Reisen & Aufenthalt", value: "Bei größeren Behandlungen (ab 8 Zähnen/Implantaten, Vollversorgung) sind Hotel und Flughafentransfer inbegriffen." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "Implantologie-Spezialist",
+      reviewedAt: "2026-12-07",
       faqTitle: "Häufige Fragen zu Zahnbehandlung-Preisen in der Türkei",
       faqs: [
         {
