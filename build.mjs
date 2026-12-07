@@ -17,6 +17,7 @@ import {
   sitemapChangefreq,
   htmlLang,
 } from "./src/data/seo.mjs";
+import { videosFor } from "./src/data/videos.mjs";
 import { layout, url, absUrl } from "./src/templates/layout.mjs";
 import { homePage } from "./src/templates/home.mjs";
 import {
@@ -296,18 +297,26 @@ function writeSitemap() {
       // x-default: kümedeki tüm sayfalarda aynı (TR → EN → DE → FR → kendi dili; layout.mjs ile aynı kural).
       const xDefLang = xDefaultLangFor(map, p.lang);
       const xDefaultHref = absUrl(xDefLang, map[xDefLang] || p.path);
+      const xml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const video = videosFor(p.lang, p.path)
+        .map(
+          (v) => `
+    <video:video><video:thumbnail_loc>${xml(v.poster)}</video:thumbnail_loc><video:title>${xml(v.title)}</video:title><video:description>${xml(v.description)}</video:description><video:content_loc>${xml(v.src)}</video:content_loc><video:duration>${v.seconds}</video:duration><video:publication_date>${v.uploadDate}</video:publication_date></video:video>`
+        )
+        .join("");
       return `  <url>
     <loc>${p.loc}</loc>${p.lastmod ? `\n    <lastmod>${p.lastmod}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${xhtml}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultHref}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefaultHref}"/>${video}
   </url>`;
     })
     .join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${urls}
 </urlset>
 `;

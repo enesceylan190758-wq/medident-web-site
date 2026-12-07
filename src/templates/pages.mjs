@@ -22,6 +22,32 @@ const crumbHome = (lang) => ({ name: i18n[lang].breadcrumbHome, href: url(lang, 
 // Yalnız indexlenen IT SEO sayfasında (intlSeoPage) kullanılır; noindex reklam sayfalarına dokunulmaz.
 const crumbHomeIndexed = (lang) => (site.languages.includes(lang) ? crumbHome(lang) : { ...crumbHome(lang), href: url("en", ""), url: site.domain + url("en", "") });
 
+import { videosFor } from "../data/videos.mjs";
+
+/** Sayfaya atanmış videolar: oynatılana kadar video indirilmez (preload none), altında "Videonun metni". */
+const videoBlocks = (lang, path) =>
+  videosFor(lang, path)
+    .map(
+      (v) => `<section style="margin:32px 0;"><h2 style="font-size:22px;margin:0 0 14px;">${v.title}</h2>
+    <video controls playsinline preload="none" poster="${v.poster}" width="1080" height="1920" style="width:100%;max-width:320px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;" aria-label="${v.title}"><source src="${v.src}" type="video/mp4"></video>
+    <h3 style="font-size:17px;margin:16px 0 6px;">Videonun metni</h3><p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;">${v.transcript}</p></section>`
+    )
+    .join("");
+const videoSchemas = (lang, path) =>
+  videosFor(lang, path).map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: v.poster,
+    contentUrl: v.src,
+    uploadDate: v.uploadDate,
+    duration: `PT${v.seconds}S`,
+    transcript: v.transcript,
+    inLanguage: langBCP47[lang],
+    publisher: { "@id": site.domain + "/#organization" },
+  }));
+
 const faqHeading = { tr: "Sık sorulan sorular", en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة", ru: "Частые вопросы" };
 const keyPointsHeading = { tr: "Öne çıkan noktalar", en: "Key points", de: "Wichtige Punkte", ar: "أبرز النقاط", ru: "Ключевые моменты" };
 const reviewedByLabel = {
@@ -627,6 +653,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
   <section class="section" style="padding-top:clamp(30px,4vw,48px);"><div class="container" style="max-width:820px;">
     ${reviewLine}
     <article class="prose">${html}
+      ${videoBlocks(lang, "blog/" + article.slug + "/")}
       ${svc || maliyet ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${svc ? `<a class="btn btn-ghost" href="${url(lang, "hizmetler/" + svc.slug + "/")}">${L(svc.titles, lang)} ${icons.arrowSm}</a>` : ""}${maliyet}</p>` : ""}
       <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
         <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
@@ -655,6 +682,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
       publisher: { "@id": site.domain + "/#organization" },
       mainEntityOfPage: site.domain + url(lang, "blog/" + article.slug + "/"),
     },
+    ...videoSchemas(lang, "blog/" + article.slug + "/"),
     ...(article.faq?.length ? [faqSchema(article.faq)] : []),
     breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
   ];
@@ -2013,6 +2041,7 @@ export function allOn4PricePageTr() {
     <h2 style="font-size:22px;margin:0 0 14px;">${p.factsTitle}</h2>
     <div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);"><table style="width:100%;border-collapse:collapse;font-size:15px;"><tbody>${facts}</tbody></table></div>
     ${sections}
+    ${videoBlocks(lang, slug)}
   </div></section>
   <section class="section section-alt"><div class="container" style="max-width:960px;">
     <h2 style="font-size:22px;margin:0 0 18px;">${p.tripTitle}</h2>
@@ -2054,6 +2083,7 @@ export function allOn4PricePageTr() {
         mainEntityOfPage: pageUrl,
         url: pageUrl,
       },
+      ...videoSchemas(lang, slug),
       faqSchema(p.faqs),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
     ],
