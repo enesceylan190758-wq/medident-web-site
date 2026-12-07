@@ -89,6 +89,19 @@ export const i18n = {
     contactEyebrow: "Ücretsiz Konsültasyon",
     contactTitle: "Yeni gülüşünüz bir mesaj uzağınızda",
     contactLead: "Formu doldurun ya da doğrudan WhatsApp’tan yazın. Dişlerinizin fotoğrafını paylaşın; 24 saat içinde ücretsiz ön değerlendirme ve kişiye özel teklifinizi hazırlayalım.",
+    contactDistrictsTitle: "İstanbul’un her ilçesinden hasta kabul ediyoruz",
+    contactDistrictsLead: "Kliniğimiz Üsküdar Acıbadem’de; Kadıköy, Ataşehir, Maltepe, Kartal, Pendik, Ümraniye ve Beşiktaş gibi ilçelerden gelen hastalarımıza randevu veriyoruz. Yoğun trafik saatlerinde ulaşım kolaylığı için randevunuzu önceden planlamanızı öneririz; şehir dışından geliyorsanız otel ve transfer konusunda da size yol gösteririz.",
+    contactDistricts: ["Kadıköy", "Ataşehir", "Maltepe", "Kartal", "Pendik", "Ümraniye", "Beşiktaş", "Şişli"],
+    contactFaqs: [
+      {
+        q: "Kartal, Maltepe veya Pendik’ten MediDent İstanbul’a nasıl ulaşabilirim?",
+        a: "Kliniğimiz Üsküdar Acıbadem’de yer alır; Anadolu yakasının güneyinden (Kartal, Maltepe, Pendik) gelen hastalarımız genelde sahil yolu veya D-100 üzerinden 30-50 dakika içinde ulaşıyor. Randevunuzu netleştirirken trafik durumuna göre size en uygun saati öneririz.",
+      },
+      {
+        q: "Hangi ilçelerden hasta kabul ediyorsunuz?",
+        a: "İstanbul’un her ilçesinden ve yurt dışından hasta kabul ediyoruz. Kadıköy, Ataşehir, Maltepe, Kartal, Pendik, Ümraniye ve Beşiktaş çevresinden sık randevu alıyoruz.",
+      },
+    ],
     formTitle: "Ücretsiz teklif isteyin",
     formLead: "Size 24 saat içinde dönüş yapalım.",
     quoteFormPrompt: "Lütfen bilgilerinizi aşağıya giriniz, size yardımcı olalım",
