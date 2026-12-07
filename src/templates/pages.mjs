@@ -309,8 +309,14 @@ function landingDoctorCard(lang) {
 }
 
 
-/** Article schema for a commercial landing page — Organization author + confirmed reviewing doctor. */
-function landingArticleSchema({ lang, pageUrl, headline, description, image, publishedAt, updatedAt }) {
+/**
+ * Article schema for a commercial landing page — Organization author + reviewing
+ * doctor. `reviewer` (optional) overrides the global `reviewingDoctor` with a
+ * plain {name, title} pair for pages that have their own confirmed-real
+ * reviewer (e.g. i18n `p.reviewerName`/`p.reviewerTitle`) but no full
+ * `doctors` profile entry — no profile URL is claimed in that case.
+ */
+function landingArticleSchema({ lang, pageUrl, headline, description, image, publishedAt, updatedAt, reviewer }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -325,7 +331,14 @@ function landingArticleSchema({ lang, pageUrl, headline, description, image, pub
     mainEntityOfPage: pageUrl,
     url: pageUrl,
   };
-  if (reviewingDoctor) {
+  if (reviewer && reviewer.name) {
+    schema.reviewedBy = {
+      "@type": "Person",
+      name: reviewer.name,
+      ...(reviewer.title ? { jobTitle: reviewer.title } : {}),
+      worksFor: { "@id": site.domain + "/#organization" },
+    };
+  } else if (reviewingDoctor) {
     const title = (reviewingDoctor.titles && (reviewingDoctor.titles[lang] || reviewingDoctor.titles.en)) || "";
     schema.reviewedBy = {
       "@type": "Person",
@@ -1049,8 +1062,30 @@ export function implantsCostPage(lang) {
   const updatedAt = "2026-09-11";
   const pageUrl = site.domain + url(lang, slug);
 
+  // GEO alıntılanabilir kısa cevap bloğu — gerçek fiyat/geliş verisiyle,
+  // sadece i18n'de p.quickAnswer tanımlıysa render edilir.
+  const quickAnswerSection = p.quickAnswer
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <div data-reveal style="border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);padding:22px 24px;">
+      <h2 style="font-size:19px;margin:0 0 14px;">${p.quickAnswerTitle}</h2>
+      <dl style="margin:0;display:grid;gap:12px;">
+        ${p.quickAnswer
+          .map(
+            (qa) => `<div><dt style="font-weight:700;font-size:14px;color:var(--gold);margin:0 0 2px;">${qa.label}</dt><dd style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft);">${qa.value}</dd></div>`
+          )
+          .join("")}
+      </dl>
+    </div>
+  </div></section>`
+    : "";
+
+  const reviewLine = p.reviewerName
+    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:12px 0 0;max-width:820px;">${lang === "de" ? "Inhalt geprüft von" : "Reviewed by"}: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · ${lang === "de" ? "Aktualisiert" : "Updated"}: ${p.reviewedAt}` : ""}</p>`
+    : "";
+
   const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs)}
   ${landingCtaBand(lang)}
+  ${quickAnswerSection}
   <section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
     ${landingDoctorCard(lang)}
     <h2 style="font-size:22px;margin:0 0 14px;">${p.introTitle}</h2>
@@ -1058,6 +1093,7 @@ export function implantsCostPage(lang) {
     <h2 style="font-size:24px;margin:0 0 20px;">${p.tableTitle}</h2>
     ${priceTable}
     <p style="font-size:13px;color:var(--muted-2);margin:16px 0 0;">${p.priceNote}</p>
+    ${reviewLine}
   </div></section>
   ${landingBaSection(lang)}
   ${landingCasesStrip(lang, ["aug-17-2.jpg", "sep-27-3.jpg", "jun-8-3.jpg"])}
@@ -1101,6 +1137,7 @@ export function implantsCostPage(lang) {
         description: p.lead,
         publishedAt,
         updatedAt,
+        reviewer: p.reviewerName ? { name: p.reviewerName, title: p.reviewerTitle } : undefined,
       }),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
     ],
