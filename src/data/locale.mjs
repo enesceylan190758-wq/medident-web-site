@@ -46,13 +46,13 @@ export const uiBits = {
   homeTitle: {
     tr: "Gülüş Tasarımı & Estetik Diş Hekimliği",
     en: "Smile Design & Aesthetic Dentistry",
-    de: "Zahnarzt Istanbul — Smile Design & Ästhetische Zahnmedizin",
+    de: "Zahnklinik Istanbul — Zahnimplantate, Veneers & Smile Design",
     fr: "Design du sourire & dentisterie esthétique",
     ar: "تصميم الابتسامة وطب الأسنان التجميلي",
     ru: "Дизайн улыбки и эстетическая стоматология",
   },
   homeDescription: {
-    de: "Zahnarzt Istanbul: Smile Design, Veneers, Implantate und Bonding bei MediDent in Üsküdar. Deutschsprachige Koordination, klarer Plan nach Befund.",
+    de: "Zahnklinik Istanbul (Üsküdar): Zahnimplantate ab 400 €, Zirkonkronen, All-on-4 und Smile Design. Deutschsprachige Koordination, klarer Kostenvoranschlag nach Befund.",
   },
   notSure: {
     tr: "Henüz emin değilim",
