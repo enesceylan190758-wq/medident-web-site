@@ -100,7 +100,10 @@
     "publishedAt": "2026-07-29",
     "source": "seo-geo-plan-phase",
     "coverImage": "blog/blog-06-gulush.jpg",
-    "author": "MediDent Istanbul Clinical Team"
+    "author": "MediDent Istanbul Clinical Team",
+    "reviewer": "Dt. Feyzanur Gül Köker",
+    "reviewedAt": "2026-11-23",
+    "updatedAt": "2026-11-23"
   },
   {
     "lang": "tr",
@@ -203,7 +206,10 @@
     "publishedAt": "2026-07-29",
     "source": "seo-geo-plan-phase",
     "coverImage": "blog/blog-06-gulush.jpg",
-    "author": "MediDent Istanbul Clinical Team"
+    "author": "MediDent Istanbul Clinical Team",
+    "reviewer": "Dt. Feyzanur Gül Köker",
+    "reviewedAt": "2026-11-23",
+    "updatedAt": "2026-11-23"
   },
   {
     "lang": "tr",
@@ -832,7 +838,11 @@
       }
     ],
     "publishedAt": "2026-07-23",
-    "source": "topic-pack-visual"
+    "source": "topic-pack-visual",
+    "reviewer": "Dt. Feyzanur Gül Köker",
+    "reviewedAt": "2026-11-23",
+    "author": "Dt. Feyzanur Gül Köker",
+    "updatedAt": "2026-11-23"
   },
   {
     "lang": "tr",
@@ -2377,7 +2387,11 @@
       }
     ],
     "source": "seo-ende-expand",
-    "publishedAt": "2026-07-23"
+    "publishedAt": "2026-07-23",
+    "reviewer": "Dt. Feyzanur Gül Köker",
+    "reviewedAt": "2026-11-23",
+    "author": "Dt. Feyzanur Gül Köker",
+    "updatedAt": "2026-11-23"
   },
   {
     "lang": "en",
@@ -2623,7 +2637,11 @@
       }
     ],
     "source": "seo-ende-expand",
-    "publishedAt": "2026-07-23"
+    "publishedAt": "2026-07-23",
+    "reviewer": "Dt. Feyzanur Gül Köker",
+    "reviewedAt": "2026-11-23",
+    "author": "Dt. Feyzanur Gül Köker",
+    "updatedAt": "2026-11-23"
   },
   {
     "lang": "de",

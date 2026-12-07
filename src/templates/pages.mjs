@@ -18,6 +18,9 @@ import { contactSection, priceCalcSection, brandsSection, xraySection } from "./
 
 const src = (file) => asset(`/assets/img/${file}`);
 const crumbHome = (lang) => ({ name: i18n[lang].breadcrumbHome, href: url(lang, ""), url: site.domain + url(lang, "") });
+// Kısmi dillerde (IT) /it/ ana sayfası yok (404) → indexlenen IT sayfasında "Home" EN ana sayfasına gider (logo ile aynı).
+// Yalnız indexlenen IT SEO sayfasında (intlSeoPage) kullanılır; noindex reklam sayfalarına dokunulmaz.
+const crumbHomeIndexed = (lang) => (site.languages.includes(lang) ? crumbHome(lang) : { ...crumbHome(lang), href: url("en", ""), url: site.domain + url("en", "") });
 
 const faqHeading = { tr: "Sık sorulan sorular", en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة", ru: "Частые вопросы" };
 const keyPointsHeading = { tr: "Öne çıkan noktalar", en: "Key points", de: "Wichtige Punkte", ar: "أبرز النقاط", ru: "Ключевые моменты" };
@@ -32,6 +35,48 @@ const reviewedByLabel = {
 
 /** Clinic-confirmed reviewing doctor for commercial DE/EN landings (filled 2026-09-11). */
 const reviewingDoctor = doctors.find((d) => d.slug === "dr-ahmet-celik");
+
+/** EN iç link: "turkey teeth" rehberine (turkish teeth / turkey teeth aramaları) diğer EN sayfalardan bağlantı. */
+const TURKEY_TEETH_GUIDE = "geo/turkey-teeth-what-they-are-and-how-to-avoid-problems/";
+function turkeyTeethRelated(lang, selfPath = "") {
+  if (lang !== "en" || selfPath === TURKEY_TEETH_GUIDE) return "";
+  return `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">Planning treatment abroad? Read our guide <a href="${url("en", TURKEY_TEETH_GUIDE)}" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Turkey teeth: what they are and how to avoid problems</a> before you book.</p>
+  </div></section>`;
+}
+
+/** İç link: hizmet sayfaları ve ilgili blog yazıları → aynı dildeki ticari sayfalar.
+ *  Etiket = hedef sayfanın i18n eyebrow/H1'i (yeni metin yok). Dilde sayfa yoksa bağlantı çıkmaz. */
+const TICARI_SAYFALAR = {
+  fiyat: { key: "pricesPage", de: "preise/", en: "turkey-teeth-price/", fr: "prix-implants-dentaires-turquie/" },
+  implant: { key: "implantsCostPage", de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/" },
+  allon4: { key: "allOn4Page", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/" },
+  hollywood: { key: "hollywoodPage", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" },
+  veneers: { key: "veneersPage", etiket: "eyebrow", de: "porzellan-veneers-istanbul/", en: "veneers-turkey/" },
+  bonding: { key: "bondingPage", etiket: "eyebrow", de: "composite-bonding-tuerkei/", en: "composite-bonding-turkey/", fr: "composite-bonding-turquie/" },
+};
+const HIZMET_TICARI = {
+  "implantoloji-implant-tedavisi": ["implant", "allon4", "fiyat"],
+  "estetik-dis-hekimligi": ["hollywood", "veneers", "bonding", "fiyat"],
+  protezler: ["allon4", "fiyat"],
+};
+function ticariLinkler(lang, anahtarlar = []) {
+  return anahtarlar
+    .map((k) => TICARI_SAYFALAR[k])
+    .filter((s) => s[lang] && i18n[lang][s.key]?.h1)
+    .map((s) => `<a class="btn btn-ghost" href="${url(lang, s[lang])}">${i18n[lang][s.key][s.etiket || "h1"]} ${icons.arrowSm}</a>`)
+    .join("");
+}
+
+/** TR iç link: gurbetçi seyahat sayfası (`istanbulda-implant-ve-zirkonyum/`) yetim kalmasın —
+ *  TR implant / zirkonyum / Almanya blog yazılarından bağlantı. */
+const GURBETCI_SAYFASI = "istanbulda-implant-ve-zirkonyum/";
+function gurbetciRelated(lang, slug = "") {
+  if (lang !== "tr" || !/implant|zirkon|almanya/i.test(slug)) return "";
+  return `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">Almanya'dan veya Avrupa'dan mı geliyorsunuz? Seyahat planı ve pakete dahil olanlar için: <a href="${url("tr", GURBETCI_SAYFASI)}" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Almanya'dan İstanbul'a implant ve zirkonyum</a>.</p>
+  </div></section>`;
+}
 
 /** Visible "medically reviewed by …" block with confirmed doctor name + title. */
 function reviewedByBlock(lang) {
@@ -380,12 +425,14 @@ export function servicePage(lang, service, article = null) {
     ? `<figure style="margin:0 0 28px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--sand);"><img src="${asset(`/assets/img/${service.image}`)}" alt="${title}" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;display:block;" loading="eager"></figure>`
     : "";
   const h1 = (service.h1 && service.h1[lang]) || title;
+  const ticari = ticariLinkler(lang, HIZMET_TICARI[service.slug]);
   const body = `${pageHero(lang, t.servicesEyebrow, h1, L(service.short, lang), crumbs)}
   <section class="section" style="padding-top:clamp(40px,5vw,64px);"><div class="container" style="max-width:860px;">
     ${heroImg}
     <div style="display:grid;grid-template-columns:1fr;gap:40px;">
       <article class="prose">${bodyHtml}
         ${faqBlock}
+        ${ticari ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${ticari}</p>` : ""}
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
           <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
           <a href="${waHref()}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
@@ -405,6 +452,7 @@ export function servicePage(lang, service, article = null) {
         .join("")}</div>
     </div>
   </div></section>
+  ${turkeyTeethRelated(lang)}
   ${contactSection(lang)}`;
   const ogImage = service.image ? site.domain + asset(`/assets/img/${service.image}`) : undefined;
   const jsonld = [
@@ -552,6 +600,10 @@ export function articlePage(lang, article, relatedServiceSlug) {
     const fiyatYolu = { de: "preise/", en: "turkey-teeth-price/" }[lang];
     if (fiyatYolu && t.pricesPage?.h1) maliyet = fiyatLinki(fiyatYolu, t.pricesPage.h1);
   }
+  // All-on-4 / Hollywood Smile yazıları kendi ticari sayfasına; FR yazıları fiyat sayfasına.
+  if (/all-on-4/i.test(article.slug)) maliyet += ticariLinkler(lang, ["allon4"]);
+  if (/hollywood/i.test(article.slug)) maliyet += ticariLinkler(lang, ["hollywood"]);
+  if (lang === "fr") maliyet += ticariLinkler(lang, ["fiyat"]);
   const cover = article.coverImage
     ? `<figure class="article-cover" style="margin:0 0 28px;"><img src="${asset(`/assets/img/${article.coverImage}`)}" alt="${article.title}" width="1536" height="1024" style="width:100%;height:auto;border-radius:18px;display:block;" loading="eager"></figure>`
     : "";
@@ -578,6 +630,8 @@ export function articlePage(lang, article, relatedServiceSlug) {
       </div>
     </article>
   </div></section>
+  ${turkeyTeethRelated(lang)}
+  ${gurbetciRelated(lang, article.slug)}
   ${contactSection(lang)}`;
   const ogImage = article.coverImage ? site.domain + asset(`/assets/img/${article.coverImage}`) : undefined;
   const jsonld = [
@@ -588,7 +642,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
       description: article.excerpt,
       inLanguage: langBCP47[lang] || "en-US",
       datePublished: article.publishedAt || undefined,
-      dateModified: article.updatedAt || article.reviewedAt || undefined,
+      dateModified: article.updatedAt || article.reviewedAt || article.publishedAt || undefined,
       image: ogImage,
       author: article.author && article.author !== "MediDent Istanbul Clinical Team"
         ? { "@type": "Person", name: article.author, worksFor: { "@id": site.domain + "/#organization" } }
@@ -648,6 +702,30 @@ export function aboutPage(lang) {
 export function contactPage(lang) {
   const t = i18n[lang];
   const crumbs = [crumbHome(lang), { name: t.nav.contact, href: url(lang, "iletisim/") }];
+  const districtsSection = t.contactDistrictsTitle
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+      <h2 style="font-size:22px;margin:0 0 12px;">${t.contactDistrictsTitle}</h2>
+      <p style="color:var(--ink-soft);margin:0 0 16px;">${t.contactDistrictsLead}</p>
+      ${
+        t.contactDistricts?.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:8px;">${t.contactDistricts
+              .map(
+                (d) =>
+                  `<span style="background:var(--cream-2);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--ink-soft);">${d}</span>`
+              )
+              .join("")}</div>`
+          : ""
+      }
+    </div></section>`
+    : "";
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+  const faqSection =
+    t.contactFaqs?.length
+      ? `<section class="section section-alt"><div class="container" style="max-width:820px;">
+      <h2 style="font-size:22px;margin:0 0 20px;">${t.faqTitle}</h2>
+      <div class="faq" data-reveal>${t.contactFaqs.map(faqItem).join("")}</div>
+    </div></section>`
+      : "";
   const body = `${pageHero(lang, t.contactEyebrow, t.contactTitle, t.contactLead, crumbs)}
   <section class="section" style="padding-top:0;padding-bottom:0;"><div class="container" data-quote-summary style="display:none;"></div></section>
   ${contactSection(lang, { heading: false })}
@@ -655,12 +733,18 @@ export function contactPage(lang) {
     <div style="border-radius:20px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/7;background:var(--sand);">
       <iframe src="${site.mapsEmbed}" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${site.brand}"></iframe>
     </div>
-  </div></section>`;
+  </div></section>
+  ${districtsSection}
+  ${faqSection}`;
   return {
     body,
     title: `${t.nav.contact} — ${site.brand}`,
     description: t.contactLead,
-    jsonld: [orgSchema(lang), breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href })))],
+    jsonld: [
+      orgSchema(lang),
+      ...(t.contactFaqs?.length ? [faqSchema(t.contactFaqs)] : []),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
   };
 }
 
@@ -737,6 +821,7 @@ export function pricesPage(lang) {
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
+  ${turkeyTeethRelated(lang)}
   ${contactSection(lang)}`;
 
   return {
@@ -799,6 +884,7 @@ export function bondingPage(lang) {
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
+  ${turkeyTeethRelated(lang)}
   ${contactSection(lang)}`;
 
   return {
@@ -922,6 +1008,7 @@ export function implantsCostPage(lang) {
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
   ${landingCtaBand(lang)}
+  ${turkeyTeethRelated(lang)}
   ${contactSection(lang)}`;
 
   return {
@@ -1120,6 +1207,151 @@ export function implantPricePage(lang) {
 }
 
 /**
+ * Gurbetçi (Almanya/Avrupa'daki Türk diasporası) için seyahat odaklı implant +
+ * zirkonyum landing — TR only (`istanbulda-implant-ve-zirkonyum/`). Kasıtlı
+ * olarak fiyat tablosu YOK (bkz. `dis-implant-fiyat/`, zaten fiyat odaklı) —
+ * bu sayfa yerine seyahat planı, otel/transfer ve Alman sigortası fatura
+ * desteğine odaklanır. İnceleyen hekimler site `doctors` listesinden DEĞİL —
+ * Enes'in 2026-11-09'da onayladığı isimler (bkz. proje hafızası); `doctors`
+ * listesindeki Dr. Ahmet Çelik / Dr. Elif Kara bilinçli olarak kullanılmadı.
+ */
+export function implantZirconiaTravelPage(lang) {
+  const t = i18n[lang];
+  const p = t.implantZirconiaTravelPage;
+  const slug = "istanbulda-implant-ve-zirkonyum/";
+  const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const wa = waHref("Merhaba, Almanya'dan geliyorum; implant ve zirkonyum için ücretsiz foto değerlendirme almak istiyorum.");
+
+  const trustBadges = (t.stats || [])
+    .map((s) => {
+      const val = s.dec ? s.to.toFixed(s.dec) : s.sep ? Math.round(s.to).toLocaleString("tr-TR") : Math.round(s.to);
+      return `<div style="display:flex;align-items:baseline;gap:6px;"><strong style="font-size:19px;color:var(--ink);">${val}${s.suffix || (s.dec ? "" : "+")}</strong><span style="font-size:13px;color:var(--muted-2);">${s.label}</span></div>`;
+    })
+    .join("");
+
+  const heroSection = `<section class="page-hero"><div class="container">
+    ${breadcrumb(lang, crumbs)}
+    <div class="eyebrow">${p.eyebrow}</div>
+    <h1 style="font-size:clamp(34px,5vw,60px);margin:0 0 14px;max-width:820px;">${p.h1}</h1>
+    <p class="lead" style="max-width:680px;">${p.lead}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:20px 28px;margin:22px 0 28px;align-items:flex-start;">
+      <div style="max-width:300px;">
+        <a href="${wa}" target="_blank" rel="noopener" class="btn" style="background:#25D366;color:#fff;padding:15px 28px;font-size:15.5px;">${icons.wa} ${p.ctaPrimary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaPrimaryNote}</p>
+      </div>
+      <div style="max-width:300px;">
+        <a href="#iletisim" data-scroll-form class="btn btn-outline-red" style="padding:15px 28px;font-size:15.5px;">${p.ctaSecondary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaSecondaryNote}</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;">${trustBadges}</div>
+  </div></section>`;
+
+  // Fiyata/pakete neler dahil — content.mjs packages.implant (zaten doğrulanmış içerik, bkz. dis-implant-fiyat).
+  const implantPkg = packages.find((pk) => pk.key === "implant");
+  const inclusionsBlock = implantPkg
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">${landingInclusions(lang, implantPkg.items[lang] || implantPkg.items.tr)}</div></section>`
+    : "";
+
+  const introSection = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.introTitle}</h2>
+    <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0;">${p.introText}</p>
+  </div></section>`;
+
+  const travelSection = `<section class="section section-alt"><div class="container" style="max-width:960px;">
+    <h2 data-reveal style="font-size:22px;margin:0 0 18px;">${p.travelTitle}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+      ${(p.travelStages || [])
+        .map(
+          (s, i) => `<div class="step" data-reveal style="padding:22px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <span class="step-n">${i + 1}</span>
+          <span style="flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);"></span>
+        </div>
+        <h3 style="font-size:17px;margin:0 0 6px;">${s.t}</h3>
+        <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 8px;">${s.d}</p>
+        ${s.meta ? `<div style="font-size:13px;font-weight:700;color:var(--burgundy);">${s.meta}</div>` : ""}
+      </div>`
+        )
+        .join("")}
+    </div>
+    <p data-reveal style="font-size:14.5px;line-height:1.55;color:var(--muted-2);margin:18px 0 0;max-width:720px;">${p.zirconiaOnlyNote}</p>
+  </div></section>`;
+
+  const insuranceSection = `<section class="section"><div class="container" style="max-width:820px;">
+    <div data-reveal class="pkg" style="padding:22px 24px;">
+      <h3 style="margin:0 0 10px;font-size:18px;">${p.insuranceTitle}</h3>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink-soft);">${p.insuranceText}</p>
+    </div>
+  </div></section>`;
+
+  const reviewerCard = (r) =>
+    r
+      ? `<div data-reveal style="padding:18px 20px;border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);">
+      <div style="font-weight:800;font-size:15px;color:var(--ink);">${r.name}</div>
+      <div style="font-size:12.5px;color:var(--gold);font-weight:700;margin-top:2px;">${r.title}</div>
+    </div>`
+      : "";
+  const reviewersSection = `<section class="section section-alt"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:22px;margin:0 0 16px;">${p.doctorsTitle}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+      ${reviewerCard(p.implantReviewer)}
+      ${reviewerCard(p.zirconiaReviewer)}
+    </div>
+  </div></section>`;
+
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+
+  const faqSection = `<section class="section"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
+    <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
+  </div></section>`;
+
+  const crossLinksSection = `<section class="section section-alt"><div class="container" style="max-width:820px;display:flex;flex-wrap:wrap;gap:10px;">
+    <a href="${url(lang, "dis-implant-fiyat/")}" class="btn btn-ghost" style="padding:10px 16px;">Diş implant fiyat tablosu</a>
+    <a href="${url(lang, "hizmetler/implantoloji-implant-tedavisi/")}" class="btn btn-ghost" style="padding:10px 16px;">İmplantoloji hakkında</a>
+  </div></section>`;
+
+  const body = `${heroSection}
+  ${inclusionsBlock}
+  ${introSection}
+  ${landingCtaBand(lang)}
+  ${travelSection}
+  ${insuranceSection}
+  ${reviewersSection}
+  ${faqSection}
+  ${crossLinksSection}
+  ${contactSection(lang)}`;
+
+  const pageUrl = site.domain + url(lang, slug);
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    headline: p.h1,
+    description: p.lead,
+    inLanguage: langBCP47[lang] || "tr-TR",
+    dateModified: "2026-11-09",
+    author: { "@id": site.domain + "/#organization" },
+    publisher: { "@id": site.domain + "/#organization" },
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+    // reviewedBy bilinçli YOK: hekimler bu metni incelemedi; yalnız tedaviyi yapan hekimler gösterilir.
+  };
+
+  return {
+    body,
+    title: `${p.h1} — ${site.brand}`,
+    description: p.lead,
+    jsonld: [
+      orgSchema(lang),
+      webPageSchema,
+      faqSchema(p.faqs),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
+  };
+}
+
+/**
  * Almanca implant Ads landing sayfası — `/de/zahnimplantate-tuerkei-angebot/`.
  * TR `/dis-implant-fiyat/` sayfasının Almanca karşılığı, sadece Hat B (Zahnimplantate/
  * All-on-4) kampanyası için. noindex + sitemap dışı (emit() rendered.noindex ile
@@ -1245,6 +1477,127 @@ export function implantAdPageDe(lang) {
   ${landingCtaBand(lang)}
   ${landingTripTimeline(lang, p.tripStages || [])}
   ${doctorsSection}
+  ${landingCtaBand(lang)}
+  <section class="section section-alt"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
+    <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
+  </div></section>
+  ${contactSection(lang)}
+  ${dtrScript}`;
+
+  return {
+    body,
+    title: `${p.h1} — ${site.brand}`,
+    description: p.lead,
+    adLanding: true,
+    noindex: true,
+    jsonld: [
+      orgSchema(lang),
+      faqSchema(p.faqs),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
+  };
+}
+
+/**
+ * Page d'atterrissage publicitaire FR — `/fr/implant-dentaire-turquie-offre/`.
+ * Reklam trafiği (FR/BE/CH Fransızca, Meta + Google) için; noindex + sitemap dışı.
+ * Fiyatlar bot_settings.price_list'ten (tek kaynak). Hekim kartı ızgarası YOK —
+ * yalnız onaylı iki hekimin inceleme satırı. Önce/sonra görseli yok.
+ * DTR: ?h=implant | all-on-4 | zircone (yalnız whitelist).
+ */
+export function implantAdPageFr(lang) {
+  const t = i18n[lang];
+  const p = t.implantAdPageFr;
+  const slug = "implant-dentaire-turquie-offre/";
+  const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const wa = waHref("Bonjour, je souhaite un devis gratuit pour des implants / couronnes zircone (photo ou radio).");
+
+  const table = `<div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);">
+    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+      <thead><tr style="background:var(--cream-2);">
+        <th style="text-align:left;padding:14px 18px;font-weight:700;color:var(--ink);">Traitement</th>
+        <th style="text-align:right;padding:14px 18px;font-weight:700;color:var(--ink);">Prix</th>
+      </tr></thead>
+      <tbody>
+        ${p.priceTable
+          .map(
+            (row, i) => `<tr style="${i % 2 ? "background:var(--cream);" : ""}border-top:1px solid rgba(43,35,24,.08);">
+          <td style="padding:14px 18px;color:var(--ink-soft);">${row.label}</td>
+          <td style="padding:14px 18px;text-align:right;font-weight:700;color:var(--ink);white-space:nowrap;">${row.price}</td>
+        </tr>`
+          )
+          .join("")}
+      </tbody>
+    </table>
+  </div>`;
+
+  const heroSection = `<section class="page-hero"><div class="container">
+    ${breadcrumb(lang, crumbs)}
+    <div class="eyebrow">${p.eyebrow}</div>
+    <h1 data-dtr-h1 style="font-size:clamp(32px,5vw,56px);margin:0 0 14px;max-width:860px;">${p.h1}</h1>
+    <p data-dtr-lead class="lead" style="max-width:680px;">${p.lead}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:20px 28px;margin:22px 0 18px;align-items:flex-start;">
+      <div style="max-width:320px;">
+        <a data-dtr-cta href="${wa}" target="_blank" rel="noopener" class="btn" style="background:#25D366;color:#fff;padding:15px 28px;font-size:15.5px;">${icons.wa} ${p.ctaPrimary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaPrimaryNote}</p>
+      </div>
+      <div style="max-width:300px;">
+        <a href="#iletisim" data-scroll-form class="btn btn-outline-red" style="padding:15px 28px;font-size:15.5px;">${p.ctaSecondary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaSecondaryNote}</p>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted-2);margin:0;"><span style="font-weight:700;color:var(--ink-soft);">${p.reviewTitle} :</span> ${p.reviewText}</p>
+  </div></section>`;
+
+  const coreBrands = implantBrands.filter((b) => ["straumann", "osstem", "neodent", "implantswiss"].includes(b.key));
+  const brandCards = coreBrands
+    .map(
+      (b) => `<div class="card" data-reveal style="padding:20px;">
+      ${b.origin ? `<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">${L(b.origin, lang)}</div>` : ""}
+      <h4 style="margin:0 0 6px;font-size:16px;">${L(b.titles, lang)}</h4>
+      <p style="font-size:13.5px;line-height:1.55;color:var(--muted-2);margin:0;">${L(b.desc, lang)}</p>
+    </div>`
+    )
+    .join("");
+
+  const priceSection = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    ${landingInclusions(lang, p.inclusions)}
+    <h2 style="font-size:24px;margin:8px 0 20px;">${p.priceTitle}</h2>
+    ${table}
+    <p style="font-size:13px;color:var(--muted-2);margin:16px 0 32px;">${p.priceNote}</p>
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.introTitle}</h2>
+    <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0 0 32px;">${p.introText}</p>
+    ${brandCards ? `<h2 style="font-size:22px;margin:0 0 6px;">${p.brandsTitle}</h2><p style="font-size:15px;color:var(--muted);margin:0 0 20px;">${p.brandsLead}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">${brandCards}</div>` : ""}
+  </div></section>`;
+
+  const tripIntro = `<section class="section" style="padding-bottom:0;"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 10px;">${p.tripTitle}</h2>
+    <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0;">${p.tripLead}</p>
+  </div></section>`;
+  const zirconNote = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">${p.zirconNote}</p>
+  </div></section>`;
+
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+
+  const dtrScript = `<script>(function(){
+    var V=${JSON.stringify(p.variants)};
+    var k=new URLSearchParams(location.search).get('h');
+    var v=k&&Object.prototype.hasOwnProperty.call(V,k)?V[k]:null;
+    if(!v)return;
+    var h1=document.querySelector('[data-dtr-h1]'); if(h1&&v.h1)h1.textContent=v.h1;
+    var lead=document.querySelector('[data-dtr-lead]'); if(lead&&v.lead)lead.textContent=v.lead;
+    var ctas=document.querySelectorAll('[data-dtr-cta]'); if(v.cta)ctas.forEach(function(el){var wa=el.querySelector('svg');el.textContent='';if(wa)el.appendChild(wa);el.appendChild(document.createTextNode(' '+v.cta));});
+    if(v.h1)document.title=v.h1+' — ${site.brand}';
+  })();</script>`;
+
+  const body = `${heroSection}
+  ${priceSection}
+  ${landingCtaBand(lang)}
+  ${tripIntro}
+  ${landingTripTimeline(lang, p.tripStages || [])}
+  ${zirconNote}
   ${landingCtaBand(lang)}
   <section class="section section-alt"><div class="container" style="max-width:820px;">
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
@@ -1749,7 +2102,8 @@ export function geoPackPage(lang, pack) {
       ${pack.showConversionBand ? geoConversionBand(lang) : ""}
       <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;">${links}</div>
     </article>
-  </div></section>`;
+  </div></section>
+  ${turkeyTeethRelated(lang, "geo/" + pack.slug + "/")}`;
   const authorNode = pack.author
     ? { "@type": "Person", name: pack.author }
     : { "@id": site.domain + "/#organization" };
@@ -1789,3 +2143,142 @@ export function geoPackPage(lang, pack) {
   };
 }
 
+/**
+ * Kısmi dil (şimdilik IT) implant sayfası — tek şablon, iki kopya:
+ *  - t.intlAdPage  → reklam landing'i (noindex, sitemap dışı, ?h= DTR)
+ *  - t.intlSeoPage → indexlenen fiyat sayfası (Article + reviewedBy + FAQPage schema, hreflang DE/EN/IT)
+ * Fiyatlar yalnız bot_settings.price_list'ten. Hekim kartı ızgarası yok; yalnız onaylı iki hekimin inceleme satırı.
+ */
+export function intlImplantPage(lang, key) {
+  const t = i18n[lang];
+  const p = t[key];
+  const slug = p.slug;
+  const crumbs = [key === "intlSeoPage" ? crumbHomeIndexed(lang) : crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const wa = waHref(p.waMessage);
+  const table = `<div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);">
+    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+      <thead><tr style="background:var(--cream-2);">
+        <th style="text-align:left;padding:14px 18px;font-weight:700;color:var(--ink);">${p.tableHead[0]}</th>
+        <th style="text-align:right;padding:14px 18px;font-weight:700;color:var(--ink);">${p.tableHead[1]}</th>
+      </tr></thead>
+      <tbody>
+        ${p.priceTable
+          .map(
+            (row, i) => `<tr style="${i % 2 ? "background:var(--cream);" : ""}border-top:1px solid rgba(43,35,24,.08);">
+          <td style="padding:14px 18px;color:var(--ink-soft);">${row.label}</td>
+          <td style="padding:14px 18px;text-align:right;font-weight:700;color:var(--ink);white-space:nowrap;">${row.price}</td>
+        </tr>`
+          )
+          .join("")}
+      </tbody>
+    </table>
+  </div>`;
+  const heroSection = `<section class="page-hero"><div class="container">
+    ${breadcrumb(lang, crumbs)}
+    <div class="eyebrow">${p.eyebrow}</div>
+    <h1 data-dtr-h1 style="font-size:clamp(32px,5vw,56px);margin:0 0 14px;max-width:860px;">${p.h1}</h1>
+    <p data-dtr-lead class="lead" style="max-width:680px;">${p.lead}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:20px 28px;margin:22px 0 18px;align-items:flex-start;">
+      <div style="max-width:320px;">
+        <a data-dtr-cta href="${wa}" target="_blank" rel="noopener" class="btn" style="background:#25D366;color:#fff;padding:15px 28px;font-size:15.5px;">${icons.wa} ${p.ctaPrimary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaPrimaryNote}</p>
+      </div>
+      <div style="max-width:300px;">
+        <a href="#iletisim" data-scroll-form class="btn btn-outline-red" style="padding:15px 28px;font-size:15.5px;">${p.ctaSecondary}</a>
+        <p style="font-size:13px;line-height:1.45;color:var(--muted-2);margin:8px 0 0;">${p.ctaSecondaryNote}</p>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted-2);margin:0;"><span style="font-weight:700;color:var(--ink-soft);">${p.reviewTitle}:</span> ${p.reviewText}${p.updatedAt ? ` · <time datetime="${p.updatedAt}">${p.updatedAt}</time>` : ""}</p>
+  </div></section>`;
+  const coreBrands = implantBrands.filter((b) => ["straumann", "osstem", "neodent", "implantswiss"].includes(b.key));
+  const brandCards = coreBrands
+    .map(
+      (b) => `<div class="card" data-reveal style="padding:20px;">
+      ${b.origin ? `<div style="font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">${L(b.origin, lang)}</div>` : ""}
+      <h4 style="margin:0 0 6px;font-size:16px;">${L(b.titles, lang)}</h4>
+    </div>`
+    )
+    .join("");
+  const priceSection = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    ${landingInclusions(lang, p.inclusions)}
+    <h2 style="font-size:24px;margin:8px 0 20px;">${p.priceTitle}</h2>
+    ${table}
+    <p style="font-size:13px;color:var(--muted-2);margin:16px 0 32px;">${p.priceNote}</p>
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.introTitle}</h2>
+    <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0 0 32px;">${p.introText}</p>
+    ${brandCards ? `<h2 style="font-size:22px;margin:0 0 6px;">${p.brandsTitle}</h2><p style="font-size:15px;color:var(--muted);margin:0 0 20px;">${p.brandsLead}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">${brandCards}</div>` : ""}
+  </div></section>`;
+  const sectionsHtml = (p.sections || []).length
+    ? `<section class="section"><div class="container" style="max-width:820px;">${p.sections
+        .map(
+          (sec) => `<h2 style="font-size:22px;margin:0 0 14px;">${sec.h2}</h2>${sec.paras
+            .map((x) => `<p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0 0 14px;">${x}</p>`)
+            .join("")}${sec.link ? `<p style="margin:0 0 28px;"><a href="${asset(sec.link.href)}" class="link-more">${sec.link.label} ${icons.arrowSm}</a></p>` : `<div style="height:14px;"></div>`}`
+        )
+        .join("")}</div></section>`
+    : "";
+  const tripIntro = `<section class="section" style="padding-bottom:0;"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 10px;">${p.tripTitle}</h2>
+    <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0;">${p.tripLead}</p>
+  </div></section>`;
+  const zirconNote = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">${p.zirconNote}</p>
+  </div></section>`;
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+  const dtrScript = p.variants
+    ? `<script>(function(){
+    var V=${JSON.stringify(p.variants)};
+    var k=new URLSearchParams(location.search).get('h');
+    var v=k&&Object.prototype.hasOwnProperty.call(V,k)?V[k]:null;
+    if(!v)return;
+    var h1=document.querySelector('[data-dtr-h1]'); if(h1&&v.h1)h1.textContent=v.h1;
+    var lead=document.querySelector('[data-dtr-lead]'); if(lead&&v.lead)lead.textContent=v.lead;
+    var ctas=document.querySelectorAll('[data-dtr-cta]'); if(v.cta)ctas.forEach(function(el){var wa=el.querySelector('svg');el.textContent='';if(wa)el.appendChild(wa);el.appendChild(document.createTextNode(' '+v.cta));});
+    if(v.h1)document.title=v.h1+' — ${site.brand}';
+  })();</script>`
+    : "";
+  const body = `${heroSection}
+  ${priceSection}
+  ${landingCtaBand(lang)}
+  ${sectionsHtml}
+  ${tripIntro}
+  ${landingTripTimeline(lang, p.tripStages || [])}
+  ${zirconNote}
+  ${landingCtaBand(lang)}
+  <section class="section section-alt"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
+    <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
+  </div></section>
+  ${contactSection(lang)}
+  ${dtrScript}`;
+  const pageUrl = site.domain + url(lang, slug);
+  const jsonld = [
+    orgSchema(lang),
+    faqSchema(p.faqs),
+    breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+  ];
+  if (!p.noindex) {
+    jsonld.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: p.metaTitle || p.h1,
+      description: p.metaDescription || p.lead,
+      inLanguage: langBCP47[lang] || "en-US",
+      datePublished: p.publishedAt,
+      dateModified: p.updatedAt || p.publishedAt,
+      author: { "@id": site.domain + "/#organization" },
+      publisher: { "@id": site.domain + "/#organization" },
+      ...(p.reviewer ? { reviewedBy: { "@type": "Person", name: p.reviewer, worksFor: { "@id": site.domain + "/#organization" } } } : {}),
+      mainEntityOfPage: pageUrl,
+      url: pageUrl,
+    });
+  }
+  return {
+    body,
+    title: `${p.metaTitle || p.h1} — ${site.brand}`,
+    description: p.metaDescription || p.lead,
+    adLanding: !!p.noindex,
+    noindex: !!p.noindex,
+    jsonld,
+  };
+}

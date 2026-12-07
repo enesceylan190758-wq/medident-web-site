@@ -7,6 +7,7 @@ export const hoursLocalized = {
   en: "Monday – Saturday: 09:00 – 18:00",
   de: "Montag – Samstag: 09:00 – 18:00",
   fr: "Lundi – Samedi : 09:00 – 18:00",
+  it: "Lunedì – Sabato: 09:00 – 18:00",
   ar: "الاثنين – السبت: 09:00 – 18:00",
   ru: "Понедельник – суббота: 09:00 – 18:00",
 };
@@ -16,6 +17,13 @@ export const hoursLocalized = {
  * build.mjs doldurur; hreflang bu yollara alternate vermez (hedef 301 olur).
  */
 export const unemittedBlogPaths = new Set();
+
+/**
+ * İçeriği olmayan blog/geo liste sayfaları — "lang:blog/" (ör. FR/AR/RU'da hiç yazı yokken).
+ * build.mjs doldurur; bu sayfalar noindex,follow olur, sitemap'e ve hreflang kümesine girmez.
+ * O dile ilk yazı eklendiğinde kendiliğinden indexlenir hale gelir.
+ */
+export const emptyIndexPaths = new Set();
 
 /** Blog topic groups → slugs per language (only emit hreflang when all present). */
 export const blogTopicGroups = [
@@ -289,7 +297,9 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     p.startsWith("hizmetler/") || p.startsWith("doktorlar/");
 
   if (isExactShared || isServiceOrDoctor) {
-    return Object.fromEntries(site.languages.map((l) => [l, withSlash]));
+    return Object.fromEntries(
+      site.languages.filter((l) => !emptyIndexPaths.has(`${l}:${withSlash}`)).map((l) => [l, withSlash])
+    );
   }
 
   // Price/cost landing page — DE/EN/FR only, keyword-researched slugs differ per language
@@ -308,8 +318,9 @@ export function resolveHreflangPaths(lang, pathNoLang) {
   }
 
   // Dental implants cost landing page — DE/EN only
-  if (p === "zahnimplantate-tuerkei-kosten" || p === "dental-implants-turkey-cost") {
-    return { de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/" };
+  // + IT: /it/impianti-dentali-turchia-prezzi/ (kısmi dil, yalnız bu sayfa indexlenir)
+  if (p === "zahnimplantate-tuerkei-kosten" || p === "dental-implants-turkey-cost" || p === "impianti-dentali-turchia-prezzi") {
+    return { de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/", it: "impianti-dentali-turchia-prezzi/" };
   }
 
   // Hollywood Smile package landing page — DE/EN only
@@ -351,6 +362,16 @@ export function resolveHreflangPaths(lang, pathNoLang) {
   }
 
   return { [lang]: withSlash };
+}
+
+/**
+ * x-default dili — bir hreflang kümesindeki TÜM sayfalarda aynı olmalı.
+ * Öncelik: TR → EN → DE → FR → sayfanın kendi dili. (Eskiden TR yoksa "sayfanın kendi dili"
+ * seçiliyordu; DE/EN/IT kümesinde her sayfa farklı x-default veriyordu.)
+ */
+export function xDefaultLangFor(map, lang) {
+  for (const l of ["tr", "en", "de", "fr"]) if (map[l]) return l;
+  return lang;
 }
 
 export function absFromPath(lang, pathNoLang) {
