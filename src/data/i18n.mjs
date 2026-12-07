@@ -991,6 +991,16 @@ export const i18n = {
             "Written aftercare + WhatsApp follow-up",
             "Lifetime written warranty on implant fixtures"
       ],
+      quickAnswerTitle: "Quick answer: All-on-4 in Turkey, cost & visits",
+      quickAnswer: [
+        { label: "Price", value: "From €3,450 per jaw; full-mouth treatment of both jaws (10–12 implants) from €6,900." },
+        { label: "How many visits", value: "Usually 2: implant placement (and a temporary bridge when suitable) on visit 1 (about 3 nights), the final bridge on visit 2 (about 6 nights) after healing." },
+        { label: "What's included", value: "3D planning from a CT scan before travel, written aftercare plan, and hotel + airport transfer (included for full-mouth packages)." },
+        { label: "Final price", value: "Confirmed after a free photo or X-ray assessment and a 3D CT scan taken before treatment." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "Implantology Specialist",
+      reviewedAt: "2026-12-07",
     },
     xray: {
       eyebrow: "Free Second Opinion",
@@ -1686,6 +1696,16 @@ export const i18n = {
             "Schriftliche Nachsorge + WhatsApp-Follow-up",
             "Lebenslange schriftliche Garantie auf Implantatkörper"
       ],
+      quickAnswerTitle: "Kurz gesagt: All-on-4 in der Türkei, Kosten & Besuche",
+      quickAnswer: [
+        { label: "Preis", value: "Ab 3.450 € pro Kiefer; Vollversorgung beider Kiefer (10–12 Implantate) ab 6.900 €." },
+        { label: "Wie viele Besuche", value: "Meist 2: Implantation (und ggf. provisorische Brücke) bei Reise 1 (ca. 3 Nächte), finale Brücke bei Reise 2 (ca. 6 Nächte) nach der Einheilung." },
+        { label: "Was ist inbegriffen", value: "3D-Planung anhand eines CT-Scans vor der Reise, schriftlicher Nachsorgeplan sowie Hotel + Flughafentransfer (bei Vollversorgungspaketen inklusive)." },
+        { label: "Endpreis", value: "Bestätigt nach einer kostenlosen Einschätzung Ihrer Fotos oder Röntgenbilder und einem 3D-CT-Scan vor der Behandlung." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "Implantologie-Spezialist",
+      reviewedAt: "2026-12-07",
     },
     xray: {
       eyebrow: "Kostenlose Zweitmeinung",
