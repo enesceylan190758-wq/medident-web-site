@@ -944,9 +944,9 @@ export const i18n = {
       c: "24/7 WhatsApp-Support →",
     },
     home: {
-      eyebrow: "Istanbul · Smile Design",
-      h1: "Ihr Traum-<em>lächeln</em> in Istanbul.",
-      lead: "Individuelles Smile Design mit erfahrenen Zahnärzten und digitaler Zahnmedizin. All-inclusive-Pakete mit 5-Sterne-Hotel, VIP-Transfer und Dolmetscher — komfortabel, sicher und transparent.",
+      eyebrow: "Zahnklinik Istanbul",
+      h1: "Zahnklinik Istanbul: Implantate, Veneers & Ihr Traum-<em>lächeln</em>.",
+      lead: "Zahnimplantate ab 400 €, Zirkonkronen und All-on-4 — individuelles Smile Design mit erfahrenen Zahnärzten und digitaler Zahnmedizin. All-inclusive-Pakete mit 5-Sterne-Hotel, VIP-Transfer und Dolmetscher — komfortabel, sicher und transparent.",
       ctaPrimary: "Kostenlose Beratung",
       ctaSecondary: "Ergebnisse ansehen",
       rating: "4.9/5 · 1.200+ Bewertungen",
@@ -1057,6 +1057,7 @@ export const i18n = {
     allServices: "Alle Leistungen",
     bookNow: "Termin buchen",
     faqs: [
+      { q: "Was kostet ein Zahnimplantat in Istanbul?", a: "Ein Zahnimplantat bei MediDent Istanbul beginnt ab 400 € pro Implantat, abhängig von Marke und Anzahl. Die vollständige Preistabelle für Zahnimplantate, Zirkonkronen und All-on-4 finden Sie auf unserer Preisseite." },
       { q: "Wie lange dauert die Behandlung?", a: "Smile Design und Veneers sind meist in 5–7 Tagen abgeschlossen. Implantate erfordern oft zwei getrennte Besuche." },
       { q: "Ist die Behandlung schmerzhaft?", a: "Alle Eingriffe erfolgen unter lokaler Anästhesie mit komfortorientierten Protokollen. Die meisten Patienten berichten wenig bis keine Schmerzen." },
       { q: "Sind Hotel und Transfer inklusive?", a: "Ja. All-inclusive-Pakete umfassen 5-Sterne-Hotel, VIP-Flughafen–Klinik–Hotel-Transfers und Dolmetscher." },
