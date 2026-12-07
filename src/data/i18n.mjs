@@ -610,6 +610,16 @@ export const i18n = {
       tableTitle: "Full price list",
       tableTreatment: "Treatment",
       tablePrice: "Price",
+      quickAnswerTitle: "Quick answer: how much does Turkey teeth cost?",
+      quickAnswer: [
+        { label: "Dental implant", value: "From €400 per implant (Straumann, Osstem or Neodent, depending on brand and case)." },
+        { label: "All-on-4 / full-mouth", value: "From €3,450 per jaw, from €6,900 for both jaws (10–12 implants)." },
+        { label: "Zirconia crown", value: "From €200 per tooth (see the price list below for volume tiers)." },
+        { label: "Travel & stay", value: "For larger treatments (8+ teeth/implants, full-mouth packages), hotel and airport transfer are included." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "Implantology Specialist",
+      reviewedAt: "2026-12-07",
       faqTitle: "Questions people ask about Turkey teeth prices",
       faqs: [
         {
