@@ -181,8 +181,8 @@ export const i18n = {
         { label: "2 diş implantı", price: "800 €" },
         { label: "4 diş implantı", price: "1.600 €" },
         { label: "6 diş implantı", price: "2.400 €" },
-        { label: "Tam ağız implant paketi (10 implant, üst+alt)", price: "8.000 €" },
-        { label: "Tam ağız implant paketi (12 implant, üst+alt)", price: "9.000 €" },
+        { label: "All-on-4 (tek çene)", price: "3.450 €'dan" },
+        { label: "Tam ağız implant / All-on-4 (üst + alt çene, 10–12 implant)", price: "6.900 €'dan" },
       ],
       priceNote: "Tam ağız implant paketlerinde 5 yıldızlı otel konaklaması ve VIP transfer dahildir. Tek/az sayıda implant tedavilerinde konaklama hastaya aittir.",
       brandsTitle: "Hangi implant markasını kullanıyoruz?",
@@ -821,7 +821,7 @@ export const i18n = {
       introText: "All-on-4 is an implant protocol for patients who are missing most or all of their teeth in a jaw: four (sometimes more) strategically placed implants support one fixed bridge for the whole arch. In suitable cases, a fixed temporary bridge can be fitted on the day of surgery — candidacy depends on bone volume and bite, confirmed by imaging.",
       caseImageAlt: "Example X-ray from a real MediDent Istanbul All-on-X case",
       priceTitle: "Price",
-      priceText: "All-on-4 at MediDent Istanbul starts from €4,000 per jaw (classic four-implant protocol). Our price list also shows a different full-mouth package of 10 or 12 individual implants (€8,000 / €9,000) — that protocol is not the same as All-on-4 and the two shouldn't be confused. Your final quote follows a free assessment.",
+      priceText: "All-on-4 at MediDent Istanbul starts from €3,450 per jaw. Full-mouth treatment of both jaws (upper and lower, 10–12 implants) starts from €6,900. Your final quote follows a free assessment of your photos or X-ray and is confirmed with a 3D CT scan before treatment.",
       stepsTitle: "The process, step by step",
       steps: [
         { t: "Send photos or a CT/X-ray", d: "Share your imaging on WhatsApp so the team can give an initial view on candidacy." },
@@ -851,7 +851,7 @@ export const i18n = {
       implantsLinkLabel: "Single dental implants: real cost 2026",
       faqTitle: "All-on-4 Turkey — questions people ask",
       faqs: [
-        { q: "How much does All-on-4 cost in Turkey?", a: "From €4,000 per jaw for classic All-on-4 (four implants per jaw). Our price list also shows a different 10–12 implant full-mouth package (€8,000–€9,000) — not the same protocol; ask for a free assessment for your All-on-4-specific quote." },
+        { q: "How much does All-on-4 cost in Turkey?", a: "At MediDent Istanbul, from €3,450 per jaw. Full-mouth treatment of both jaws with 10–12 implants starts from €6,900. Your exact quote follows a free assessment of your photos or X-ray." },
         { q: "Am I a candidate for All-on-4?", a: "That depends on your bone volume, bite and overall oral health, confirmed by a CT scan — not every case qualifies for same-day fixed teeth. Send photos or imaging for an initial view." },
         { q: "Can I really get fixed teeth in one day?", a: "In suitable cases, yes — a fixed temporary bridge can be fitted the same day as implant placement. This depends on bone quality and stability confirmed at your exam, not on marketing promises." },
         { q: "How long does the whole process take?", a: "Typical travel is two visits: about 3 nights for implant placement (and a temporary bridge when suitable), then about 6 nights later for the final bridge after healing." },
@@ -861,7 +861,7 @@ export const i18n = {
             {
                   "item": "All-on-4 per jaw",
                   "home": "Often €8,000–15,000+",
-                  "here": "From €4,000 / jaw"
+                  "here": "From €3,450 / jaw"
             },
             {
                   "item": "Same-day temporary bridge",
@@ -1495,7 +1495,7 @@ export const i18n = {
       introText: "All-on-4 ist ein Implantatprotokoll für Patienten, denen die meisten oder alle Zähne in einem Kiefer fehlen: vier (teils mehr) strategisch positionierte Implantate tragen eine feste Zahnbrücke für den gesamten Kiefer. In geeigneten Fällen kann am OP-Tag eine feste provisorische Brücke eingesetzt werden — die Eignung hängt von Knochenvolumen und Biss ab, bestätigt durch Bildgebung.",
       caseImageAlt: "Beispiel-Röntgenbild eines echten All-on-X Falls von MediDent Istanbul",
       priceTitle: "Preis",
-      priceText: "All-on-4 bei MediDent Istanbul ab 4.000 € pro Kiefer (klassisches Vier-Implantat-Protokoll). Unsere Preisliste zeigt zusätzlich ein anderes Implantat-Vollversorgungspaket mit 10 bzw. 12 Einzelimplantaten (8.000 € / 9.000 €) — das ist nicht dasselbe wie All-on-4 und sollte nicht damit verwechselt werden. Ihr endgültiges Angebot folgt nach einer kostenlosen Einschätzung.",
+      priceText: "All-on-4 bei MediDent Istanbul ab 3.450 € pro Kiefer. Die Versorgung von Ober- und Unterkiefer (10–12 Implantate) beginnt ab 6.900 €. Ihr endgültiges Angebot folgt nach einer kostenlosen Einschätzung Ihrer Fotos oder Ihres Röntgenbilds und wird vor der Behandlung mit einem 3D-CT bestätigt.",
       stepsTitle: "Der Ablauf Schritt für Schritt",
       steps: [
         { t: "Fotos oder CT/Röntgen senden", d: "Teilen Sie Ihre Bildgebung per WhatsApp, damit das Team eine erste Einschätzung zur Eignung geben kann." },
@@ -1525,7 +1525,7 @@ export const i18n = {
       implantsLinkLabel: "Einzelne Zahnimplantate: reale Kosten 2026",
       faqTitle: "All-on-4 Türkei — häufige Fragen",
       faqs: [
-        { q: "Was kostet All-on-4 in der Türkei?", a: "Ab 4.000 € pro Kiefer für klassisches All-on-4 (vier Implantate je Kiefer). Unsere Preisliste zeigt zusätzlich ein anderes 10–12-Implantat-Vollversorgungspaket (8.000–9.000 €) — nicht dasselbe Protokoll; fragen Sie nach einer kostenlosen Einschätzung für Ihr All-on-4-Angebot." },
+        { q: "Was kostet All-on-4 in der Türkei?", a: "Bei MediDent Istanbul ab 3.450 € pro Kiefer. Die Versorgung von Ober- und Unterkiefer mit 10–12 Implantaten beginnt ab 6.900 €. Ihr genaues Angebot folgt nach einer kostenlosen Einschätzung Ihrer Fotos oder Ihres Röntgenbilds." },
         { q: "Bin ich für All-on-4 geeignet?", a: "Das hängt von Knochenvolumen, Biss und allgemeiner Mundgesundheit ab, bestätigt durch ein CT — nicht jeder Fall qualifiziert sich für Sofortversorgung. Senden Sie Fotos oder Bildgebung für eine erste Einschätzung." },
         { q: "Bekomme ich wirklich an einem Tag feste Zähne?", a: "In geeigneten Fällen ja — eine feste provisorische Brücke kann am selben Tag wie die Implantation eingesetzt werden. Das hängt von Knochenqualität und Stabilität ab, die bei Ihrer Untersuchung bestätigt werden — nicht von Werbeversprechen." },
         { q: "Wie lange dauert der gesamte Prozess?", a: "Typisch sind zwei Reisen: etwa 3 Nächte für die Implantation (und ggf. die provisorische Brücke), später etwa 6 Nächte für die finale Brücke nach der Einheilung." },
@@ -1535,7 +1535,7 @@ export const i18n = {
             {
                   "item": "All-on-4 pro Kiefer",
                   "home": "Häufig 8.000–15.000 €+",
-                  "here": "Ab 4.000 € / Kiefer"
+                  "here": "Ab 3.450 € / Kiefer"
             },
             {
                   "item": "Provisorische Brücke am OP-Tag",
