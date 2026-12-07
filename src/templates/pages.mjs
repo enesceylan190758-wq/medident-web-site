@@ -2021,8 +2021,28 @@ export function allOn4Page(lang) {
   const pageUrl = site.domain + url(lang, slug);
   const xrayImg = i18n[lang].xray || i18n.en.xray;
 
+  const quickAnswerSection = p.quickAnswer
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <div data-reveal style="border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);padding:22px 24px;">
+      <h2 style="font-size:19px;margin:0 0 14px;">${p.quickAnswerTitle}</h2>
+      <dl style="margin:0;display:grid;gap:12px;">
+        ${p.quickAnswer
+          .map(
+            (qa) => `<div><dt style="font-weight:700;font-size:14px;color:var(--gold);margin:0 0 2px;">${qa.label}</dt><dd style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft);">${qa.value}</dd></div>`
+          )
+          .join("")}
+      </dl>
+    </div>
+  </div></section>`
+    : "";
+
+  const reviewLine = p.reviewerName
+    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:12px 0 0;max-width:820px;">${lang === "de" ? "Inhalt geprüft von" : "Reviewed by"}: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · ${lang === "de" ? "Aktualisiert" : "Updated"}: ${p.reviewedAt}` : ""}</p>`
+    : "";
+
   const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs)}
   ${landingCtaBand(lang)}
+  ${quickAnswerSection}
   <section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
     ${landingDoctorCard(lang)}
     ${caseImageBlock("xray-example-allonx.jpg", p.caseImageAlt || xrayImg.exampleAlt)}
@@ -2031,6 +2051,7 @@ export function allOn4Page(lang) {
     ${landingInclusions(lang, p.inclusions || [])}
     <h2 style="font-size:22px;margin:0 0 14px;">${p.priceTitle}</h2>
     <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0;">${p.priceText}</p>
+    ${reviewLine}
   </div></section>
   ${landingBaSection(lang)}
   ${landingCasesStrip(lang, ["aug-17-2.jpg", "jun-8-3.jpg", "jul-27-3.jpg"])}
@@ -2081,6 +2102,7 @@ export function allOn4Page(lang) {
         description: p.lead,
         publishedAt,
         updatedAt,
+        reviewer: p.reviewerName ? { name: p.reviewerName, title: p.reviewerTitle } : undefined,
       }),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
     ],
