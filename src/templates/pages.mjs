@@ -45,6 +45,29 @@ function turkeyTeethRelated(lang, selfPath = "") {
   </div></section>`;
 }
 
+/** İç link: hizmet sayfaları ve ilgili blog yazıları → aynı dildeki ticari sayfalar.
+ *  Etiket = hedef sayfanın i18n eyebrow/H1'i (yeni metin yok). Dilde sayfa yoksa bağlantı çıkmaz. */
+const TICARI_SAYFALAR = {
+  fiyat: { key: "pricesPage", de: "preise/", en: "turkey-teeth-price/", fr: "prix-implants-dentaires-turquie/" },
+  implant: { key: "implantsCostPage", de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/" },
+  allon4: { key: "allOn4Page", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/" },
+  hollywood: { key: "hollywoodPage", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" },
+  veneers: { key: "veneersPage", etiket: "eyebrow", de: "porzellan-veneers-istanbul/", en: "veneers-turkey/" },
+  bonding: { key: "bondingPage", etiket: "eyebrow", de: "composite-bonding-tuerkei/", en: "composite-bonding-turkey/", fr: "composite-bonding-turquie/" },
+};
+const HIZMET_TICARI = {
+  "implantoloji-implant-tedavisi": ["implant", "allon4", "fiyat"],
+  "estetik-dis-hekimligi": ["hollywood", "veneers", "bonding", "fiyat"],
+  protezler: ["allon4", "fiyat"],
+};
+function ticariLinkler(lang, anahtarlar = []) {
+  return anahtarlar
+    .map((k) => TICARI_SAYFALAR[k])
+    .filter((s) => s[lang] && i18n[lang][s.key]?.h1)
+    .map((s) => `<a class="btn btn-ghost" href="${url(lang, s[lang])}">${i18n[lang][s.key][s.etiket || "h1"]} ${icons.arrowSm}</a>`)
+    .join("");
+}
+
 /** TR iç link: gurbetçi seyahat sayfası (`istanbulda-implant-ve-zirkonyum/`) yetim kalmasın —
  *  TR implant / zirkonyum / Almanya blog yazılarından bağlantı. */
 const GURBETCI_SAYFASI = "istanbulda-implant-ve-zirkonyum/";
@@ -402,12 +425,14 @@ export function servicePage(lang, service, article = null) {
     ? `<figure style="margin:0 0 28px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--sand);"><img src="${asset(`/assets/img/${service.image}`)}" alt="${title}" width="1200" height="675" style="width:100%;height:100%;object-fit:cover;display:block;" loading="eager"></figure>`
     : "";
   const h1 = (service.h1 && service.h1[lang]) || title;
+  const ticari = ticariLinkler(lang, HIZMET_TICARI[service.slug]);
   const body = `${pageHero(lang, t.servicesEyebrow, h1, L(service.short, lang), crumbs)}
   <section class="section" style="padding-top:clamp(40px,5vw,64px);"><div class="container" style="max-width:860px;">
     ${heroImg}
     <div style="display:grid;grid-template-columns:1fr;gap:40px;">
       <article class="prose">${bodyHtml}
         ${faqBlock}
+        ${ticari ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${ticari}</p>` : ""}
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
           <a href="${url(lang, "iletisim/")}" class="btn btn-primary">${t.bookNow} ${icons.arrow()}</a>
           <a href="${waHref()}" class="btn btn-ghost" target="_blank" rel="noopener">${icons.wa} WhatsApp</a>
@@ -575,6 +600,10 @@ export function articlePage(lang, article, relatedServiceSlug) {
     const fiyatYolu = { de: "preise/", en: "turkey-teeth-price/" }[lang];
     if (fiyatYolu && t.pricesPage?.h1) maliyet = fiyatLinki(fiyatYolu, t.pricesPage.h1);
   }
+  // All-on-4 / Hollywood Smile yazıları kendi ticari sayfasına; FR yazıları fiyat sayfasına.
+  if (/all-on-4/i.test(article.slug)) maliyet += ticariLinkler(lang, ["allon4"]);
+  if (/hollywood/i.test(article.slug)) maliyet += ticariLinkler(lang, ["hollywood"]);
+  if (lang === "fr") maliyet += ticariLinkler(lang, ["fiyat"]);
   const cover = article.coverImage
     ? `<figure class="article-cover" style="margin:0 0 28px;"><img src="${asset(`/assets/img/${article.coverImage}`)}" alt="${article.title}" width="1536" height="1024" style="width:100%;height:auto;border-radius:18px;display:block;" loading="eager"></figure>`
     : "";
