@@ -876,8 +876,10 @@ export function pricesPage(lang) {
   </div></section>`
     : "";
 
+  const reviewLabel = { de: "Inhalt geprüft von", en: "Reviewed by", fr: "Contenu vérifié par" }[lang] || "İçerik incelendi";
+  const updatedLabel = { de: "Aktualisiert", en: "Updated", fr: "Mis à jour" }[lang] || "Güncelleme";
   const reviewLine = p.reviewerName
-    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:12px 0 0;max-width:820px;">${lang === "de" ? "Inhalt geprüft von" : "İçerik incelendi"}: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · ${lang === "de" ? "Aktualisiert" : "Güncelleme"}: ${p.reviewedAt}` : ""}</p>`
+    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:12px 0 0;max-width:820px;">${reviewLabel}: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · ${updatedLabel}: ${p.reviewedAt}` : ""}</p>`
     : "";
 
   const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs, heroCta)}
