@@ -1108,12 +1108,34 @@ export function implantPricePage(lang) {
     )
     .join("");
 
+  // GEO alıntılanabilir kısa cevap bloğu — gerçek fiyat/geliş/kapsam bilgisi,
+  // soru-cevap formatında (AI arama motorlarının doğrudan alıntılayabilmesi için).
+  const quickAnswerSection = p.quickAnswer
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <div data-reveal style="border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);padding:22px 24px;">
+      <h2 style="font-size:19px;margin:0 0 14px;">${p.quickAnswerTitle}</h2>
+      <dl style="margin:0;display:grid;gap:12px;">
+        ${p.quickAnswer
+          .map(
+            (qa) => `<div><dt style="font-weight:700;font-size:14px;color:var(--gold);margin:0 0 2px;">${qa.label}</dt><dd style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft);">${qa.value}</dd></div>`
+          )
+          .join("")}
+      </dl>
+    </div>
+  </div></section>`
+    : "";
+
+  const reviewLine = p.reviewerName
+    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:0 0 20px;max-width:820px;">İçerik incelendi: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · Güncelleme: ${p.reviewedAt}` : ""}</p>`
+    : "";
+
   const priceSection = `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
     <h2 style="font-size:22px;margin:0 0 14px;">${p.introTitle}</h2>
     <p style="font-size:16px;line-height:1.66;color:var(--muted);margin:0 0 28px;">${p.introText}</p>
     <h2 style="font-size:24px;margin:0 0 20px;">${p.priceTitle}</h2>
     ${table}
-    <p style="font-size:13px;color:var(--muted-2);margin:16px 0 32px;">${p.priceNote}</p>
+    <p style="font-size:13px;color:var(--muted-2);margin:16px 0 12px;">${p.priceNote}</p>
+    ${reviewLine}
     ${brandCards ? `<h2 style="font-size:22px;margin:0 0 6px;">${p.brandsTitle}</h2><p style="font-size:15px;color:var(--muted);margin:0 0 20px;">${p.brandsLead}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">${brandCards}</div>` : ""}
   </div></section>`;
 
@@ -1176,6 +1198,7 @@ export function implantPricePage(lang) {
 
   const body = `${heroSection}
   ${inclusionsBlock}
+  ${quickAnswerSection}
   ${priceSection}
   ${priceCalcSection(lang, { stayOnPage: true })}
   ${landingCtaBand(lang)}
@@ -1202,6 +1225,18 @@ export function implantPricePage(lang) {
       orgSchema(lang),
       faqSchema(p.faqs),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+      ...(p.reviewerName
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "MedicalWebPage",
+              name: p.h1,
+              url: site.domain + url(lang, slug),
+              reviewedBy: { "@type": "Person", name: p.reviewerName, worksFor: { "@id": site.domain + "/#organization" } },
+              lastReviewed: p.reviewedAt || undefined,
+            },
+          ]
+        : []),
     ],
   };
 }

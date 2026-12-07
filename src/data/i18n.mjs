@@ -185,6 +185,16 @@ export const i18n = {
         { label: "Tam ağız implant / All-on-4 (üst + alt çene, 10–12 implant)", price: "6.900 €'dan" },
       ],
       priceNote: "Tam ağız implant paketlerinde 5 yıldızlı otel konaklaması ve VIP transfer dahildir. Tek/az sayıda implant tedavilerinde konaklama hastaya aittir.",
+      quickAnswerTitle: "Kısa cevap: İstanbul'da implant ne kadar, kaç geliş gerekir?",
+      quickAnswer: [
+        { label: "Fiyat aralığı", value: "Tek implant 400 €'dan, All-on-4 (tek çene) 3.450 €'dan, tam ağız (üst+alt, 10–12 implant) 6.900 €'dan başlar." },
+        { label: "Kaç geliş gerekir", value: "Çoğu implant vakasında 2 geliş: 1. gelişte implant yerleştirilir, kemikle kaynaşma için bir iyileşme süresi beklenir; 2. gelişte implant üstü dişler tamamlanır (en az 6 gün). Sadece zirkonyum için 1 geliş yeterlidir." },
+        { label: "Fiyata dahil olanlar", value: "8+ diş/implant veya tam ağız paketlerinde 5 yıldızlı otel ve VIP transfer dahildir; daha az sayıda implantta konaklama hastaya aittir." },
+        { label: "Kesin fiyat", value: "Net rakam, diş röntgeni/fotoğrafların ücretsiz hekim değerlendirmesinden sonra yazılı teklif olarak verilir." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "İmplantoloji Uzmanı",
+      reviewedAt: "2026-12-07",
       brandsTitle: "Hangi implant markasını kullanıyoruz?",
       brandsLead: "Batı Avrupa'da kullanılan aynı uluslararası sertifikalı markalarla çalışıyoruz — malzemeden ödün yok.",
       compareRows: [
