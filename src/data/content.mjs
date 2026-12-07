@@ -459,10 +459,7 @@ export const priceCalc = [
   {
     key: "fullmouth",
     unit: "implantpkg",
-    options: [
-      { qty: 10, price: 8000 },
-      { qty: 12, price: 9000 },
-    ],
+    options: [{ qty: 10, price: 6900 }],
     defaultQty: 10,
     serviceSlug: "implantoloji-implant-tedavisi",
     titles: {
