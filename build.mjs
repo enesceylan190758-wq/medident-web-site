@@ -40,6 +40,7 @@ import {
   implantsCostPage,
   hollywoodSmilePage,
   allOn4Page,
+  allOn4PricePageTr,
   implantPricePage,
   implantZirconiaTravelPage,
   implantAdPageDe,
@@ -249,6 +250,7 @@ function build() {
     // All-on-4 landing — DE/EN only (price intentionally [DOLDUR], not the fullmouth priceCalc package)
     if (lang === "de") emit(lang, "all-on-4-zahnimplantate-tuerkei/", allOn4Page(lang));
     if (lang === "en") emit(lang, "all-on-4-turkey-package/", allOn4Page(lang));
+    if (lang === "tr") emit(lang, "all-on-4-fiyatlari/", allOn4PricePageTr());
 
     // Diş implant fiyat landing — TR only (SKAG 1 ads mesaj eşleşmesi)
     if (lang === "tr") emit(lang, "dis-implant-fiyat/", implantPricePage(lang));
@@ -471,6 +473,7 @@ function writeLlmsTxt() {
 - GEO Q&A: ${site.domain}/geo/ · ${site.domain}/en/geo/ · ${site.domain}/de/geo/
 - Contact: ${site.domain}/iletisim/ · ${site.domain}/en/iletisim/ · ${site.domain}/de/iletisim/
 - Implant cost: ${site.domain}/dis-implant-fiyat/ · ${site.domain}/en/dental-implants-turkey-cost/ · ${site.domain}/de/zahnimplantate-tuerkei-kosten/ · ${site.domain}/fr/prix-implants-dentaires-turquie/
+- All-on-4 price (one jaw from €3,450, both jaws from €6,900): ${site.domain}/all-on-4-fiyatlari/ · ${site.domain}/en/all-on-4-turkey-package/ · ${site.domain}/de/all-on-4-zahnimplantate-tuerkei/
 - Price list: ${site.domain}/en/turkey-teeth-price/ · ${site.domain}/de/preise/
 - WhatsApp: https://wa.me/${site.whatsappRaw}
 

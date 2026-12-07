@@ -50,7 +50,7 @@ function turkeyTeethRelated(lang, selfPath = "") {
 const TICARI_SAYFALAR = {
   fiyat: { key: "pricesPage", de: "preise/", en: "turkey-teeth-price/", fr: "prix-implants-dentaires-turquie/" },
   implant: { key: "implantsCostPage", de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/" },
-  allon4: { key: "allOn4Page", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/" },
+  allon4: { key: "allOn4Page", tr: "all-on-4-fiyatlari/", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/" },
   hollywood: { key: "hollywoodPage", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" },
   veneers: { key: "veneersPage", etiket: "eyebrow", de: "porzellan-veneers-istanbul/", en: "veneers-turkey/" },
   bonding: { key: "bondingPage", etiket: "eyebrow", de: "composite-bonding-tuerkei/", en: "composite-bonding-turkey/", fr: "composite-bonding-turquie/" },
@@ -1309,6 +1309,7 @@ export function implantZirconiaTravelPage(lang) {
 
   const crossLinksSection = `<section class="section section-alt"><div class="container" style="max-width:820px;display:flex;flex-wrap:wrap;gap:10px;">
     <a href="${url(lang, "dis-implant-fiyat/")}" class="btn btn-ghost" style="padding:10px 16px;">Diş implant fiyat tablosu</a>
+    <a href="${url(lang, "all-on-4-fiyatlari/")}" class="btn btn-ghost" style="padding:10px 16px;">All-on-4 fiyatları</a>
     <a href="${url(lang, "hizmetler/implantoloji-implant-tedavisi/")}" class="btn btn-ghost" style="padding:10px 16px;">İmplantoloji hakkında</a>
   </div></section>`;
 
@@ -1935,6 +1936,86 @@ export function allOn4Page(lang) {
         publishedAt,
         updatedAt,
       }),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
+  };
+}
+
+/**
+ * TR All-on-4 fiyat sayfası — `/all-on-4-fiyatlari/` (DE/EN allOn4Page'in TR karşılığı, ayrı şablon).
+ * Öncesi/sonrası görseli, hasta sayısı ve süreli taahhüt bilinçli YOK. reviewedBy YOK: metni bir hekim
+ * incelemedi; gurbetçi sayfasındaki gibi yalnız tedaviyi yapan hekim gösterilir.
+ */
+export function allOn4PricePageTr() {
+  const lang = "tr";
+  const p = i18n.tr.allOn4Page;
+  const slug = "all-on-4-fiyatlari/";
+  const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const text = "font-size:16px;line-height:1.66;color:var(--muted);";
+  const facts = p.facts
+    .map((f, i) => `<tr style="${i % 2 ? "background:var(--cream);" : ""}border-top:1px solid rgba(43,35,24,.08);"><th scope="row" style="text-align:left;padding:13px 16px;font-weight:600;color:var(--ink-soft);">${f.label}</th><td style="padding:13px 16px;text-align:right;font-weight:700;color:var(--ink);">${f.value}</td></tr>`)
+    .join("");
+  const sections = p.sections
+    .map((s) => `<h2 style="font-size:22px;margin:32px 0 14px;">${s.h2}</h2>
+    ${s.p.map((x) => `<p style="${text}margin:0 0 14px;">${x}</p>`).join("")}
+    ${s.li ? `<ul style="${text}padding-left:20px;margin:0 0 14px;">${s.li.map((x) => `<li style="margin:0 0 8px;">${x}</li>`).join("")}</ul>` : ""}`)
+    .join("");
+  const stages = p.tripStages
+    .map((s, i) => `<div class="step" style="padding:22px;"><span class="step-n">${i + 1}</span>
+      <h3 style="font-size:17px;margin:12px 0 6px;">${s.t}</h3>
+      <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 8px;">${s.d}</p>
+      ${s.meta ? `<div style="font-size:13px;font-weight:700;color:var(--burgundy);">${s.meta}</div>` : ""}</div>`)
+    .join("");
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+  const link = (yol, etiket) => `<a href="${url(lang, yol)}" class="btn btn-ghost" style="padding:10px 16px;">${etiket}</a>`;
+
+  const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs, heroTwoOptionCta(waHref(null, lang), p.ctaPrimary, p.ctaPrimaryNote, p.ctaSecondary, p.ctaSecondaryNote))}
+  <section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.factsTitle}</h2>
+    <div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);"><table style="width:100%;border-collapse:collapse;font-size:15px;"><tbody>${facts}</tbody></table></div>
+    ${sections}
+  </div></section>
+  <section class="section section-alt"><div class="container" style="max-width:960px;">
+    <h2 style="font-size:22px;margin:0 0 18px;">${p.tripTitle}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;">${stages}</div>
+    <p style="font-size:14.5px;line-height:1.55;color:var(--muted-2);margin:18px 0 0;max-width:720px;">${p.hotelNote}</p>
+  </div></section>
+  <section class="section"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.doctorTitle}</h2>
+    <p style="${text}margin:0 0 32px;"><strong style="color:var(--ink);">${p.doctor.name}</strong> · ${p.doctor.title}</p>
+    <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
+    <div class="faq">${p.faqs.map(faqItem).join("")}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;">
+      ${link("dis-implant-fiyat/", i18n.tr.implantPricePage.h1)}
+      ${link("geo/all-on-4-nedir/", "All-on-4 nedir?")}
+      ${link(GURBETCI_SAYFASI, "Almanya'dan gelenler için seyahat planı")}
+      ${link("hizmetler/implantoloji-implant-tedavisi/", "İmplant tedavisi")}
+    </div>
+  </div></section>
+  ${contactSection(lang)}`;
+
+  const pageUrl = site.domain + url(lang, slug);
+  return {
+    body,
+    title: `${p.h1} — ${site.brand}`,
+    description: p.metaDescription,
+    lastmod: "2026-12-07",
+    jsonld: [
+      orgSchema(lang),
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        headline: p.h1,
+        description: p.metaDescription,
+        inLanguage: langBCP47[lang] || "tr-TR",
+        datePublished: "2026-12-07",
+        dateModified: "2026-12-07",
+        author: { "@id": site.domain + "/#organization" },
+        publisher: { "@id": site.domain + "/#organization" },
+        mainEntityOfPage: pageUrl,
+        url: pageUrl,
+      },
+      faqSchema(p.faqs),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
     ],
   };
