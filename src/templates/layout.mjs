@@ -6,8 +6,23 @@ import { resolveHreflangPaths, hoursLocalized, xDefaultLangFor } from "../data/s
 import { rtlLangs, L } from "../data/locale.mjs";
 import { icons } from "./icons.mjs";
 
-export const waHref = (text) =>
-  `https://wa.me/${site.whatsappRaw}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+// Default message used only when a call site passes no text of its own —
+// lets the CRM/panel attribute these clicks to "Web sitesi (SEO)" by the
+// sentence, vs. ad-landing pages which keep their own specific wording.
+const waOrganicDefault = {
+  tr: "Merhaba, web sitenizden yazıyorum",
+  en: "Hello, I'm writing from your website",
+  de: "Hallo, ich schreibe über Ihre Webseite",
+  fr: "Bonjour, je vous écris depuis votre site",
+  it: "Ciao, vi scrivo dal vostro sito",
+  ar: "مرحبًا، أكتب من موقعكم الإلكتروني",
+  ru: "Здравствуйте, пишу с вашего сайта",
+};
+
+export const waHref = (text, lang) => {
+  const msg = text || waOrganicDefault[lang] || waOrganicDefault.en;
+  return `https://wa.me/${site.whatsappRaw}?text=${encodeURIComponent(msg)}`;
+};
 
 // Prefix absolute site paths with optional preview basePath (GitHub Pages etc.).
 export const asset = (p = "") => {
@@ -115,7 +130,7 @@ function topbar(lang) {
     <span class="dot hide-sm"></span>
     <span class="hide-sm">${t.b}</span>
     <span class="dot hide-sm"></span>
-    <a href="${waHref()}" target="_blank" rel="noopener">${t.c}</a>
+    <a href="${waHref(null, lang)}" target="_blank" rel="noopener">${t.c}</a>
   </div></div>`;
 }
 
@@ -187,7 +202,7 @@ function header(lang, path, adLanding) {
       </div>
       ${links.map(([label, href]) => `<a href="${href}">${label}</a>`).join("\n      ")}
       <a href="${ctaHref}"${ctaAttr} class="btn btn-primary" style="margin-top:20px;">${n.cta}</a>
-      <a href="${waHref()}" class="btn btn-ghost" style="margin-top:10px;" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="${waHref(null, lang)}" class="btn btn-ghost" style="margin-top:10px;" target="_blank" rel="noopener">WhatsApp</a>
       <div style="margin-top:18px;">${langSwitch(lang, path)}</div>
     </div>
   </div>`;
@@ -202,7 +217,7 @@ function footer(lang) {
         <span class="footer-logo"><img src="${asset("/assets/img/logo.png")}" alt="${site.brand}"></span>
         <p style="font-size:14px;line-height:1.6;color:#8A7F6D;margin:0 0 18px;max-width:280px;">${t.footerTag}</p>
         <div class="socials">
-          <a href="${waHref()}" aria-label="WhatsApp" target="_blank" rel="noopener">${icons.wa.replace('width="24" height="24"', 'width="19" height="19"')}</a>
+          <a href="${waHref(null, lang)}" aria-label="WhatsApp" target="_blank" rel="noopener">${icons.wa.replace('width="24" height="24"', 'width="19" height="19"')}</a>
           <a href="${site.social.instagram}" aria-label="Instagram" target="_blank" rel="noopener">${icons.instagram}</a>
           <a href="${site.social.facebook}" aria-label="Facebook" target="_blank" rel="noopener">${icons.facebook}</a>
           <a href="${site.social.youtube}" aria-label="YouTube" target="_blank" rel="noopener">${icons.youtube}</a>
@@ -229,7 +244,7 @@ function footer(lang) {
       <div>
         <div class="footer-col-title">${t.footerContact}</div>
         <div class="footer-links">
-          <a href="${waHref()}" target="_blank" rel="noopener">WhatsApp: ${site.whatsapp}</a>
+          <a href="${waHref(null, lang)}" target="_blank" rel="noopener">WhatsApp: ${site.whatsapp}</a>
           <a href="tel:${site.phoneRaw}">${site.phone}</a>
           <a href="mailto:${site.email}">${site.email}</a>
           <span style="font-size:14px;color:#a89d8b;">${hoursLocalized[lang] || site.hours}</span>
@@ -247,7 +262,7 @@ function footer(lang) {
 }
 
 function floating(lang) {
-  return `<a href="${waHref()}" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener">${icons.wa.replace('width="24" height="24"', 'width="30" height="30"')}</a>
+  return `<a href="${waHref(null, lang)}" class="wa-float" aria-label="WhatsApp" target="_blank" rel="noopener">${icons.wa.replace('width="24" height="24"', 'width="30" height="30"')}</a>
   <button class="to-top" aria-label="Yukarı">${icons.arrow({ w: 20 })}</button>
   <div class="lightbox" data-lightbox><button class="lightbox-close" data-lightbox-close aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><img src="" alt=""></div>`;
 }
