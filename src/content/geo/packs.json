@@ -690,10 +690,10 @@
     "direct_answer": "1 günde implant; uygun kemik ve primer stabilite varsa implantın yerleştirilip üzerine aynı gün geçici kuron takılmasıdır. Kalıcı protez iyileşme sonrası yapılır; anında fonksiyon ve estetik sağlar.",
     "coverImage": "blog/blog-04-implant.jpg",
     "bullets": [
-      "Önce endikasyon netleştirilir (muayene + görüntüleme).",
-      "Seçenekler süre ve avantaj–dezavantaj ile anlatılır.",
-      "Tedavi günü steril protokol ve dijital planlama kullanılır.",
-      "Hijyen ve kontrol randevuları kalıcılığı belirler."
+      "Aynı gün takılan diş geçicidir; kalıcı diş kemik iyileşmesi tamamlandıktan sonra yapılır.",
+      "Her hastaya uygulanamaz: karar kemik yoğunluğu ve görüntülemeye göre muayenede verilir.",
+      "Tek implant 400 €'dan başlar; marka, diş sayısı ve greft ihtiyacı fiyatı değiştirir.",
+      "Yurt dışından gelenler için kalıcı diş ikinci bir geliş gerektirir."
     ],
     "faq": [
       {
@@ -701,8 +701,12 @@
         "a": "1 günde implant; uygun kemik ve primer stabilite varsa implantın yerleştirilip üzerine aynı gün geçici kuron takılmasıdır. Kalıcı protez iyileşme sonrası yapılır; anında fonksiyon ve estetik sağlar."
       },
       {
-        "q": "Ne kadar sürer?",
-        "a": "İşlem tipine göre aynı gün ile birkaç hafta arasında değişir."
+        "q": "1 günde implant kaç geliş sürer?",
+        "a": "Uygun vakalarda implant ve geçici diş tek seansta tamamlanabilir; kalıcı kuron için ek bir geliş gerekir. Kesin takvim muayene sonrası belirlenir."
+      },
+      {
+        "q": "1 günde implant fiyatı ne kadar?",
+        "a": "MediDent İstanbul'da tek implant 400 €'dan başlar. Tüm çene için All-on-4 tek çenede 3.450 €'dan, alt + üst çenede 6.900 €'dan başlar. Net rakam değerlendirme sonrası yazılı verilir."
       },
       {
         "q": "Üsküdar’da bu hizmet var mı?",
@@ -715,16 +719,16 @@
     ],
     "internal_links": [
       {
-        "href": "/hizmetler/",
-        "label": "Hizmetler"
-      },
-      {
         "href": "/blog/1-gunde-implant-hizli-kalici-cozum/",
-        "label": "Blog rehberi"
+        "label": "Aynı gün implant rehberi"
       },
       {
-        "href": "/geo/",
-        "label": "GEO bilgi bankası"
+        "href": "/dis-implant-fiyat/",
+        "label": "İstanbul diş implant fiyatları"
+      },
+      {
+        "href": "/all-on-4-fiyatlari/",
+        "label": "All-on-4 fiyatları"
       },
       {
         "href": "/iletisim/",
@@ -736,7 +740,8 @@
     "reviewer": "Dt. Metin Demir",
     "reviewedAt": "2026-11-23",
     "author": "Dt. Metin Demir",
-    "updatedAt": "2026-11-23"
+    "updatedAt": "2026-11-23",
+    "metaDescription": "1 günde implant: uygun vakada implant ve geçici diş aynı gün takılır, kalıcı diş iyileşme sonrası yapılır. Fiyat 400 €'dan başlar. Kaç geliş, kimlere uygun?"
   },
   {
     "lang": "tr",

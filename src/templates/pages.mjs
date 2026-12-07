@@ -116,12 +116,16 @@ function landingUi(lang) {
 
 function landingCtaBand(lang) {
   const ui = landingUi(lang);
+  // TR: organik hazır mesaj (null → waOrganicDefault.tr); önceden TR sayfada İngilizce mesaj çıkıyordu.
   const wa = waHref(
-    lang === "de"
+    lang === "tr"
+      ? null
+      : lang === "de"
       ? "Hallo, ich möchte eine kostenlose Foto-/Röntgen-Einschätzung."
       : lang === "fr"
         ? "Bonjour, je souhaite une évaluation gratuite par photo/radio."
-        : "Hello, I’d like a free photo / X-ray assessment."
+        : "Hello, I’d like a free photo / X-ray assessment.",
+    lang
   );
   return `<section class="section" style="padding-top:8px;padding-bottom:8px;"><div class="container" style="max-width:960px;">
     <div data-reveal style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;border-radius:20px;background:linear-gradient(135deg,var(--ink),#3a2f24);color:#fff;">
