@@ -33,8 +33,15 @@ const reviewedByLabel = {
   ru: "Медицинская проверка",
 };
 
-/** Clinic-confirmed reviewing doctor for commercial DE/EN landings (filled 2026-09-11). */
-const reviewingDoctor = doctors.find((d) => d.slug === "dr-ahmet-celik");
+/**
+ * Clinic-confirmed reviewing doctor for commercial DE/EN landings. Enes
+ * confirmed 2026-11-09 that "dr-ahmet-celik" is NOT a real clinic doctor —
+ * disabled 2026-12-07 (no replacement bio/photo confirmed yet for the real
+ * specialists, Dt. Metin Demir / Dt. Feyzanur Gül Köker, who aren't in the
+ * `doctors` array as full profiles). `landingDoctorCard`/`landingArticleSchema`
+ * both no-op safely when this is null — no fabricated name/bio shown.
+ */
+const reviewingDoctor = null;
 
 /** EN iç link: "turkey teeth" rehberine (turkish teeth / turkey teeth aramaları) diğer EN sayfalardan bağlantı. */
 const TURKEY_TEETH_GUIDE = "geo/turkey-teeth-what-they-are-and-how-to-avoid-problems/";
