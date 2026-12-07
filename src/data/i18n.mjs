@@ -2044,6 +2044,16 @@ export const i18n = {
       tableTitle: "Liste de prix complète",
       tableTreatment: "Traitement",
       tablePrice: "Prix",
+      quickAnswerTitle: "Réponse rapide : implant dentaire à Istanbul, prix et visites",
+      quickAnswer: [
+        { label: "Implant dentaire", value: "À partir de 400 € par implant (Straumann, Osstem ou Neodent, selon la marque et le cas)." },
+        { label: "All-on-4 / réhabilitation complète", value: "À partir de 3 450 € par mâchoire, à partir de 6 900 € pour les deux mâchoires (10 à 12 implants)." },
+        { label: "Couronne en zircone", value: "À partir de 200 € par dent (voir la liste de prix ci-dessous pour les paliers)." },
+        { label: "Voyage & séjour", value: "Pour les traitements plus importants (8+ dents/implants, réhabilitation complète), l'hôtel et le transfert aéroport à Istanbul sont inclus." },
+      ],
+      reviewerName: "Dt. Metin Demir",
+      reviewerTitle: "Spécialiste en implantologie",
+      reviewedAt: "2026-12-07",
       faqTitle: "Questions fréquentes sur les prix des soins dentaires en Turquie",
       faqs: [
         {
