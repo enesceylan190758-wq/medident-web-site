@@ -807,10 +807,33 @@ export function pricesPage(lang) {
       )
     : "";
 
+  // GEO alıntılanabilir kısa cevap bloğu — gerçek fiyat verisiyle, sadece
+  // i18n'de p.quickAnswer tanımlıysa render edilir (şimdilik DE).
+  const quickAnswerSection = p.quickAnswer
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <div data-reveal style="border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);padding:22px 24px;">
+      <h2 style="font-size:19px;margin:0 0 14px;">${p.quickAnswerTitle}</h2>
+      <dl style="margin:0;display:grid;gap:12px;">
+        ${p.quickAnswer
+          .map(
+            (qa) => `<div><dt style="font-weight:700;font-size:14px;color:var(--gold);margin:0 0 2px;">${qa.label}</dt><dd style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft);">${qa.value}</dd></div>`
+          )
+          .join("")}
+      </dl>
+    </div>
+  </div></section>`
+    : "";
+
+  const reviewLine = p.reviewerName
+    ? `<p style="font-size:13.5px;color:var(--muted-2);margin:12px 0 0;max-width:820px;">${lang === "de" ? "Inhalt geprüft von" : "İçerik incelendi"}: <strong style="color:var(--ink-soft);">${p.reviewerName}${p.reviewerTitle ? ` (${p.reviewerTitle})` : ""}</strong>${p.reviewedAt ? ` · ${lang === "de" ? "Aktualisiert" : "Güncelleme"}: ${p.reviewedAt}` : ""}</p>`
+    : "";
+
   const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs, heroCta)}
+  ${quickAnswerSection}
   <section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
     <h2 style="font-size:24px;margin:0 0 20px;">${p.tableTitle}</h2>
     ${table}
+    ${reviewLine}
   </div></section>
   ${hasTwoOptionCta ? landingCtaBand(lang) : ""}
   ${priceCalcSection(lang)}
@@ -832,6 +855,18 @@ export function pricesPage(lang) {
       orgSchema(lang),
       faqSchema(p.faqs),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+      ...(p.reviewerName
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "MedicalWebPage",
+              name: p.h1,
+              url: site.domain + url(lang, slug),
+              reviewedBy: { "@type": "Person", name: p.reviewerName, worksFor: { "@id": site.domain + "/#organization" } },
+              lastReviewed: p.reviewedAt || undefined,
+            },
+          ]
+        : []),
     ],
   };
 }
