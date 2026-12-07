@@ -12,6 +12,7 @@ import {
   resolveHreflangPaths,
   xDefaultLangFor,
   unemittedBlogPaths,
+  emptyIndexPaths,
   sitemapPriority,
   sitemapChangefreq,
   htmlLang,
@@ -85,6 +86,15 @@ function primaryArticleForService(byLang, serviceSlug) {
   return byLang.find((a) => a.service === serviceSlug) || null;
 }
 
+/** İçeriğin gerçek son değişiklik tarihi (YYYY-MM-DD); bilinmiyorsa undefined. */
+function contentDate(item) {
+  const dates = [item.updatedAt, item.reviewedAt, item.publishedAt]
+    .filter(Boolean)
+    .map((d) => String(d).slice(0, 10))
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d));
+  return dates.sort().at(-1);
+}
+
 function clean(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -121,7 +131,7 @@ function emit(lang, pathNoLang, rendered) {
     rendered.body
   );
   fs.writeFileSync(path.join(outDir, "index.html"), html);
-  if (!rendered.noindex) pages.push({ lang, path: pathNoLang, loc: site.domain + url(lang, pathNoLang) });
+  if (!rendered.noindex) pages.push({ lang, path: pathNoLang, loc: site.domain + url(lang, pathNoLang), lastmod: rendered.lastmod });
 }
 
 function build() {
@@ -142,6 +152,15 @@ function build() {
       }
     }
   }
+  // Yazısı olmayan blog/geo listeleri (FR/AR/RU) boş sayfadır: noindex + sitemap/hreflang dışı.
+  emptyIndexPaths.clear();
+  for (const lang of site.languages) {
+    if (!ARTICLES.some((a) => a.lang === lang && !unemittedBlogPaths.has(`${lang}:blog/${a.slug}/`)))
+      emptyIndexPaths.add(`${lang}:blog/`);
+    if (!GEO_PACKS.some((g) => g.lang === lang)) emptyIndexPaths.add(`${lang}:geo/`);
+  }
+  const indexPage = (lang, p, rendered) =>
+    emit(lang, p, emptyIndexPaths.has(`${lang}:${p}`) ? { ...rendered, noindex: "follow" } : rendered);
   for (const g of GEO_PACKS) {
     for (const link of g.internal_links || []) {
       if (link && mirrorTarget.has(link.href)) link.href = mirrorTarget.get(link.href);
@@ -188,13 +207,13 @@ function build() {
       excerpt: a.excerpt,
       coverImage: a.coverImage || null,
     }));
-    emit(lang, "blog/", blogIndexPage(lang, blogList));
-    for (const a of blogArticles) emit(lang, "blog/" + a.slug + "/", articlePage(lang, a, a.service));
+    indexPage(lang, "blog/", blogIndexPage(lang, blogList));
+    for (const a of blogArticles) emit(lang, "blog/" + a.slug + "/", { ...articlePage(lang, a, a.service), lastmod: contentDate(a) });
 
     // GEO packs — language-specific (EN/DE tourism packs + TR)
     const geoForLang = GEO_PACKS.filter((g) => g.lang === lang);
-    emit(lang, "geo/", geoIndexPage(lang, geoForLang));
-    for (const g of geoForLang) emit(lang, "geo/" + g.slug + "/", geoPackPage(lang, g));
+    indexPage(lang, "geo/", geoIndexPage(lang, geoForLang));
+    for (const g of geoForLang) emit(lang, "geo/" + g.slug + "/", { ...geoPackPage(lang, g), lastmod: contentDate(g) });
 
     // Static pages
     emit(lang, "hakkimizda/", aboutPage(lang));
@@ -259,7 +278,8 @@ function build() {
 }
 
 function writeSitemap() {
-  const today = new Date().toISOString().slice(0, 10);
+  // lastmod yalnız gerçek içerik tarihi bilinen sayfalarda yazılır. Her build'de 311 sayfaya
+  // "bugün" yazmak Google'ın lastmod'a güvenmemesine yol açar (yanlış tarih, hiç tarihten kötüdür).
   const urls = pages
     .map((p) => {
       const priority = sitemapPriority(p.lang, p.path);
@@ -275,8 +295,7 @@ function writeSitemap() {
       const xDefLang = xDefaultLangFor(map, p.lang);
       const xDefaultHref = absUrl(xDefLang, map[xDefLang] || p.path);
       return `  <url>
-    <loc>${p.loc}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${p.loc}</loc>${p.lastmod ? `\n    <lastmod>${p.lastmod}</lastmod>` : ""}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${xhtml}
@@ -410,7 +429,7 @@ ErrorDocument 404 /404.html
 function writeExtras() {
   // Minimal 404
   const notFound = layout(
-    { lang: "tr", path: "404/", title: "404 — " + site.brand, description: "Sayfa bulunamadı", jsonld: [] },
+    { lang: "tr", path: "404/", title: "404 — " + site.brand, description: "Sayfa bulunamadı", jsonld: [], noindex: "follow" },
     `<section class="section" style="text-align:center;"><div class="container"><h1 style="font-size:64px;">404</h1><p class="lead" style="margin:0 auto 24px;">Aradığınız sayfa bulunamadı.</p><a class="btn btn-primary" href="/">Ana sayfa</a></div></section>`
   );
   fs.writeFileSync(path.join(DIST, "404.html"), notFound);

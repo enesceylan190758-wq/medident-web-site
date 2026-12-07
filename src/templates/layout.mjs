@@ -74,7 +74,7 @@ function head({ lang, title, description, path, image, jsonld = [], ogType = "we
     <meta name="description" content="${escapeAttr(description)}">
     <link rel="canonical" href="${canonical}">
     ${site.tracking.gscVerify ? `<meta name="google-site-verification" content="${site.tracking.gscVerify}">` : ""}
-    <meta name="robots" content="${noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"}">
+    <meta name="robots" content="${noindex ? noindex === "follow" ? "noindex,follow" : "noindex,nofollow" : "index,follow,max-image-preview:large"}">
     ${alts}
     <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">
     <meta property="og:type" content="${ogType}">

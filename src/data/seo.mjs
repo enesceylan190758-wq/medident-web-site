@@ -18,6 +18,13 @@ export const hoursLocalized = {
  */
 export const unemittedBlogPaths = new Set();
 
+/**
+ * İçeriği olmayan blog/geo liste sayfaları — "lang:blog/" (ör. FR/AR/RU'da hiç yazı yokken).
+ * build.mjs doldurur; bu sayfalar noindex,follow olur, sitemap'e ve hreflang kümesine girmez.
+ * O dile ilk yazı eklendiğinde kendiliğinden indexlenir hale gelir.
+ */
+export const emptyIndexPaths = new Set();
+
 /** Blog topic groups → slugs per language (only emit hreflang when all present). */
 export const blogTopicGroups = [
   {
@@ -290,7 +297,9 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     p.startsWith("hizmetler/") || p.startsWith("doktorlar/");
 
   if (isExactShared || isServiceOrDoctor) {
-    return Object.fromEntries(site.languages.map((l) => [l, withSlash]));
+    return Object.fromEntries(
+      site.languages.filter((l) => !emptyIndexPaths.has(`${l}:${withSlash}`)).map((l) => [l, withSlash])
+    );
   }
 
   // Price/cost landing page — DE/EN/FR only, keyword-researched slugs differ per language
