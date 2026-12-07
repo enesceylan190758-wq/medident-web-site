@@ -636,6 +636,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
       description: article.excerpt,
       inLanguage: langBCP47[lang] || "en-US",
       datePublished: article.publishedAt || undefined,
+      dateModified: article.updatedAt || article.publishedAt || undefined,
       image: ogImage,
       author: { "@id": site.domain + "/#organization" },
       publisher: { "@id": site.domain + "/#organization" },
@@ -692,6 +693,30 @@ export function aboutPage(lang) {
 export function contactPage(lang) {
   const t = i18n[lang];
   const crumbs = [crumbHome(lang), { name: t.nav.contact, href: url(lang, "iletisim/") }];
+  const districtsSection = t.contactDistrictsTitle
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+      <h2 style="font-size:22px;margin:0 0 12px;">${t.contactDistrictsTitle}</h2>
+      <p style="color:var(--ink-soft);margin:0 0 16px;">${t.contactDistrictsLead}</p>
+      ${
+        t.contactDistricts?.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:8px;">${t.contactDistricts
+              .map(
+                (d) =>
+                  `<span style="background:var(--cream-2);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--ink-soft);">${d}</span>`
+              )
+              .join("")}</div>`
+          : ""
+      }
+    </div></section>`
+    : "";
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+  const faqSection =
+    t.contactFaqs?.length
+      ? `<section class="section section-alt"><div class="container" style="max-width:820px;">
+      <h2 style="font-size:22px;margin:0 0 20px;">${t.faqTitle}</h2>
+      <div class="faq" data-reveal>${t.contactFaqs.map(faqItem).join("")}</div>
+    </div></section>`
+      : "";
   const body = `${pageHero(lang, t.contactEyebrow, t.contactTitle, t.contactLead, crumbs)}
   <section class="section" style="padding-top:0;padding-bottom:0;"><div class="container" data-quote-summary style="display:none;"></div></section>
   ${contactSection(lang, { heading: false })}
@@ -699,12 +724,18 @@ export function contactPage(lang) {
     <div style="border-radius:20px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/7;background:var(--sand);">
       <iframe src="${site.mapsEmbed}" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${site.brand}"></iframe>
     </div>
-  </div></section>`;
+  </div></section>
+  ${districtsSection}
+  ${faqSection}`;
   return {
     body,
     title: `${t.nav.contact} — ${site.brand}`,
     description: t.contactLead,
-    jsonld: [orgSchema(lang), breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href })))],
+    jsonld: [
+      orgSchema(lang),
+      ...(t.contactFaqs?.length ? [faqSchema(t.contactFaqs)] : []),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
   };
 }
 
