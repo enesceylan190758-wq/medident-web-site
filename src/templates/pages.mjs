@@ -2202,13 +2202,14 @@ export function reviewsPage(lang) {
   <section class="section" style="padding-top:clamp(40px,5vw,64px);"><div class="container">
     <div class="grid-auto">${t.reviews.map(review).join("")}</div>
     <div style="text-align:center;margin-top:36px;"><a href="${site.mapsUrl}" class="btn btn-ghost" target="_blank" rel="noopener">Google ${L(uiBits.googleReviews, lang)} ${icons.arrowSm}</a></div>
+    ${videoBlocks(lang, "yorumlar/")}
   </div></section>
   ${contactSection(lang)}`;
   return {
     body,
     title: `${t.nav.reviews} — ${site.brand}`,
     description: t.reviewsLead,
-    jsonld: [orgSchema(lang), breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href })))],
+    jsonld: [orgSchema(lang), ...videoSchemas(lang, "yorumlar/"), breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href })))],
   };
 }
 

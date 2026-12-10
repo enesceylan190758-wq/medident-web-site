@@ -24,5 +24,16 @@ export const videos = [
     uploadDate: "2026-12-07T12:00:00+03:00",
     transcript: "4 ay öncesine kadar dişlerimle ilgili çok sorun yaşadım ve gülümsemeyi bilmiyordum bile. Almanya'dan geliyorum, arkadaş tavsiyesi üzerine geldim ama şu an işlemlerim bitti. Korktuğum gibi geçmedi, çok rahat ve güzel bir tedavi sürecim oldu.",
   },
+  {
+    id: "guelsen-de",
+    sayfa: "de:yorumlar/",
+    title: "Patientin aus Deutschland erzählt: Gülşen",
+    description: "Eine MediDent-Istanbul-Patientin, die in Deutschland lebt, erzählt über ihre Zahnbehandlung und das Ergebnis.",
+    src: K + "b5b40846-0bf1-4d65-afeb-eacf16c65edc.mp4",
+    poster: K + "9d90cbe7-d531-4e0a-b520-44e817783bab.jpg",
+    seconds: 23,
+    uploadDate: "2026-12-10T10:00:00+03:00",
+    transcript: "Hallo, ich heiße Gülşen. Ich lebe in Deutschland. Er hat mir sehr viele Ideen gegeben, wie man die Zähne am besten macht. Ich habe die Zähne alle in Ordnung bringen lassen, bin sehr glücklich und kann jetzt wieder natürlich lächeln.",
+  },
 ];
 export const videosFor = (lang, path) => videos.filter((v) => v.sayfa === `${lang}:${path}`);
