@@ -46,5 +46,16 @@ export const videos = [
     uploadDate: "2026-12-14T07:30:00+03:00",
     transcript: "Önce başka yerde dişlerimi yaptırmıştım ama hiç memnun kalmamıştım. Burada çok güzel karşıladılar beni. Dişlerimi yaptım, çok memnun kaldım. Ben Almanya'dan geliyorum. Önce dişlerimden pek memnun değildim. MediDent İstanbul'la tanıştım. Mutlu olduğum dişlerime kavuştum.",
   },
+  {
+    id: "almanyadan-gelen-hasta-zirkonyum",
+    sayfa: "tr:geo/zirkonyum-kaplama-nedir/",
+    title: "Almanya'dan diş tedavisine gelen hastamız anlatıyor",
+    description: "Almanya'dan arkadaş tavsiyesiyle MediDent İstanbul'a gelen bir hasta tedavi sürecini anlatıyor.",
+    src: K + "8fd71eb2-983c-4dae-acc5-3f71df436965.mp4",
+    poster: K + "a39c95be-dcc9-4a99-a870-a5272e182fb3.jpg",
+    seconds: 20,
+    uploadDate: "2026-12-07T12:00:00+03:00",
+    transcript: "4 ay öncesine kadar dişlerimle ilgili çok sorun yaşadım ve gülümsemeyi bilmiyordum bile. Almanya'dan geliyorum, arkadaş tavsiyesi üzerine geldim ama şu an işlemlerim bitti. Korktuğum gibi geçmedi, çok rahat ve güzel bir tedavi sürecim oldu.",
+  },
 ];
 export const videosFor = (lang, path) => videos.filter((v) => v.sayfa === `${lang}:${path}`);
