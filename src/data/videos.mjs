@@ -35,5 +35,16 @@ export const videos = [
     uploadDate: "2026-12-10T10:00:00+03:00",
     transcript: "Hallo, ich heiße Gülşen. Ich lebe in Deutschland. Er hat mir sehr viele Ideen gegeben, wie man die Zähne am besten macht. Ich habe die Zähne alle in Ordnung bringen lassen, bin sehr glücklich und kann jetzt wieder natürlich lächeln.",
   },
+  {
+    id: "baska-yerde-memnun-kalmadi",
+    sayfa: "tr:geo/porselen-lamina-nedir/",
+    title: "Başka yerde memnun kalmayan hastalarımız anlatıyor",
+    description: "Dişlerini önce başka bir yerde yaptırıp memnun kalmayan ve Almanya'dan gelen MediDent İstanbul hastaları tedavi sonrasını anlatıyor.",
+    src: K + "59aa3e1f-2d0a-4b79-8205-578effa6ea03.mp4",
+    poster: K + "d75ddb54-bc13-4f1f-b657-378ed64f22e8.jpg",
+    seconds: 19,
+    uploadDate: "2026-12-14T07:30:00+03:00",
+    transcript: "Önce başka yerde dişlerimi yaptırmıştım ama hiç memnun kalmamıştım. Burada çok güzel karşıladılar beni. Dişlerimi yaptım, çok memnun kaldım. Ben Almanya'dan geliyorum. Önce dişlerimden pek memnun değildim. MediDent İstanbul'la tanıştım. Mutlu olduğum dişlerime kavuştum.",
+  },
 ];
 export const videosFor = (lang, path) => videos.filter((v) => v.sayfa === `${lang}:${path}`);

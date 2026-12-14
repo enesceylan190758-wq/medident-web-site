@@ -380,13 +380,26 @@ const geoConversionCopy = {
     priceListLabel: "Zur vollständigen Preisliste",
     priceListHref: "preise/",
   },
+  // TR: rakamlar bot_settings.price_list'ten; WhatsApp mesajı null → dilin hazır mesajı ("Web sitesi (SEO)" kaynağı).
+  tr: {
+    eyebrow: "MediDent İstanbul gerçek fiyatları",
+    items: [
+      { amount: "180 €'dan", label: "zirkonyum kaplama, diş başı" },
+      { amount: "120 €", label: "kompozit bonding, diş başı" },
+      { amount: "3.200 €'dan", label: "Hollywood Smile, 16 diş" },
+    ],
+    waLabel: "WhatsApp'tan fotoğraf gönderin",
+    waMessage: null,
+    priceListLabel: "İmplant ve kaplama fiyatları",
+    priceListHref: "dis-implant-fiyat/",
+  },
 };
 
 /** Above-the-fold price glance + WhatsApp CTA for a high-traffic, low-conversion GEO page.
  * Real numbers only, pulled from the same priceCalc figures used sitewide — never invented. */
 function geoConversionBand(lang) {
   const c = geoConversionCopy[lang] || geoConversionCopy.en;
-  const wa = waHref(c.waMessage);
+  const wa = waHref(c.waMessage, lang);
   const stats = c.items
     .map(
       (it) => `<div><div style="font-size:21px;font-weight:800;color:var(--ink);">${it.amount}</div><div style="font-size:13px;color:var(--muted-2);">${it.label}</div></div>`
@@ -2351,6 +2364,7 @@ export function geoPackPage(lang, pack) {
       <h2>${keyPointsHeading[lang] || keyPointsHeading.en}</h2>
       <ul>${(pack.bullets || []).map((b) => `<li>${b}</li>`).join("")}</ul>
       ${sectionsHtml}
+      ${videoBlocks(lang, "geo/" + pack.slug + "/")}
       <h2>${faqHeading[lang] || faqHeading.en}</h2>
       ${(pack.faq || []).map((f) => `<h3>${f.q}</h3><p>${f.a}</p>`).join("")}
       ${pack.showConversionBand ? geoConversionBand(lang) : ""}
@@ -2383,7 +2397,8 @@ export function geoPackPage(lang, pack) {
   }
   return {
     body,
-    title: `${pack.question || pack.title} — ${site.brand}`,
+    // seoTitle: Search Console sorgusuna göre ayarlanmış <title> (yoksa soru başlığı).
+    title: pack.seoTitle || `${pack.question || pack.title} — ${site.brand}`,
     description: metaDesc,
     image: ogImage,
     ogType: "article",
@@ -2393,6 +2408,7 @@ export function geoPackPage(lang, pack) {
       faqSchema(pack.faq || []),
       articleLd,
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+      ...videoSchemas(lang, "geo/" + pack.slug + "/"),
     ],
   };
 }

@@ -164,14 +164,28 @@
     "bucket": "kategori",
     "question": "Porselen lamina nedir?",
     "title": "Porselen lamina nedir",
-    "direct_answer": "Porselen lamina (veneer), ön diş yüzeyine yapıştırılan ince seramik kabuktur; renk, şekil ve küçük hizalanma sorunlarını minimum diş aşındırmasıyla düzeltir.",
+    "direct_answer": "Porselen lamina (veneer), ön dişlerin yüzeyine yapıştırılan 0,3–0,7 mm kalınlığında ince seramik kabuktur; renk, şekil, kırık ve küçük aralık sorunlarını az diş aşındırmasıyla düzeltir. MediDent İstanbul'da dijital planlamayla genelde 5–7 günde, tek İstanbul gelişinde 2–3 randevuda tamamlanır.",
     "bullets": [
       "Genelde 0,3–0,7 mm aşındırma yeterlidir; bonding'e göre daha kalıcıdır.",
       "Leke tutmaz; doğal ışık geçirgenliği yüksektir.",
       "Kırık diş, aralık kapatma ve renk düzeltmede idealdir.",
-      "Laboratuvar aşaması nedeniyle genelde 2–3 randevu gerekir."
+      "Laboratuvar aşaması nedeniyle genelde 2–3 randevu gerekir.",
+      "Gülüşte görünen ön dişlerde uygulanır; arka dişlerde ve çok yıpranmış ya da kanal tedavili dişlerde genelde zirkonyum kaplama tercih edilir.",
+      "Şiddetli diş sıkma (bruksizm) ya da tedavi edilmemiş diş eti hastalığı varsa önce bu sorunlar ele alınır."
     ],
     "faq": [
+      {
+        "q": "Porselen lamina fiyatı ne kadar?",
+        "a": "Lamina fiyatı kaç dişe yapılacağına, seramik türüne ve dişlerin durumuna göre muayene sonrası netleşir. Gülüş fotoğraflarınızı WhatsApp'tan gönderirseniz ücretsiz ön değerlendirme ve tahmini plan alırsınız."
+      },
+      {
+        "q": "Porselen lamina kaç günde yapılır, kaç kez gelmem gerekir?",
+        "a": "Dijital akışla genelde 5–7 gün sürer ve tek İstanbul gelişi yeterlidir; bu sürede 2–3 randevu yapılır."
+      },
+      {
+        "q": "Lamina yapılırken ağrı olur mu?",
+        "a": "Hazırlık lokal anestezi altında yapılır. Aşındırma az olduğu için işlemden sonra birkaç gün hafif hassasiyet dışında genelde şikâyet olmaz."
+      },
       {
         "q": "Lamina mı bonding mi?",
         "a": "Tek seans ve düşük maliyet için bonding; uzun ömür ve renk stabilitesi için lamina."
@@ -183,20 +197,24 @@
       {
         "q": "Geri alınabilir mi?",
         "a": "Minimal prep vakalarda sınırlı; aşındırma yapıldıysa geri dönüş zordur — planlama kritiktir."
-      },
-      {
-        "q": "İstanbul'da süre",
-        "a": "Dijital akışla 5–7 gün; geçici veneer ile estetik korunur."
       }
     ],
     "internal_links": [
       {
-        "href": "/hizmetler/",
-        "label": "Hizmetler"
+        "href": "/hizmetler/estetik-dis-hekimligi/",
+        "label": "Estetik diş hekimliği"
       },
       {
-        "href": "/geo/",
-        "label": "GEO"
+        "href": "/blog/porselen-lamina-mi-zirkonyum-mu/",
+        "label": "Lamina mı zirkonyum mu?"
+      },
+      {
+        "href": "/geo/zirkonyum-kaplama-nedir/",
+        "label": "Zirkonyum kaplama nedir?"
+      },
+      {
+        "href": "/blog/hollywood-smile-nedir-kimlere-uygun/",
+        "label": "Hollywood Smile"
       },
       {
         "href": "/iletisim/",
@@ -208,8 +226,45 @@
     "coverImage": "blog/blog-06-gulush.jpg",
     "author": "MediDent Istanbul Clinical Team",
     "reviewer": "Dt. Feyzanur Gül Köker",
-    "reviewedAt": "2026-11-23",
-    "updatedAt": "2026-11-23"
+    "reviewedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "seoTitle": "Porselen Lamina Nedir? Kaç Günde Yapılır, Fiyatı Nasıl Belirlenir — MediDent İstanbul",
+    "metaDescription": "Porselen lamina nedir, kimlere uygun, kaç günde biter? 0,3–0,7 mm ince seramik, 5–7 gün, tek gelişte 2–3 randevu. Lamina mı zirkonyum mu, fiyat nasıl belirlenir.",
+    "sections": [
+      {
+        "h2": "Kısa bilgi: porselen lamina bir bakışta",
+        "paragraphs": [
+          "<strong>Nedir:</strong> Ön diş yüzeyine yapıştırılan ince seramik kabuk (veneer). Dişin tamamını değil, yalnız ön yüzünü kaplar.",
+          "<strong>Kaç gün sürer:</strong> Dijital akışla genelde 5–7 gün.",
+          "<strong>Kaç kez gelmek gerekir:</strong> Tek İstanbul gelişi yeterlidir; bu süre içinde 2–3 randevu yapılır (muayene ve ölçü, prova, yapıştırma).",
+          "<strong>Ne kadar aşındırılır:</strong> Genelde 0,3–0,7 mm; tam kaplama gerektiren zirkonyuma göre daha az.",
+          "<strong>Fiyatı:</strong> Lamina fiyatı diş sayısına, seramik türüne ve dişlerin durumuna göre muayene sonrası netleşir; WhatsApp'tan gönderilen fotoğraflarla ön değerlendirme ücretsizdir. Karşılaştırma için kliniğimizde kompozit bonding diş başı 120 €, zirkonyum kaplama diş başı 180 €'dan, 16 dişlik Hollywood Smile 3.200 €'dan başlar.",
+          "<strong>Kimlere uygun:</strong> Renk değişikliği, kırık ya da aşınmış ön dişler, küçük aralıklar ve hafif çapraşıklık."
+        ]
+      },
+      {
+        "h2": "Porselen lamina adım adım nasıl yapılır?",
+        "paragraphs": [
+          "<strong>1. Muayene ve gülüş planı:</strong> Ağız içi muayene, fotoğraf ve gerekirse röntgen alınır; hangi dişlere lamina yapılacağı ve renk birlikte belirlenir.",
+          "<strong>2. Hazırlık ve ölçü:</strong> Lokal anestezi altında diş yüzeyi az miktarda aşındırılır, dijital ölçü alınır. Laboratuvar aşamasında estetik bozulmasın diye geçici veneer takılabilir.",
+          "<strong>3. Laboratuvar üretimi:</strong> Laminalar ölçüye göre kişiye özel üretilir.",
+          "<strong>4. Prova ve yapıştırma:</strong> Renk ve uyum ağızda kontrol edilir, onayınızdan sonra laminalar kalıcı olarak yapıştırılır ve ısırma kontrol edilir."
+        ]
+      },
+      {
+        "h2": "Lamina mı zirkonyum mu?",
+        "paragraphs": [
+          "Dişlerin yapısı sağlam, sorun yalnız renk ya da şekilse lamina daha az aşındırmayla sonuç verir. Diş büyük dolgulu, kırık, kanal tedavili ya da çok yıpranmışsa dişi tamamen saran <a href=\"/geo/zirkonyum-kaplama-nedir/\">zirkonyum kaplama</a> daha uygundur. İki yöntemin farkını <a href=\"/blog/porselen-lamina-mi-zirkonyum-mu/\">porselen lamina mı zirkonyum mu</a> yazımızda ayrıntılı anlattık; karar her zaman muayenede hekimle birlikte verilir."
+        ]
+      },
+      {
+        "h2": "Yurt dışından gelenler için",
+        "paragraphs": [
+          "Almanya ve Avrupa'dan gelen hastalarımız önce WhatsApp'tan gülüş fotoğraflarını gönderir; hekim ön planı ve tahmini süreyi bildirir. Lamina için İstanbul'da 5–7 günlük bir kalış planlamak çoğu vakada yeterlidir. Kliniğimiz Üsküdar Acıbadem'dedir; süreç hakkında <a href=\"/blog/almanya-dan-istanbula-dis-tedavisi/\">Almanya'dan İstanbul'a diş tedavisi</a> rehberine bakabilirsiniz."
+        ]
+      }
+    ],
+    "showConversionBand": true
   },
   {
     "lang": "tr",
