@@ -111,14 +111,24 @@
     "bucket": "kategori",
     "question": "Zirkonyum kaplama nedir?",
     "title": "Zirkonyum kaplama nedir",
-    "direct_answer": "Zirkonyum kaplama, yüksek dayanımlı zirkonya seramikten üretilen metal içermeyen tam diş kronudur; ön ve arka dişlerde estetik ve fonksiyon için tercih edilir.",
+    "direct_answer": "Zirkonyum kaplama, yüksek dayanımlı zirkonya seramikten üretilen, metal içermeyen tam diş kronudur; ön ve arka dişlerde estetik ve çiğneme fonksiyonu için tercih edilir. MediDent İstanbul'da diş başı 180 €'dan başlar ve dijital ölçüyle genelde 3–7 günde, tek İstanbul gelişinde tamamlanır.",
     "bullets": [
       "CAD/CAM ile dijital ölçüden üretilir; renk stabilitesi ve diş eti uyumu yüksektir.",
       "Metal alerjisi olan hastalarda tercih edilir; MR çekiminde sorun çıkarmaz.",
       "Köprü protezlerde ve implant üstü kronlarda dayanım avantajı sağlar.",
-      "İyi bakımla 10–15+ yıl kullanılabilir."
+      "İyi bakımla 10–15+ yıl kullanılabilir.",
+      "Dişi tamamen sardığı için büyük dolgulu, kırık, kanal tedavili ya da çok yıpranmış dişlerde laminaya göre daha uygundur.",
+      "Metal destekli porselenin aksine diş eti kenarında gri-mor çizgi yapmaz."
     ],
     "faq": [
+      {
+        "q": "Zirkonyum kaplama fiyatı ne kadar?",
+        "a": "MediDent İstanbul'da zirkonyum kaplama diş başı 180 €'dan başlar. Kesin tutar diş sayısına ve dişlerin durumuna göre muayene sonrası netleşir; fotoğrafla ön değerlendirme ücretsizdir."
+      },
+      {
+        "q": "Zirkonyum kaplama kaç günde yapılır?",
+        "a": "Doğal diş üzerine dijital ölçüyle genelde 3–7 gün sürer ve tek İstanbul gelişi yeterlidir; implant üstü kronlar implant kemikle kaynaştıktan sonra yapılır."
+      },
       {
         "q": "Zirkonyum mu porselen mi?",
         "a": "Ön dişte translüsens için porselen kaplı zirkonyum; arka diş ve köprüde monolitik zirkonyum sık tercih edilir."
@@ -138,12 +148,20 @@
     ],
     "internal_links": [
       {
-        "href": "/hizmetler/",
-        "label": "Hizmetler"
+        "href": "/hizmetler/protezler/",
+        "label": "Protezler"
       },
       {
-        "href": "/geo/",
-        "label": "GEO"
+        "href": "/dis-implant-fiyat/",
+        "label": "İmplant ve kaplama fiyatları"
+      },
+      {
+        "href": "/geo/porselen-lamina-nedir/",
+        "label": "Porselen lamina nedir?"
+      },
+      {
+        "href": "/istanbulda-implant-ve-zirkonyum/",
+        "label": "İstanbul'da implant ve zirkonyum"
       },
       {
         "href": "/iletisim/",
@@ -155,8 +173,45 @@
     "coverImage": "blog/blog-01-zirkonyum.jpg",
     "author": "MediDent Istanbul Clinical Team",
     "reviewer": "Dt. Feyzanur Gül Köker",
-    "reviewedAt": "2026-11-23",
-    "updatedAt": "2026-11-23"
+    "reviewedAt": "2026-12-14",
+    "updatedAt": "2026-12-14",
+    "seoTitle": "Zirkonyum Kaplama Nedir? Fiyatı, Kaç Günde Yapılır, Kimlere Uygun — MediDent İstanbul",
+    "metaDescription": "Zirkonyum kaplama nedir, fiyatı ne kadar, kaç günde biter? Metal içermeyen zirkonya kron: diş başı 180 €'dan, 3–7 gün, tek gelişte 2–3 randevu. Üsküdar Acıbadem.",
+    "sections": [
+      {
+        "h2": "Kısa bilgi: zirkonyum kaplama bir bakışta",
+        "paragraphs": [
+          "<strong>Nedir:</strong> Dişin tamamını saran, metal içermeyen zirkonya seramik kron.",
+          "<strong>Fiyatı:</strong> MediDent İstanbul'da diş başı 180 €'dan başlar. Kesin tutar diş sayısına, köprü ya da implant üstü olmasına ve dişlerin durumuna göre muayene sonrası netleşir; WhatsApp'tan gönderilen fotoğraflarla ön değerlendirme ücretsizdir.",
+          "<strong>Kaç gün sürer:</strong> Doğal diş üzerine dijital ölçüyle genelde 3–7 gün.",
+          "<strong>Kaç kez gelmek gerekir:</strong> Doğal dişlerde tek İstanbul gelişi yeterlidir; bu sürede genelde 2–3 randevu yapılır (muayene ve ölçü, prova, yapıştırma). İmplant üstü kronlar, implantın kemikle kaynaşmasından sonra ayrı bir gelişte yapılır.",
+          "<strong>Ne kadar aşındırılır:</strong> Tam kaplama olduğu için dişin her yüzünden az miktarda aşındırma gerekir; lamina kadar az değildir.",
+          "<strong>Kimlere uygun:</strong> Renk ve şekil bozukluğu olan, kırık, büyük dolgulu ya da kanal tedavili dişler; eksik diş için köprü ve implant üstü kron."
+        ]
+      },
+      {
+        "h2": "Zirkonyum kaplama adım adım nasıl yapılır?",
+        "paragraphs": [
+          "<strong>1. Muayene ve plan:</strong> Ağız içi muayene ve röntgenle hangi dişlere kaplama yapılacağı, gerekiyorsa önce dolgu, kanal ya da diş eti tedavisi belirlenir.",
+          "<strong>2. Hazırlık ve dijital ölçü:</strong> Lokal anestezi altında dişler kaplamaya uygun hale getirilir, dijital ölçü alınır ve geçici kaplama takılır.",
+          "<strong>3. Laboratuvar üretimi:</strong> Kronlar CAD/CAM ile kişiye özel üretilir; ön dişlerde ışık geçirgenliği için porselen katmanlı zirkonyum tercih edilebilir.",
+          "<strong>4. Prova ve yapıştırma:</strong> Renk, uyum ve ısırma kontrol edilir; onayınızdan sonra kronlar kalıcı olarak yapıştırılır."
+        ]
+      },
+      {
+        "h2": "Zirkonyum mu lamina mı, zirkonyum mu porselen mi?",
+        "paragraphs": [
+          "Diş yapısı sağlam ve sorun yalnız renk ya da şekilse daha az aşındırmayla yapılan <a href=\"/geo/porselen-lamina-nedir/\">porselen lamina</a> düşünülebilir; diş zayıflamışsa zirkonyum kaplama daha uygundur. Ön dişte doğal görünüm için porselen katmanlı zirkonyum, arka diş ve köprüde monolitik zirkonyum sık kullanılır; farkları <a href=\"/geo/zirkonyum-porselen-kaplama-nedir/\">zirkonyum porselen kaplama</a> ve <a href=\"/blog/porselen-lamina-mi-zirkonyum-mu/\">porselen lamina mı zirkonyum mu</a> yazılarımızda anlattık."
+        ]
+      },
+      {
+        "h2": "Yurt dışından gelenler için",
+        "paragraphs": [
+          "Almanya ve Avrupa'dan gelen hastalarımız önce dişlerinin fotoğrafını ve varsa röntgenini WhatsApp'tan gönderir; hekim ön planı ve tahmini kalış süresini bildirir. Doğal diş üzerine zirkonyum için İstanbul'da 3–7 günlük kalış çoğu vakada yeterlidir. İmplant ve zirkonyumu birlikte planlayanlar için <a href=\"/istanbulda-implant-ve-zirkonyum/\">İstanbul'da implant ve zirkonyum</a> sayfasına bakabilirsiniz."
+        ]
+      }
+    ],
+    "showConversionBand": true
   },
   {
     "lang": "tr",
