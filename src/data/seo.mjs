@@ -231,9 +231,9 @@ export const geoTopicGroups = [
     de: null,
   },
   {
-    id: "uskudar",
-    tr: "uskudar-acibadem-dis-klinigi",
-    en: "uskudar-acibadem-dental-clinic",
+    id: "kartal",
+    tr: "kartal-dis-klinigi",
+    en: "kartal-dental-clinic",
     de: null,
   },
   {

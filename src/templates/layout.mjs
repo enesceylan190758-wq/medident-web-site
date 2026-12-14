@@ -317,10 +317,8 @@ export function orgSchema(lang = "tr") {
     availableLanguage: ["Turkish", "English", "German"],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Acıbadem Cd. 195F",
-      addressLocality: "Üsküdar",
+      addressLocality: "Kartal",
       addressRegion: "İstanbul",
-      postalCode: "34718",
       addressCountry: "TR",
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
