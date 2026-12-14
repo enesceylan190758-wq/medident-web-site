@@ -52,7 +52,7 @@ export const uiBits = {
     ru: "Дизайн улыбки и эстетическая стоматология",
   },
   homeDescription: {
-    de: "Zahnklinik Istanbul (Üsküdar): Zahnimplantate ab 400 €, Zirkonkronen, All-on-4 und Smile Design. Deutschsprachige Koordination, klarer Kostenvoranschlag nach Befund.",
+    de: "Zahnklinik Istanbul (Kartal): Zahnimplantate ab 400 €, Zirkonkronen, All-on-4 und Smile Design. Deutschsprachige Koordination, klarer Kostenvoranschlag nach Befund.",
   },
   notSure: {
     tr: "Henüz emin değilim",

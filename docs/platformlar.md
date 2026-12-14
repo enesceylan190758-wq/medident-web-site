@@ -5,6 +5,16 @@ klasik SEO için site dışında da görünür kılacak hasta platformları/dizi
 hazırlanmıştır. Kayıtları **Enes** kendisi açacak; bu dosya sadece hazırlık +
 kopyala-yapıştır metin sağlar.
 
+**ACİL NOT (2026-12-14):** Bir hasta telefonda "Kartal" dendiğini ama sitede
+"Üsküdar Acıbadem" gördüğünü bildirdi. Site koddaki adres artık Kartal'a
+düzeltildi (bu dosyadaki metinler de güncellendi), ANCAK bu dosyadaki eski
+"Üsküdar Acıbadem" metinleri daha önce Enes tarafından gerçekten bu platformlara
+(özellikle **Google İşletme Profili** — sitedeki Maps linki zaten mevcut bir
+profile işaret ediyor) kopyalanıp kaydedilmiş olabilir. Eğer kaydedildiyse, o
+profillerin adresini de Enes'in kendisinin Kartal olarak güncellemesi gerekir —
+bu depo/kod değişikliği Google Maps, WhatClinic, Bookimed, Trustpilot,
+Doktortakvimi gibi dış platform kayıtlarını değiştirmez.
+
 **Önemli not (doğruluk sınırı):** Bu oturumun ağ erişimi, aşağıdaki platformların
 resmi "kayıt ol / partner ol" sayfalarına doğrudan ulaşamadı (ağ kısıtlaması +
 arama sonuçları çoğunlukla güncel/resmi değildi — bazıları şikayet forumlarından,
@@ -26,7 +36,7 @@ profil metinlerine isim olarak konmadı).
 ## Ortak klinik bilgileri (tüm profillerde aynı kullanılsın)
 
 - **İsim:** MediDent İstanbul
-- **Adres:** Acıbadem, Acıbadem Cd. 195F, 34718 Üsküdar / İstanbul
+- **Adres:** Kartal / İstanbul (tam sokak/bina bilgisi henüz doğrulanmadı)
 - **Telefon:** +90 549 119 08 19 · **WhatsApp (santral):** +90 216 606 23 98
 - **E-posta:** info@medidentistanbul.com
 - **Web sitesi:** https://medidentistanbul.com
@@ -60,7 +70,7 @@ profil metinlerine isim olarak konmadı).
 - **Gereken belgeler:** Klinik adı, adres, iletişim, hizmet listesi, hekim
   bilgisi; resmi klinik ruhsatı istenebilir — kayıt formunda görünür.
 - **Profil metni (EN, kopyala-yapıştır):**
-  > MediDent İstanbul is a dental clinic in Acıbadem, Üsküdar, Istanbul, offering
+  > MediDent İstanbul is a dental clinic in Kartal, Istanbul, offering
   > implantology, zirconia crowns, veneers, Hollywood Smile, teeth whitening,
   > dentures, clear aligners (Invisalign), oral & maxillofacial surgery,
   > periodontology, root canal treatment and sedation dentistry. We welcome
@@ -84,7 +94,7 @@ profil metinlerine isim olarak konmadı).
   tamamlandığı belirtiliyor), klinik profili (hizmetler, fiyat aralığı,
   fotoğraflar, hekim bilgisi).
 - **Profil metni (EN):**
-  > MediDent İstanbul — a full-service dental clinic in Üsküdar, Istanbul,
+  > MediDent İstanbul — a full-service dental clinic in Kartal, Istanbul,
   > specialising in dental implants, All-on-4, zirconia crowns, veneers and
   > Hollywood Smile for international patients. Implants start from €400,
   > All-on-4 from €3,450 per jaw. Free photo/X-ray assessment on WhatsApp,
@@ -115,7 +125,7 @@ profil metinlerine isim olarak konmadı).
 - **Ücretli/ücretsiz ve belgeler:** Doğrulanamadı — klinikler bir "vetting"
   (inceleme) sürecinden geçiyor gibi görünüyor, kriterleri sitede olmalı.
 - **Profil metni (DE, Almanya odaklı platform için):**
-  > MediDent Istanbul ist eine Zahnklinik in Acıbadem, Üsküdar, Istanbul, mit
+  > MediDent Istanbul ist eine Zahnklinik in Kartal, Istanbul, mit
   > Implantologie, Zirkonkronen, Veneers, Hollywood Smile, Zahnaufhellung,
   > Zahnersatz, Invisalign, Mund-Kiefer-Gesichtschirurgie und Wurzelbehandlung.
   > Zahnimplantate ab 400 €, All-on-4 ab 3.450 € pro Kiefer. Kostenlose
@@ -139,7 +149,7 @@ profil metinlerine isim olarak konmadı).
   info@medidentistanbul.com), web sitesi doğrulaması; resmi belge genelde
   istenmez, e-posta/domain doğrulaması yeterli olur.
 - **Profil metni (EN, kısa "about" alanı için):**
-  > MediDent İstanbul is a dental clinic in Üsküdar, Istanbul, providing
+  > MediDent İstanbul is a dental clinic in Kartal, Istanbul, providing
   > implantology, zirconia crowns, veneers, Hollywood Smile, teeth whitening
   > and oral surgery for local and international patients. Free WhatsApp
   > photo assessment, written treatment plan before booking.
@@ -162,7 +172,7 @@ profil metinlerine isim olarak konmadı).
 - **Gereken belgeler:** Hekim diploma/diploma tescil bilgisi genelde istenir
   (platform hekim bazlı çalışıyor); klinik adresi ve iletişim bilgisi.
 - **Profil metni (TR):**
-  > MediDent İstanbul, Üsküdar Acıbadem'de implantoloji, zirkonyum kaplama,
+  > MediDent İstanbul, Kartal'da implantoloji, zirkonyum kaplama,
   > porselen lamina, Hollywood Smile, diş beyazlatma, protez, şeffaf plak
   > (Invisalign), ağız-diş-çene cerrahisi, periodontoloji ve kanal tedavisi
   > hizmeti veren bir diş kliniğidir. WhatsApp üzerinden ücretsiz foto/röntgen
@@ -182,7 +192,7 @@ profil metinlerine isim olarak konmadı).
 - **Gereken belgeler:** Gerçek adres doğrulaması (posta kartı, telefon araması
   veya video doğrulama — Google'ın o anki yöntemine göre değişir).
 - **Profil açıklaması (TR):**
-  > MediDent İstanbul, Üsküdar Acıbadem'de implant tedavisi, zirkonyum kaplama,
+  > MediDent İstanbul, Kartal'da implant tedavisi, zirkonyum kaplama,
   > porselen lamina, Hollywood Smile, diş beyazlatma, protez, şeffaf plak
   > (Invisalign) ve ağız-diş-çene cerrahisi hizmeti veren bir diş kliniğidir.
   > Yurt içi ve yurt dışından (özellikle Almanya ve Avrupa'dan) hastalara

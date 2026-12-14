@@ -8,21 +8,23 @@ export const site = {
   // Örn. "/medident-web-site" — GitHub Pages proje URL'si. Üretimde boş.
   basePath: previewBase.replace(/\/$/, ""),
   brand: "MediDent İstanbul",
-  // Real clinic contact (Üsküdar branch as primary)
+  // Real clinic contact (Kartal branch as primary — düzeltildi 2026-12-14, önceki Üsküdar/Acıbadem bilgisi yanlıştı)
   // tel: cep hattı — değiştirme. WhatsApp: santral (wa.me / form yönlendirme / schema).
   phone: "+90 549 119 08 19",
   phoneRaw: "+905491190819",
   whatsapp: "+90 216 606 23 98",
   whatsappRaw: "902166062398",
   email: "info@medidentistanbul.com",
-  address: "Acıbadem, Acıbadem Cd. 195F, 34718 Üsküdar/İstanbul",
-  addressShort: "Acıbadem, Üsküdar / İstanbul",
-  mapsUrl: "https://maps.app.goo.gl/LyzPE3yP7NGqZxSY6",
+  // Not: tam sokak/bina bilgisi elimizde yok — sadece ilçe doğrulandı (Kartal). Enes'ten tam adres gelince güncellenmeli.
+  address: "Kartal, İstanbul",
+  addressShort: "Kartal / İstanbul",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=MediDent+%C4%B0stanbul+Kartal",
   mapsEmbed:
-    "https://www.google.com/maps?q=Medident%20İstanbul%20Acıbadem%20Cd%20195F%20Üsküdar&output=embed",
+    "https://www.google.com/maps?q=Medident%20İstanbul%20Kartal&output=embed",
   hours: "Pazartesi – Cumartesi: 09:00 – 18:00",
   openingHours: ["Mo-Sa 09:00-18:00"],
-  geo: { lat: 40.9925, lng: 29.0435 },
+  // Kartal ilçe merkezi yaklaşık koordinatı (sokak seviyesinde kesin konum doğrulanınca güncellenmeli)
+  geo: { lat: 40.905, lng: 29.1886 },
   social: {
     instagram: "https://www.instagram.com/medidentistanbul/",
     facebook: "https://www.facebook.com/medidentistanbul",

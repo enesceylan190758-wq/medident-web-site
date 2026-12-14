@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Remaining gap pages: local Üsküdar, materials, accreditation, why cheaper */
+/** Remaining gap pages: local Kartal, materials, accreditation, why cheaper */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,22 +13,22 @@ const TEAM = "MediDent Istanbul Clinical Team";
 const pages = [
   {
     lang: "tr",
-    slug: "uskudar-acibadem-dis-klinigi",
+    slug: "kartal-dis-klinigi",
     bucket: "marka",
-    question: "Üsküdar Acıbadem'de diş kliniği ararken nelere bakılmalı?",
-    title: "Üsküdar Acıbadem diş kliniği rehberi",
+    question: "Kartal'da diş kliniği ararken nelere bakılmalı?",
+    title: "Kartal diş kliniği rehberi",
     coverImage: "blog/blog-10-klinik.jpg",
     direct_answer:
-      "Üsküdar Acıbadem'de diş kliniği seçerken fiziksel adresin doğruluğu, sterilizasyon, dijital görüntüleme (panoramik/3D), isimli hekim kadrosu ve randevu erişilebilirliği birlikte değerlendirilmelidir; MediDent İstanbul Acıbadem Cd. 195F adresinde hizmet verir.",
+      "Kartal'da diş kliniği seçerken fiziksel adresin doğruluğu, sterilizasyon, dijital görüntüleme (panoramik/3D), isimli hekim kadrosu ve randevu erişilebilirliği birlikte değerlendirilmelidir; MediDent İstanbul Kartal'da hizmet verir.",
     bullets: [
-      "Semt + hizmet aramaları (\"Üsküdar implant\", \"Acıbadem zirkonyum\") yerel hastanın en yüksek dönüşüm sorgularıdır.",
+      "Semt + hizmet aramaları (\"Kartal implant\", \"Kartal zirkonyum\") yerel hastanın en yüksek dönüşüm sorgularıdır.",
       "Klinik adresi Google Haritalar ve web sitesinde birebir aynı NAP (isim-adres-telefon) ile yayınlanmalıdır.",
-      "Acıbadem metro/sağlık kampüsüne yakınlık, yurt dışı ve Anadolu yakası hastaları için lojistik avantajdır.",
+      "Kartal'ın Anadolu yakası sahil hattına yakınlığı, yurt dışı ve çevre ilçe hastaları için lojistik avantajdır.",
       "İmplant, estetik, sedasyon ve sağlık turizmi aynı çatı altında koordine edilebilmelidir.",
     ],
     faq: [
-      { q: "MediDent İstanbul nerede?", a: "Acıbadem, Acıbadem Cd. 195F, 34718 Üsküdar/İstanbul. Pazartesi–Cumartesi 09:00–18:00." },
-      { q: "Üsküdar'da implant yapılır mı?", a: "Evet. Klinik 3D planlama ile implant, All-on-4 ve protez süreçlerini yürütür." },
+      { q: "MediDent İstanbul nerede?", a: "Kartal, İstanbul. Pazartesi–Cumartesi 09:00–18:00." },
+      { q: "Kartal'da implant yapılır mı?", a: "Evet. Klinik 3D planlama ile implant, All-on-4 ve protez süreçlerini yürütür." },
       { q: "Nasıl randevu alınır?", a: `Web iletişim formu, telefon veya WhatsApp (${site.whatsapp}).` },
       { q: "Yurt dışından hasta kabul var mı?", a: "Evet. Transfer ve konaklama sağlık turizmi paketinde koordine edilebilir." },
     ],
@@ -41,21 +41,21 @@ const pages = [
   },
   {
     lang: "en",
-    slug: "uskudar-acibadem-dental-clinic",
+    slug: "kartal-dental-clinic",
     bucket: "local",
-    question: "Where is MediDent Istanbul in Üsküdar Acıbadem?",
-    title: "Üsküdar Acıbadem dental clinic — location guide",
+    question: "Where is MediDent Istanbul in Kartal?",
+    title: "Kartal dental clinic — location guide",
     coverImage: "blog/blog-10-klinik.jpg",
     direct_answer:
-      "MediDent Istanbul is located at Acıbadem Cd. 195F, Üsküdar — a practical base for implants, zirconia, bonding and smile design, with English/German support and airport-transfer options for UK and EU patients.",
+      "MediDent Istanbul is located in Kartal, on the Asian side of Istanbul — a practical base for implants, zirconia, bonding and smile design, with English/German support and airport-transfer options for UK and EU patients.",
     bullets: [
-      "Local SEO searches like \"dental clinic Üsküdar\" and \"Acıbadem dentist\" convert strongly for Istanbul residents and expats.",
+      "Local SEO searches like \"dental clinic Kartal\" convert strongly for Istanbul residents and expats.",
       "Consistent NAP across Google Business Profile and the website improves Maps visibility.",
       "Short stay packages compress diagnostics, prep and fitting around flight dates.",
       "Ask for a written plan and material brands before you book hotels.",
     ],
     faq: [
-      { q: "Exact address?", a: "Acıbadem, Acıbadem Cd. 195F, 34718 Üsküdar/İstanbul. Mon–Sat 09:00–18:00." },
+      { q: "Exact address?", a: "Kartal, Istanbul. Mon–Sat 09:00–18:00." },
       { q: "How far from the airport?", a: "Transfer from IST is typically organised as part of dental-tourism coordination — ask during consultation." },
       { q: "Which treatments?", a: "Implants, zirconia crowns, veneers, bonding, whitening, sedation and clear aligners." },
       { q: "Languages?", a: "Turkish, English and German support for international patients." },
