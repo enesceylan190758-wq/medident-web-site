@@ -147,11 +147,12 @@ function landingUi(lang) {
   );
 }
 
-function landingCtaBand(lang) {
+function landingCtaBand(lang, { ad = false } = {}) {
   const ui = landingUi(lang);
-  // TR: organik hazır mesaj (null → waOrganicDefault.tr); önceden TR sayfada İngilizce mesaj çıkıyordu.
+  // İndexlenen sayfalarda dilin hazır mesajı (null → waOrganicDefault; panel "Web sitesi (SEO)" sayar).
+  // Yalnız noindex reklam sayfaları (ad: true) eski reklam mesajlarını korur.
   const wa = waHref(
-    lang === "tr"
+    lang === "tr" || !ad
       ? null
       : lang === "de"
       ? "Hallo, ich möchte eine kostenlose Foto-/Röntgen-Einschätzung."
@@ -364,7 +365,7 @@ const geoConversionCopy = {
       { amount: "€3,200", label: "Hollywood Smile, 16 teeth" },
     ],
     waLabel: "Send photos on WhatsApp",
-    waMessage: "Hello, I'd like a free photo assessment and price quote.",
+    waMessage: null,
     priceListLabel: "See the full price list",
     priceListHref: "turkey-teeth-price/",
   },
@@ -376,7 +377,7 @@ const geoConversionCopy = {
       { amount: "3.200 €", label: "Hollywood Smile, 16 Zähne" },
     ],
     waLabel: "Fotos per WhatsApp senden",
-    waMessage: "Hallo, ich möchte eine kostenlose Foto-Einschätzung und ein Preisangebot.",
+    waMessage: null,
     priceListLabel: "Zur vollständigen Preisliste",
     priceListHref: "preise/",
   },
@@ -860,11 +861,7 @@ export function pricesPage(lang) {
   const hasTwoOptionCta = (lang === "de" || lang === "fr") && p.ctaPrimary;
   const heroCta = hasTwoOptionCta
     ? heroTwoOptionCta(
-        waHref(
-          lang === "de"
-            ? "Hallo, ich möchte eine kostenlose Foto-/Röntgen-Einschätzung."
-            : "Bonjour, je souhaite une évaluation gratuite par photo/radio."
-        ),
+        waHref(null, lang),
         p.ctaPrimary,
         p.ctaPrimaryNote,
         p.ctaSecondary,
@@ -1168,7 +1165,7 @@ export function implantPricePage(lang) {
   const p = t.implantPricePage;
   const slug = "dis-implant-fiyat/";
   const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
-  const wa = waHref("Merhaba, diş implant fiyatı için ücretsiz foto değerlendirme almak istiyorum.");
+  const wa = waHref(null, "tr");
 
   const table = `<div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);">
     <table style="width:100%;border-collapse:collapse;font-size:15px;">
@@ -1381,7 +1378,7 @@ export function implantZirconiaTravelPage(lang) {
   const p = t.implantZirconiaTravelPage;
   const slug = "istanbulda-implant-ve-zirkonyum/";
   const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
-  const wa = waHref("Merhaba, Almanya'dan geliyorum; implant ve zirkonyum için ücretsiz foto değerlendirme almak istiyorum.");
+  const wa = waHref(null, lang);
 
   const trustBadges = (t.stats || [])
     .map((s) => {
@@ -1636,15 +1633,15 @@ export function implantAdPageDe(lang) {
   const body = `${heroSection}
   ${inclusionsBlock}
   ${priceSection}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: true })}
   ${landingTripTimeline(lang, p.tripStages || [])}
   ${doctorsSection}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: true })}
   <section class="section section-alt"><div class="container" style="max-width:820px;">
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
-  ${contactSection(lang)}
+  ${contactSection(lang, { ad: true })}
   ${dtrScript}`;
 
   return {
@@ -1756,16 +1753,16 @@ export function implantAdPageFr(lang) {
 
   const body = `${heroSection}
   ${priceSection}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: true })}
   ${tripIntro}
   ${landingTripTimeline(lang, p.tripStages || [])}
   ${zirconNote}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: true })}
   <section class="section section-alt"><div class="container" style="max-width:820px;">
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
-  ${contactSection(lang)}
+  ${contactSection(lang, { ad: true })}
   ${dtrScript}`;
 
   return {
@@ -2424,7 +2421,7 @@ export function intlImplantPage(lang, key) {
   const p = t[key];
   const slug = p.slug;
   const crumbs = [key === "intlSeoPage" ? crumbHomeIndexed(lang) : crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
-  const wa = waHref(p.waMessage);
+  const wa = p.noindex ? waHref(p.waMessage) : waHref(null, lang);
   const table = `<div style="overflow-x:auto;border-radius:16px;border:1px solid rgba(43,35,24,.1);">
     <table style="width:100%;border-collapse:collapse;font-size:15px;">
       <thead><tr style="background:var(--cream-2);">
@@ -2509,17 +2506,17 @@ export function intlImplantPage(lang, key) {
     : "";
   const body = `${heroSection}
   ${priceSection}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: !!p.noindex })}
   ${sectionsHtml}
   ${tripIntro}
   ${landingTripTimeline(lang, p.tripStages || [])}
   ${zirconNote}
-  ${landingCtaBand(lang)}
+  ${landingCtaBand(lang, { ad: !!p.noindex })}
   <section class="section section-alt"><div class="container" style="max-width:820px;">
     <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
     <div class="faq" data-reveal>${p.faqs.map(faqItem).join("")}</div>
   </div></section>
-  ${contactSection(lang)}
+  ${contactSection(lang, { ad: !!p.noindex })}
   ${dtrScript}`;
   const pageUrl = site.domain + url(lang, slug);
   const jsonld = [
