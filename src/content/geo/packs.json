@@ -3205,7 +3205,7 @@
     "question": "Kartal'da diş kliniği ararken nelere bakılmalı?",
     "title": "Kartal diş kliniği rehberi",
     "coverImage": "blog/blog-10-klinik.jpg",
-    "direct_answer": "Kartal'da diş kliniği seçerken fiziksel adresin doğruluğu, sterilizasyon, dijital görüntüleme (panoramik/3D), isimli hekim kadrosu ve randevu erişilebilirliği birlikte değerlendirilmelidir; MediDent İstanbul Kartal'da hizmet verir.",
+    "direct_answer": "Kartal'da diş kliniği seçerken fiziksel adresin doğruluğu, sterilizasyon protokolleri, dijital görüntüleme (panoramik/3D), isimli hekim kadrosu ve randevu erişilebilirliği birlikte değerlendirilmelidir; MediDent İstanbul bu kriterlerin tümünü karşılayarak Kartal'da hizmet verir.",
     "bullets": [
       "Semt + hizmet aramaları (\"Kartal implant\", \"Kartal zirkonyum\") yerel hastanın en yüksek dönüşüm sorgularıdır.",
       "Klinik adresi Google Haritalar ve web sitesinde birebir aynı NAP (isim-adres-telefon) ile yayınlanmalıdır.",
@@ -3251,7 +3251,9 @@
     "author": "MediDent Istanbul Clinical Team",
     "publishedAt": "2026-07-29",
     "updatedAt": "2026-10-16",
-    "source": "seo-geo-plan-gaps"
+    "source": "seo-geo-plan-gaps",
+    "reviewer": "Dt. Metin Demir",
+    "reviewedAt": "2026-12-14"
   },
   {
     "lang": "en",
@@ -3305,7 +3307,9 @@
     ],
     "author": "MediDent Istanbul Clinical Team",
     "publishedAt": "2026-07-29",
-    "source": "seo-geo-plan-gaps"
+    "source": "seo-geo-plan-gaps",
+    "reviewer": "Dt. Metin Demir",
+    "reviewedAt": "2026-12-14"
   },
   {
     "lang": "en",
