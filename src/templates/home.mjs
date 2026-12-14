@@ -137,7 +137,7 @@ export function priceCalcSection(lang, { stayOnPage = false } = {}) {
     title: L(p.titles, lang),
     matchTitle: L(services.find((s) => s.slug === p.serviceSlug)?.titles, lang),
   }));
-  const waPhotos = waHref(c.waPhotosMessage);
+  const waPhotos = waHref(null, lang);
   return `<section class="section section-alt" id="fiyat-hesapla">
     <div class="container" style="max-width:880px;">
       <div style="text-align:center;max-width:620px;margin:0 auto clamp(30px,4vw,44px);">
@@ -246,7 +246,7 @@ export function xraySection(lang) {
     image: { src: src("xray-example-allonx.jpg"), alt: x.exampleAlt, caption: x.exampleCaption },
     steps: x.steps,
     cta: x.cta,
-    waHref: waHref(x.waMessage),
+    waHref: waHref(null, lang),
   });
 }
 
@@ -261,7 +261,7 @@ export function smileDesignSection(lang) {
     toggle: s.toggle,
     steps: s.steps,
     cta: s.cta,
-    waHref: waHref(s.waMessage),
+    waHref: waHref(null, lang),
   });
 }
 
@@ -548,7 +548,7 @@ const miniMinus = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" s
 const miniPlus = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>`;
 
 // Reusable contact section (also used on /iletisim/)
-export function contactSection(lang, { heading = true } = {}) {
+export function contactSection(lang, { heading = true, ad = false } = {}) {
   const t = i18n[lang];
   const fs = t.formSituations || i18n.en.formSituations;
   const treatments = [
@@ -560,7 +560,8 @@ export function contactSection(lang, { heading = true } = {}) {
     { value: "bridge-vs-implant", label: fs.bridgeVsImplant },
     { value: "other", label: L(uiBits.notSure, lang) },
   ];
-  const waPhotos = waHref((t.calc && t.calc.waPhotosMessage) || i18n.en.calc.waPhotosMessage);
+  // İndexlenen sayfada dilin hazır mesajı ("Web sitesi (SEO)"); noindex reklam sayfası eski mesajı korur.
+  const waPhotos = ad ? waHref((t.calc && t.calc.waPhotosMessage) || i18n.en.calc.waPhotosMessage) : waHref(null, lang);
   return `<section class="section contact-band" id="iletisim">
     <div class="container">
       <div class="grid-2" style="grid-template-columns:1fr 1.05fr;">
