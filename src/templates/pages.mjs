@@ -1319,10 +1319,15 @@ export function implantPricePage(lang) {
     if(v.h1)document.title=v.h1+' — ${site.brand}';
   })();</script>`;
 
+  const videoSection = videoBlocks(lang, slug)
+    ? `<section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">${videoBlocks(lang, slug)}</div></section>`
+    : "";
+
   const body = `${heroSection}
   ${inclusionsBlock}
   ${quickAnswerSection}
   ${priceSection}
+  ${videoSection}
   ${priceCalcSection(lang, { stayOnPage: true })}
   ${landingCtaBand(lang)}
   ${landingCompareTable(lang, p.compareRows || [])}
@@ -1348,6 +1353,7 @@ export function implantPricePage(lang) {
       orgSchema(lang),
       faqSchema(p.faqs),
       breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+      ...videoSchemas(lang, slug),
       ...(p.reviewerName
         ? [
             {
