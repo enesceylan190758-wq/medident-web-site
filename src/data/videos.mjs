@@ -57,5 +57,16 @@ export const videos = [
     uploadDate: "2026-12-07T12:00:00+03:00",
     transcript: "4 ay öncesine kadar dişlerimle ilgili çok sorun yaşadım ve gülümsemeyi bilmiyordum bile. Almanya'dan geliyorum, arkadaş tavsiyesi üzerine geldim ama şu an işlemlerim bitti. Korktuğum gibi geçmedi, çok rahat ve güzel bir tedavi sürecim oldu.",
   },
+  {
+    id: "8-implant-tr",
+    sayfa: "tr:dis-implant-fiyat/",
+    title: "8 implant yaptıran hastamız anlatıyor",
+    description: "MediDent İstanbul'da 8 implant tedavisi gören bir hastanın tedavi sonrası deneyimi.",
+    src: K + "38db6c66-5623-4147-bb39-c4bb273ed22d.mp4",
+    poster: K + "a13614b1-4531-40da-adc8-5ba41dfef21b.jpg",
+    seconds: 17,
+    uploadDate: "2026-12-17T10:00:00+03:00",
+    transcript: "Buraya geldikten sonra hocamla ilk kontrolleri yaptık. Hocam bana tavsiyelerde bulundu. [anlaşılmayan bölüm] dişlerimi tedavi ettirdim. Çok memnunum. Artık gülümseyebiliyorum. Mutluyum, memnunum.",
+  },
 ];
 export const videosFor = (lang, path) => videos.filter((v) => v.sayfa === `${lang}:${path}`);
