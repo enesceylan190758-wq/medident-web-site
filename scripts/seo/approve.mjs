@@ -2,8 +2,8 @@
 /**
  * Hekim onayi — reviewer + reviewedAt doldurur (insan komutu).
  *
- *   npm run seo:approve -- --slugs bonding-tedavisi-nedir,dis-implant-nedir --by "Dr. Ahmet Çelik"
- *   npm run seo:approve -- --slugs a,b --by "Dr. Elif Kara" --date 2026-08-13
+ *   npm run seo:approve -- --slugs bonding-tedavisi-nedir,dis-implant-nedir --by "Dt. Metin Demir"
+ *   npm run seo:approve -- --slugs a,b --by "Dt. Feyzanur Gül Köker" --date 2026-08-13
  *
  * reviewer alanini ajan doldurmaz; bu script bilincli insan imzasidir.
  */
@@ -26,8 +26,8 @@ const date = val("--date") || new Date().toISOString().slice(0, 10);
 
 if (!slugsRaw || !by) {
   console.error(`Usage:
-  npm run seo:approve -- --slugs slug1,slug2 --by "Dr. Ahmet Çelik"
-  npm run seo:approve -- --slugs slug1 --by "Dr. Elif Kara" --date 2026-08-13`);
+  npm run seo:approve -- --slugs slug1,slug2 --by "Dt. Metin Demir"
+  npm run seo:approve -- --slugs slug1 --by "Dt. Feyzanur Gül Köker" --date 2026-08-13`);
   process.exit(1);
 }
 

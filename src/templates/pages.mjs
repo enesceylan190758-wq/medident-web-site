@@ -1,6 +1,6 @@
 import { site } from "../data/site.mjs";
 import { i18n } from "../data/i18n.mjs";
-import { services, doctors, serviceFallback, priceCalc, packages, implantBrands } from "../data/content.mjs";
+import { services, doctors, serviceFallback, priceCalc, packages, implantBrands, doctorSlugByName } from "../data/content.mjs";
 import { img } from "../data/images.mjs";
 import { serviceFaqs } from "../data/seo.mjs";
 import { L, langBCP47, uiBits } from "../data/locale.mjs";
@@ -80,6 +80,18 @@ function turkeyTeethRelated(lang, selfPath = "") {
 
 /** İç link: hizmet sayfaları ve ilgili blog yazıları → aynı dildeki ticari sayfalar.
  *  Etiket = hedef sayfanın i18n eyebrow/H1'i (yeni metin yok). Dilde sayfa yoksa bağlantı çıkmaz. */
+
+/** reviewedBy Person: doğrulanmış hekimse /doktorlar/ profil URL'si de eklenir (E-E-A-T). */
+function reviewerLd(name, lang = "tr") {
+  const slug = doctorSlugByName(name);
+  return {
+    "@type": "Person",
+    name: String(name).replace(/<[^>]+>/g, ""),
+    ...(slug ? { url: site.domain + url(lang, "doktorlar/" + slug + "/") } : {}),
+    worksFor: { "@id": site.domain + "/#organization" },
+  };
+}
+
 const TICARI_SAYFALAR = {
   fiyat: { key: "pricesPage", de: "preise/", en: "turkey-teeth-price/", fr: "prix-implants-dentaires-turquie/" },
   implant: { key: "implantsCostPage", de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/" },
@@ -334,10 +346,8 @@ function landingArticleSchema({ lang, pageUrl, headline, description, image, pub
   };
   if (reviewer && reviewer.name) {
     schema.reviewedBy = {
-      "@type": "Person",
-      name: reviewer.name,
+      ...reviewerLd(reviewer.name, lang),
       ...(reviewer.title ? { jobTitle: reviewer.title } : {}),
-      worksFor: { "@id": site.domain + "/#organization" },
     };
   } else if (reviewingDoctor) {
     const title = (reviewingDoctor.titles && (reviewingDoctor.titles[lang] || reviewingDoctor.titles.en)) || "";
@@ -613,7 +623,7 @@ export function doctorPage(lang, doctor) {
       "@type": "Physician",
       name: doctor.name,
       jobTitle: L(doctor.titles, lang),
-      image: site.domain + asset("/assets/img/") + doctor.image,
+      ...(doctor.image ? { image: site.domain + asset("/assets/img/") + doctor.image } : {}),
       worksFor: { "@id": site.domain + "/#organization" },
       url: site.domain + url(lang, "doktorlar/" + doctor.slug + "/"),
     },
@@ -712,7 +722,7 @@ export function articlePage(lang, article, relatedServiceSlug) {
       author: article.author && article.author !== "MediDent Istanbul Clinical Team"
         ? { "@type": "Person", name: article.author, worksFor: { "@id": site.domain + "/#organization" } }
         : { "@id": site.domain + "/#organization" },
-      ...(article.reviewer ? { reviewedBy: { "@type": "Person", name: article.reviewer, worksFor: { "@id": site.domain + "/#organization" } } } : {}),
+      ...(article.reviewer ? { reviewedBy: reviewerLd(article.reviewer, lang) } : {}),
       publisher: { "@id": site.domain + "/#organization" },
       mainEntityOfPage: site.domain + url(lang, "blog/" + article.slug + "/"),
     },
@@ -926,7 +936,7 @@ export function pricesPage(lang) {
               "@type": "MedicalWebPage",
               name: p.h1,
               url: site.domain + url(lang, slug),
-              reviewedBy: { "@type": "Person", name: p.reviewerName, worksFor: { "@id": site.domain + "/#organization" } },
+              reviewedBy: reviewerLd(p.reviewerName, lang),
               lastReviewed: p.reviewedAt || undefined,
             },
           ]
@@ -1361,7 +1371,7 @@ export function implantPricePage(lang) {
               "@type": "MedicalWebPage",
               name: p.h1,
               url: site.domain + url(lang, slug),
-              reviewedBy: { "@type": "Person", name: p.reviewerName, worksFor: { "@id": site.domain + "/#organization" } },
+              reviewedBy: reviewerLd(p.reviewerName, lang),
               lastReviewed: p.reviewedAt || undefined,
             },
           ]
@@ -1377,7 +1387,7 @@ export function implantPricePage(lang) {
  * bu sayfa yerine seyahat planı, otel/transfer ve Alman sigortası fatura
  * desteğine odaklanır. İnceleyen hekimler site `doctors` listesinden DEĞİL —
  * Enes'in 2026-11-09'da onayladığı isimler (bkz. proje hafızası); `doctors`
- * listesindeki Dr. Ahmet Çelik / Dr. Elif Kara bilinçli olarak kullanılmadı.
+ * listesindeki eski şablon profilleri bilinçli olarak kullanılmadı (21.12.2026 kaldırıldı).
  */
 export function implantZirconiaTravelPage(lang) {
   const t = i18n[lang];
@@ -2396,7 +2406,7 @@ export function geoPackPage(lang, pack) {
     url: pageUrl,
   };
   if (pack.reviewer) {
-    articleLd.reviewedBy = { "@type": "Person", name: pack.reviewer };
+    articleLd.reviewedBy = reviewerLd(pack.reviewer, lang);
   }
   return {
     body,
@@ -2541,7 +2551,7 @@ export function intlImplantPage(lang, key) {
       dateModified: p.updatedAt || p.publishedAt,
       author: { "@id": site.domain + "/#organization" },
       publisher: { "@id": site.domain + "/#organization" },
-      ...(p.reviewer ? { reviewedBy: { "@type": "Person", name: p.reviewer, worksFor: { "@id": site.domain + "/#organization" } } } : {}),
+      ...(p.reviewer ? { reviewedBy: reviewerLd(p.reviewer, lang) } : {}),
       mainEntityOfPage: pageUrl,
       url: pageUrl,
     });
