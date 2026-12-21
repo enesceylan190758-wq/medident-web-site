@@ -323,9 +323,9 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     return { de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/", it: "impianti-dentali-turchia-prezzi/" };
   }
 
-  // Hollywood Smile package landing page — DE/EN only
-  if (p === "hollywood-smile-tuerkei-paket" || p === "hollywood-smile-turkey-package") {
-    return { de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" };
+  // Hollywood Smile package/price landing page — TR/DE/EN
+  if (p === "hollywood-smile-fiyatlari" || p === "hollywood-smile-tuerkei-paket" || p === "hollywood-smile-turkey-package") {
+    return { tr: "hollywood-smile-fiyatlari/", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" };
   }
 
   // All-on-4 landing page — TR/DE/EN

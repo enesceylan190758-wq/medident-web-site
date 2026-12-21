@@ -42,6 +42,7 @@ import {
   hollywoodSmilePage,
   allOn4Page,
   allOn4PricePageTr,
+  hollywoodSmilePricePageTr,
   implantPricePage,
   implantZirconiaTravelPage,
   implantAdPageDe,
@@ -262,6 +263,7 @@ function build() {
     // Hollywood Smile package landing — DE/EN only
     if (lang === "de") emit(lang, "hollywood-smile-tuerkei-paket/", hollywoodSmilePage(lang));
     if (lang === "en") emit(lang, "hollywood-smile-turkey-package/", hollywoodSmilePage(lang));
+    if (lang === "tr") emit(lang, "hollywood-smile-fiyatlari/", hollywoodSmilePricePageTr());
 
     // All-on-4 landing — DE/EN only (price intentionally [DOLDUR], not the fullmouth priceCalc package)
     if (lang === "de") emit(lang, "all-on-4-zahnimplantate-tuerkei/", allOn4Page(lang));
@@ -506,6 +508,7 @@ function writeLlmsTxt() {
 - Contact: ${site.domain}/iletisim/ · ${site.domain}/en/iletisim/ · ${site.domain}/de/iletisim/
 - Implant cost: ${site.domain}/dis-implant-fiyat/ · ${site.domain}/en/dental-implants-turkey-cost/ · ${site.domain}/de/zahnimplantate-tuerkei-kosten/ · ${site.domain}/fr/prix-implants-dentaires-turquie/
 - All-on-4 price (one jaw from €3,450, both jaws from €6,900): ${site.domain}/all-on-4-fiyatlari/ · ${site.domain}/en/all-on-4-turkey-package/ · ${site.domain}/de/all-on-4-zahnimplantate-tuerkei/
+- Hollywood Smile price (16 teeth from €3,200; 20 from €4,000; 28 from €5,600; 32 from €6,400): ${site.domain}/hollywood-smile-fiyatlari/ · ${site.domain}/en/hollywood-smile-turkey-package/ · ${site.domain}/de/hollywood-smile-tuerkei-paket/
 - Price list: ${site.domain}/en/turkey-teeth-price/ · ${site.domain}/de/preise/
 - Medical reviewers: Dt. Metin Demir (dental implants, All-on-4) ${site.domain}/doktorlar/dt-metin-demir/ · Dt. Feyzanur Gül Köker (zirconia crowns, prosthetics, veneers, Hollywood Smile) ${site.domain}/doktorlar/dt-feyzanur-gul-koker/
 - WhatsApp: https://wa.me/${site.whatsappRaw}

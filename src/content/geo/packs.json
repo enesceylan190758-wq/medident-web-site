@@ -67,6 +67,10 @@
     ],
     "faq": [
       {
+        "q": "Hollywood Smile fiyatı ne kadar?",
+        "a": "MediDent İstanbul'da Hollywood Smile 16 diş için 3.200 €'dan başlar; 20, 28 ve 32 diş fiyatları için Hollywood Smile fiyatları sayfasına bakın. Kesin fiyat fotoğraf değerlendirmesinden sonra yazılı verilir."
+      },
+      {
         "q": "Kaç dişi kapsar?",
         "a": "Genelde gülüş hattındaki 8–10 üst ön diş; vakaya göre alt dişler de dahil edilir."
       },
@@ -84,6 +88,10 @@
       }
     ],
     "internal_links": [
+      {
+        "href": "/hollywood-smile-fiyatlari/",
+        "label": "Hollywood Smile fiyatları"
+      },
       {
         "href": "/hizmetler/",
         "label": "Hizmetler"
