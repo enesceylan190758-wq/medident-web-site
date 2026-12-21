@@ -42,7 +42,7 @@ const state = loadJson(STATE, { blogIndex: 0, geoIndex: 0, usedBlog: [], usedGeo
 
 // Skeleton author (hekim). reviewer/reviewedAt ASLA burada doldurulmaz —
 // insan onayi: npm run seo:approve -- --slugs ... --by "Dr. ..."
-const DEFAULT_AUTHOR = "Dr. Ahmet Çelik";
+const DEFAULT_AUTHOR = "MediDent İstanbul";
 
 function nextTopics(list, indexKey, usedKey, n) {
   const out = [];

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { site, langPrefix } from "./src/data/site.mjs";
 import { i18n } from "./src/data/i18n.mjs";
 import { intlImplantPage } from "./src/templates/pages.mjs";
-import { services, doctors, legacyBlog } from "./src/data/content.mjs";
+import { services, doctors, legacyBlog, removedDoctorSlugs } from "./src/data/content.mjs";
 import {
   resolveHreflangPaths,
   xDefaultLangFor,
@@ -113,6 +113,18 @@ function copyDir(src, dest) {
 }
 
 // Write a page. `pathNoLang` like "hizmetler/oral-implantoloji/" (no leading slash, no lang prefix)
+/** Sitemap'e girmeyen yönlendirme sayfası: noindex + canonical + meta refresh → hedef. */
+function writeRedirectStub(lang, fromPathNoLang, toPathNoLang) {
+  const prefix = langPrefix[lang] ? langPrefix[lang].slice(1) + "/" : "";
+  const outDir = path.join(DIST, prefix + fromPathNoLang);
+  fs.mkdirSync(outDir, { recursive: true });
+  const target = site.domain + (langPrefix[lang] || "") + "/" + toPathNoLang;
+  fs.writeFileSync(
+    path.join(outDir, "index.html"),
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${site.brand}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${target}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${target}</a></body></html>`
+  );
+}
+
 function emit(lang, pathNoLang, rendered) {
   const rel = (langPrefix[lang] ? langPrefix[lang].slice(1) + "/" : "") + pathNoLang;
   const outDir = path.join(DIST, rel);
@@ -200,6 +212,9 @@ function build() {
     // Doctors
     emit(lang, "doktorlar/", doctorsIndexPage(lang));
     for (const d of doctors) emit(lang, "doktorlar/" + d.slug + "/", doctorPage(lang, d));
+    // Kaldırılan (doğrulanmamış) hekim profilleri: sitemap'e girmeyen yönlendirme sayfası
+    // (GitHub Pages'te .htaccess çalışmaz → meta refresh + canonical + noindex; Apache'de 301 aşağıda).
+    for (const slug of removedDoctorSlugs) writeRedirectStub(lang, "doktorlar/" + slug + "/", "doktorlar/");
 
     // Blog — skip service-body mirrors (content lives on /hizmetler/)
     const blogArticles = byLang.filter((a) => !mirrorBlogSlugs.has(a.slug));
@@ -352,6 +367,13 @@ function writeHtaccess() {
   const doctorRedirects = doctors
     .map((d) => `Redirect 301 /${d.slug}/ ${site.domain}/doktorlar/${d.slug}/`)
     .join("\n");
+  const removedDoctorRedirects = site.languages
+    .flatMap((lang) =>
+      removedDoctorSlugs.map(
+        (slug) => `Redirect 301 ${langPrefix[lang] || ""}/doktorlar/${slug}/ ${site.domain}${langPrefix[lang] || ""}/doktorlar/`
+      )
+    )
+    .join("\n");
   const mirrorRedirects = serviceMirrorRedirects
     .map((r) => {
       const from = url(r.lang, r.from);
@@ -394,6 +416,7 @@ DirectoryIndex index.html
 # ---- Legacy WordPress URLs -> new structure (301) ----
 ${serviceRedirects}
 ${doctorRedirects}
+${removedDoctorRedirects}
 Redirect 301 /musteri-yorumlari/ ${site.domain}/yorumlar/
 Redirect 301 /referanslar/ ${site.domain}/yorumlar/
 Redirect 301 /foto-galeri/ ${site.domain}/galeri/
@@ -484,6 +507,7 @@ function writeLlmsTxt() {
 - Implant cost: ${site.domain}/dis-implant-fiyat/ · ${site.domain}/en/dental-implants-turkey-cost/ · ${site.domain}/de/zahnimplantate-tuerkei-kosten/ · ${site.domain}/fr/prix-implants-dentaires-turquie/
 - All-on-4 price (one jaw from €3,450, both jaws from €6,900): ${site.domain}/all-on-4-fiyatlari/ · ${site.domain}/en/all-on-4-turkey-package/ · ${site.domain}/de/all-on-4-zahnimplantate-tuerkei/
 - Price list: ${site.domain}/en/turkey-teeth-price/ · ${site.domain}/de/preise/
+- Medical reviewers: Dt. Metin Demir (dental implants, All-on-4) ${site.domain}/doktorlar/dt-metin-demir/ · Dt. Feyzanur Gül Köker (zirconia crowns, prosthetics, veneers, Hollywood Smile) ${site.domain}/doktorlar/dt-feyzanur-gul-koker/
 - WhatsApp: https://wa.me/${site.whatsappRaw}
 
 ## Other languages

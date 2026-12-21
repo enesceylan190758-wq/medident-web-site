@@ -306,76 +306,69 @@ export const homeCards = [
   { service: "seffaf-plaklar-invisalign", titles: { tr: "Şeffaf Plak Tedavisi", en: "Clear Aligners", de: "Transparente Schienen", fr: "Gouttières transparentes" }, short: { tr: "Görünmez plaklarla fark edilmeden düzelen diş dizilimi.", en: "Discreet alignment with clear aligners.", de: "Unauffällige Korrektur mit transparenten Schienen.", fr: "Alignement discret avec des gouttières transparentes." }, icon: "align" },
 ];
 
+/**
+ * Hekim kadrosu — yalnız klinikçe doğrulanmış hekimler (Enes, 07.12.2026: implant/All-on-4 →
+ * Dt. Metin Demir; zirkonyum/protez/veneer/lamina/Hollywood Smile → Dt. Feyzanur Gül Köker).
+ * 21.12.2026: şablondan kalan, fotoğrafı/biyografisi olmayan 4 profil (Dr. Ahmet Çelik — Enes
+ * 09.11.2026'da "klinikte yok" dedi — Dr. Elif Kara, Dr. Can Yıldız, Dr. Aslı Yılmaz) kaldırıldı;
+ * eski URL'ler /doktorlar/'a yönlenir (build.mjs: removedDoctorSlugs). Başka hekim adı eklemeyin;
+ * yeni hekim yalnız klinik onayıyla, gerçek fotoğraf/unvanla eklenir.
+ */
 export const doctors = [
   {
-    slug: "dr-ahmet-celik",
+    slug: "dt-metin-demir",
     image: null,
-    name: "Dr. Ahmet Çelik",
+    name: "Dt. Metin Demir",
     titles: {
-      tr: "Ağız, Diş ve Çene Cerrahisi Uzmanı",
-      en: "Oral & Maxillofacial Surgery Specialist",
-      de: "Facharzt für Mund-, Kiefer- und Gesichtschirurgie",
-      fr: "Spécialiste en chirurgie orale et maxillo-faciale",
+      tr: "İmplant ve All-on-4 tedavileri",
+      en: "Dental implants & All-on-4",
+      de: "Zahnimplantate & All-on-4",
+      fr: "Implants dentaires & All-on-4",
+      ar: "زراعة الأسنان و All-on-4",
+      ru: "Имплантация и All-on-4",
     },
     bio: {
-      tr: "MediDent İstanbul hekim kadrosunda ağız, diş ve çene cerrahisi alanında hizmet vermektedir.",
-      en: "Provides oral and maxillofacial surgery care within the MediDent Istanbul team.",
-      de: "Tätig in der Mund-, Kiefer- und Gesichtschirurgie im Team von MediDent Istanbul.",
-      fr: "Exerce en chirurgie orale et maxillo-faciale au sein de l'équipe MediDent Istanbul.",
+      tr: "MediDent İstanbul'da implant ve All-on-4 tedavi planlarını değerlendirir. Sitedeki implant, All-on-4 ve tam ağız implant içerikleri onun incelemesinden geçer.",
+      en: "Assesses dental implant and All-on-4 treatment plans at MediDent Istanbul. The implant, All-on-4 and full-mouth implant content on this site is reviewed by him.",
+      de: "Beurteilt bei MediDent Istanbul Behandlungspläne für Zahnimplantate und All-on-4. Die Inhalte zu Implantaten, All-on-4 und Vollversorgung auf dieser Website werden von ihm medizinisch geprüft.",
+      fr: "Évalue les plans de traitement implantaire et All-on-4 chez MediDent Istanbul. Les contenus du site sur les implants, l'All-on-4 et la réhabilitation complète sont relus par lui.",
+      ar: "يقيّم خطط علاج زراعة الأسنان و All-on-4 في ميديدنت إسطنبول، ويراجع محتوى الموقع الخاص بالزراعة.",
+      ru: "Оценивает планы лечения с имплантами и All-on-4 в MediDent Istanbul и проверяет материалы сайта об имплантации.",
     },
   },
   {
-    slug: "dr-elif-kara",
+    slug: "dt-feyzanur-gul-koker",
     image: null,
-    name: "Dr. Elif Kara",
+    name: "Dt. Feyzanur Gül Köker",
     titles: {
-      tr: "Estetik Diş Hekimi",
-      en: "Cosmetic Dentist",
-      de: "Ästhetische Zahnärztin",
-      fr: "Dentiste esthétique",
+      tr: "Zirkonyum, protez ve estetik kaplamalar",
+      en: "Zirconia crowns, prosthetics & veneers",
+      de: "Zirkonkronen, Prothetik & Veneers",
+      fr: "Couronnes zircone, prothèses & facettes",
+      ar: "تيجان الزركونيا والتركيبات والقشور",
+      ru: "Циркониевые коронки, протезирование и виниры",
     },
     bio: {
-      tr: "Gülüş tasarımı, lamina ve zirkonyum uygulamalarında MediDent İstanbul hastalarına hizmet verir.",
-      en: "Provides smile design, veneer and zirconia treatments for MediDent Istanbul patients.",
-      de: "Tätig in Smile Design, Veneers und Zirkonversorgungen bei MediDent Istanbul.",
-      fr: "Prodigue des soins de design du sourire, facettes et zircone aux patients de MediDent Istanbul.",
-    },
-  },
-  {
-    slug: "dr-can-yildiz",
-    image: null,
-    name: "Dr. Can Yıldız",
-    titles: {
-      tr: "Diş Hekimi",
-      en: "Dentist",
-      de: "Zahnarzt",
-      fr: "Dentiste",
-    },
-    bio: {
-      tr: "Konservatif tedaviler ve hasta odaklı uygulamalarda MediDent İstanbul ekibindedir.",
-      en: "Part of the MediDent Istanbul team for conservative and patient-centred care.",
-      de: "Im MediDent-Istanbul-Team für konservierende und patientenzentrierte Versorgung.",
-      fr: "Membre de l'équipe MediDent Istanbul pour les soins conservateurs centrés sur le patient.",
-    },
-  },
-  {
-    slug: "dr-asli-yilmaz",
-    image: null,
-    name: "Dr. Aslı Yılmaz",
-    titles: {
-      tr: "Diş Hekimi",
-      en: "Dentist",
-      de: "Zahnärztin",
-      fr: "Dentiste",
-    },
-    bio: {
-      tr: "Genel diş hekimliği ve sedasyon destekli tedavilerde MediDent İstanbul hekim kadrosundadır.",
-      en: "Provides general dentistry and sedation-supported treatments at MediDent Istanbul.",
-      de: "Tätig in allgemeiner Zahnmedizin und sedierungsgestützten Behandlungen bei MediDent Istanbul.",
-      fr: "Exerce en dentisterie générale et traitements sous sédation chez MediDent Istanbul.",
+      tr: "MediDent İstanbul'da zirkonyum kaplama, protez, porselen lamina ve Hollywood Smile tedavi planlarını değerlendirir. Sitedeki bu konulardaki içerikler onun incelemesinden geçer.",
+      en: "Assesses zirconia crown, prosthetic, porcelain veneer and Hollywood Smile treatment plans at MediDent Istanbul, and reviews the site's content on these treatments.",
+      de: "Beurteilt bei MediDent Istanbul Behandlungspläne für Zirkonkronen, Prothetik, Veneers und Hollywood Smile und prüft die Inhalte der Website zu diesen Behandlungen.",
+      fr: "Évalue les plans de traitement en couronnes zircone, prothèses, facettes et Hollywood Smile chez MediDent Istanbul, et relit les contenus du site sur ces traitements.",
+      ar: "تقيّم خطط علاج تيجان الزركونيا والتركيبات والقشور وابتسامة هوليوود في ميديدنت إسطنبول وتراجع محتوى الموقع حولها.",
+      ru: "Оценивает планы лечения циркониевыми коронками, протезами, винирами и Hollywood Smile в MediDent Istanbul и проверяет материалы сайта по этим темам.",
     },
   },
 ];
+
+/** Kaldırılan (doğrulanmamış) hekim profilleri — eski URL'ler /doktorlar/'a yönlenir. */
+export const removedDoctorSlugs = ["dr-ahmet-celik", "dr-elif-kara", "dr-can-yildiz", "dr-asli-yilmaz"];
+
+/** Sitede adı geçen inceleyen hekim → profil slug'ı (reviewedBy schema'ya url eklemek için). */
+export function doctorSlugByName(name = "") {
+  const n = String(name).replace(/<[^>]+>/g, "").trim();
+  if (/Metin Demir/i.test(n)) return "dt-metin-demir";
+  if (/Feyzanur/i.test(n)) return "dt-feyzanur-gul-koker";
+  return null;
+}
 
 export const packages = [
   {
