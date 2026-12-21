@@ -57,7 +57,7 @@ export const site = {
   leadRecord: {
     endpoint: process.env.LEAD_ENDPOINT ?? "https://crm.nefalix.com/api/public/site-lead",
   },
-  rating: { value: "4.9", count: "1200" },
+  rating: { value: "4.9", count: "350" }, // Enes, Kas 2026: Google 4,9 / 350 yorum
   languages: ["tr", "en", "de", "fr", "ar", "ru"],
   defaultLang: "tr",
   // Optional homepage intro video. Empty → facade opens YouTube channel.
