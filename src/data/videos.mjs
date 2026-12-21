@@ -3,6 +3,17 @@
 const K = "https://d2ol7oe51mr4n9.cloudfront.net/user_3DVL2O5LYh7q7TWYdc0qRdkPg8r/";
 export const videos = [
   {
+    id: "guelsen-de-erfahrungen",
+    sayfa: "de:zahnbehandlung-istanbul-erfahrungen/",
+    title: "Patientin aus Deutschland erzählt: Gülşen",
+    description: "Eine MediDent-Istanbul-Patientin, die in Deutschland lebt, erzählt über ihre Zahnbehandlung und das Ergebnis.",
+    src: K + "b5b40846-0bf1-4d65-afeb-eacf16c65edc.mp4",
+    poster: K + "9d90cbe7-d531-4e0a-b520-44e817783bab.jpg",
+    seconds: 23,
+    uploadDate: "2026-12-10T10:00:00+03:00",
+    transcript: "Hallo, ich heiße Gülşen. Ich lebe in Deutschland. Er hat mir sehr viele Ideen gegeben, wie man die Zähne am besten macht. Ich habe die Zähne alle in Ordnung bringen lassen, bin sehr glücklich und kann jetzt wieder natürlich lächeln.",
+  },
+  {
     id: "baska-yerde-memnun-kalmadi-hollywood",
     sayfa: "tr:hollywood-smile-fiyatlari/",
     title: "Başka yerde memnun kalmayan hastalarımız anlatıyor",

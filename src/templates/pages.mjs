@@ -2313,6 +2313,91 @@ export function hollywoodSmilePricePageTr() {
   };
 }
 
+/**
+ * DE Erfahrungen-Seite (`/de/zahnbehandlung-istanbul-erfahrungen/`) — DE Long-Tail
+ * "zahnimplantate türkei erfahrungen" / "zahnbehandlung istanbul erfahrungen" (seo_kelimeler 20/21).
+ * Patientenstimmen nur aus echten Video-Interviews (kreatif_kutuphane); keine erfundenen Bewertungen,
+ * keine Review-Schema. Preise = bot_settings.price_list. Prüfende Ärzte: Metin Demir / Feyzanur Gül Köker.
+ */
+export function erfahrungenPageDe() {
+  const lang = "de";
+  const p = i18n.de.erfahrungenPage;
+  const slug = "zahnbehandlung-istanbul-erfahrungen/";
+  const crumbs = [crumbHome(lang), { name: p.eyebrow, href: url(lang, slug) }];
+  const text = "font-size:16px;line-height:1.66;color:var(--muted);";
+  const list = (items) => `<ul style="${text}padding-left:20px;margin:0 0 14px;">${items.map((x) => `<li style="margin:0 0 8px;">${x}</li>`).join("")}</ul>`;
+  const stages = p.tripStages
+    .map((s, i) => `<div class="step" style="padding:22px;"><span class="step-n">${i + 1}</span>
+      <h3 style="font-size:17px;margin:12px 0 6px;">${s.t}</h3>
+      <p style="font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 8px;">${s.d}</p>
+      ${s.meta ? `<div style="font-size:13px;font-weight:700;color:var(--burgundy);">${s.meta}</div>` : ""}</div>`)
+    .join("");
+  const faqItem = (f) => `<div class="faq-item" data-faq-item><button class="faq-q" data-faq-toggle><span>${f.q}</span><span class="faq-icon"><span class="minus">${miniMinus}</span><span class="plus">${miniPlus}</span></span></button><div class="faq-a"><p style="margin:0;">${f.a}</p></div></div>`;
+  const link = (yol, etiket) => `<a href="${url(lang, yol)}" class="btn btn-ghost" style="padding:10px 16px;">${etiket}</a>`;
+
+  const body = `${pageHero(lang, p.eyebrow, p.h1, p.lead, crumbs, heroTwoOptionCta(waHref(null, lang), p.ctaPrimary, p.ctaPrimaryNote, p.ctaSecondary, p.ctaSecondaryNote))}
+  <section class="section" style="padding-top:0;"><div class="container" style="max-width:820px;">
+    <p style="font-size:13.5px;color:var(--muted-2);margin:0 0 24px;">${p.reviewText}</p>
+    <h2 style="font-size:22px;margin:0 0 14px;">${p.quickTitle}</h2>
+    ${list(p.quick)}
+    ${videoBlocks(lang, slug)}
+    <h2 style="font-size:22px;margin:32px 0 14px;">${p.voicesTitle}</h2>
+    ${list(p.voices)}
+    <p style="font-size:14px;line-height:1.55;color:var(--muted-2);margin:0 0 14px;">${p.voicesNote} <a href="${url(lang, "yorumlar/")}" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Bewertungen</a> · <a href="${site.mapsUrl}" target="_blank" rel="noopener" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Google</a></p>
+    <h2 style="font-size:22px;margin:32px 0 14px;">${p.checkTitle}</h2>
+    <p style="${text}margin:0 0 14px;">${p.checkIntro}</p>
+    <ol style="${text}padding-left:22px;margin:0 0 14px;">${p.checks.map((x) => `<li style="margin:0 0 8px;">${x}</li>`).join("")}</ol>
+  </div></section>
+  <section class="section section-alt"><div class="container" style="max-width:960px;">
+    <h2 style="font-size:22px;margin:0 0 18px;">${p.tripTitle}</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;">${stages}</div>
+    <p style="font-size:14.5px;line-height:1.55;color:var(--muted-2);margin:18px 0 0;max-width:720px;">${p.tripNote}</p>
+  </div></section>
+  <section class="section"><div class="container" style="max-width:820px;">
+    <h2 style="font-size:24px;margin:0 0 20px;">${p.faqTitle}</h2>
+    <div class="faq">${p.faqs.map(faqItem).join("")}</div>
+    <h2 style="font-size:20px;margin:32px 0 14px;">${p.linksTitle}</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      ${link("zahnimplantate-tuerkei-kosten/", "Zahnimplantate Türkei: Kosten")}
+      ${link("all-on-4-zahnimplantate-tuerkei/", "All-on-4 Türkei")}
+      ${link("preise/", "Preise")}
+      ${link("geo/ist-zahnbehandlung-in-der-tuerkei-sicher/", "Ist Zahnbehandlung in der Türkei sicher?")}
+      ${link("yorumlar/", "Bewertungen")}
+      ${link("doktorlar/", "Unsere Zahnärzte")}
+    </div>
+  </div></section>
+  ${contactSection(lang)}`;
+
+  const pageUrl = site.domain + url(lang, slug);
+  return {
+    body,
+    title: p.seoTitle,
+    description: p.metaDescription,
+    lastmod: "2026-12-21",
+    jsonld: [
+      orgSchema(lang),
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        headline: p.h1,
+        description: p.metaDescription,
+        inLanguage: langBCP47[lang] || "de-DE",
+        datePublished: "2026-12-21",
+        dateModified: "2026-12-21",
+        lastReviewed: "2026-12-21",
+        reviewedBy: [reviewerLd("Dt. Metin Demir", lang), reviewerLd("Dt. Feyzanur Gül Köker", lang)],
+        author: { "@id": site.domain + "/#organization" },
+        publisher: { "@id": site.domain + "/#organization" },
+        mainEntityOfPage: pageUrl,
+        url: pageUrl,
+      },
+      ...videoSchemas(lang, slug),
+      faqSchema(p.faqs),
+      breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ],
+  };
+}
+
 // Reviews
 export function reviewsPage(lang) {
   const t = i18n[lang];
@@ -2323,6 +2408,7 @@ export function reviewsPage(lang) {
     <div class="grid-auto">${t.reviews.map(review).join("")}</div>
     <div style="text-align:center;margin-top:36px;"><a href="${site.mapsUrl}" class="btn btn-ghost" target="_blank" rel="noopener">Google ${L(uiBits.googleReviews, lang)} ${icons.arrowSm}</a></div>
     ${videoBlocks(lang, "yorumlar/")}
+    ${lang === "de" ? `<p style="font-size:15px;line-height:1.6;color:var(--muted);margin:28px auto 0;max-width:720px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;">Mehr zu Ablauf, Kosten und worauf Sie bei Erfahrungsberichten achten sollten: <a href="${url("de", "zahnbehandlung-istanbul-erfahrungen/")}" style="color:var(--ink-soft);font-weight:700;text-decoration:underline;">Zahnbehandlung in Istanbul: Erfahrungen unserer Patienten aus Deutschland</a>.</p>` : ""}
   </div></section>
   ${contactSection(lang)}`;
   return {
