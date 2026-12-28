@@ -18,7 +18,7 @@ export const services = [
     meta: {
       tr: "İmplant tedavisi nedir, nasıl uygulanır? MediDent İstanbul’da implantoloji hakkında bilmeniz gerekenler.",
       en: "Dental implant cost & process in Istanbul for UK/EU patients. Same-day options, transparent quotes — MediDent Istanbul.",
-      de: "Zahnimplantate Kosten & Ablauf in Istanbul für Patienten aus DE/AT/CH. Sofortversorgung, klare Angebote — MediDent Istanbul.",
+      de: "Zahnimplantate in Istanbul ab 400 € pro Implantat, All-on-4 ab 3.450 € pro Kiefer, beide Kiefer ab 6.900 €. Ablauf in 2 Reisen — MediDent Istanbul.",
       fr: "Coût et déroulement des implants dentaires à Istanbul pour les patients français/belges/suisses. Options en une journée, devis transparents — MediDent Istanbul.",
     },
   },

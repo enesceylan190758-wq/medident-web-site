@@ -24,13 +24,14 @@ const crumbHomeIndexed = (lang) => (site.languages.includes(lang) ? crumbHome(la
 
 import { videosFor } from "../data/videos.mjs";
 
+const transcriptHeading = { tr: "Videonun metni", de: "Text des Videos", en: "Video transcript", fr: "Transcription de la vidéo", it: "Trascrizione del video" };
 /** Sayfaya atanmış videolar: oynatılana kadar video indirilmez (preload none), altında "Videonun metni". */
 const videoBlocks = (lang, path) =>
   videosFor(lang, path)
     .map(
       (v) => `<section style="margin:32px 0;"><h2 style="font-size:22px;margin:0 0 14px;">${v.title}</h2>
     <video controls playsinline preload="none" poster="${v.poster}" width="1080" height="1920" style="width:100%;max-width:320px;height:auto;aspect-ratio:9/16;border-radius:16px;background:#000;display:block;" aria-label="${v.title}"><source src="${v.src}" type="video/mp4"></video>
-    <h3 style="font-size:17px;margin:16px 0 6px;">Videonun metni</h3><p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;">${v.transcript}</p></section>`
+    <h3 style="font-size:17px;margin:16px 0 6px;">${transcriptHeading[lang] || transcriptHeading.tr}</h3><p style="font-size:15px;line-height:1.6;color:var(--muted);margin:0;">${v.transcript}</p></section>`
     )
     .join("");
 const videoSchemas = (lang, path) =>
@@ -500,11 +501,26 @@ export function servicePage(lang, service, article = null) {
     : "";
   const h1 = (service.h1 && service.h1[lang]) || title;
   const ticari = ticariLinkler(lang, HIZMET_TICARI[service.slug]);
+  const svcPath = "hizmetler/" + service.slug + "/";
+  // Hekim inceleme satırı + GEO kısa bilgi bloğu — yalnız hizmet yazısında reviewer / quick tanımlıysa.
+  const svcUpdatedLabel = { tr: "Güncellendi", en: "Updated", de: "Aktualisiert", fr: "Mis à jour" };
+  const svcReviewLine = article?.reviewer
+    ? `<p class="article-review" style="font-size:13.5px;color:var(--muted-2);margin:0 0 24px;">${reviewedByLabel[lang] || reviewedByLabel.en}: <strong style="color:var(--ink-soft);">${article.reviewer}</strong>${article.reviewedAt ? ` · ${svcUpdatedLabel[lang] || svcUpdatedLabel.en}: <time datetime="${article.updatedAt || article.reviewedAt}">${article.updatedAt || article.reviewedAt}</time>` : ""}</p>`
+    : "";
+  const svcQuick = article?.quick?.length
+    ? `<div style="border-radius:16px;border:1px solid rgba(43,35,24,.1);background:var(--cream);padding:22px 24px;margin:0 0 28px;">
+      <h2 style="font-size:19px;margin:0 0 14px;">${article.quickTitle || ""}</h2>
+      <dl style="margin:0;display:grid;gap:12px;">${article.quick
+        .map((qa) => `<div><dt style="font-weight:700;font-size:14px;color:var(--gold);margin:0 0 2px;">${qa.label}</dt><dd style="margin:0;font-size:15px;line-height:1.55;color:var(--ink-soft);">${qa.value}</dd></div>`)
+        .join("")}</dl>
+    </div>`
+    : "";
   const body = `${pageHero(lang, t.servicesEyebrow, h1, L(service.short, lang), crumbs)}
   <section class="section" style="padding-top:clamp(40px,5vw,64px);"><div class="container" style="max-width:860px;">
     ${heroImg}
     <div style="display:grid;grid-template-columns:1fr;gap:40px;">
-      <article class="prose">${bodyHtml}
+      <article class="prose">${svcReviewLine}${svcQuick}${bodyHtml}
+        ${videoBlocks(lang, svcPath)}
         ${faqBlock}
         ${ticari ? `<p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">${ticari}</p>` : ""}
         <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -541,7 +557,20 @@ export function servicePage(lang, service, article = null) {
       inLanguage: langBCP47[lang] || "en-US",
     },
     breadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: site.domain + c.href }))),
+    ...videoSchemas(lang, svcPath),
   ];
+  if (article?.reviewer) {
+    jsonld.push({
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      url: site.domain + url(lang, svcPath),
+      name: h1,
+      inLanguage: langBCP47[lang] || "en-US",
+      reviewedBy: reviewerLd(article.reviewer, lang),
+      ...(article.reviewedAt ? { lastReviewed: article.reviewedAt } : {}),
+      publisher: { "@id": site.domain + "/#organization" },
+    });
+  }
   if (faqs.length) jsonld.push(faqSchema(faqs));
   // SEO: anahtar kelime önde başlık (service.seoTitle) varsa onu kullan; FR'de "in" değil "à".
   const cityIn = lang === "fr" ? "à Istanbul" : "in Istanbul";
