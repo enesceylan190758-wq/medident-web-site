@@ -36,6 +36,17 @@ export const videos = [
     transcript: "Aslında implant korkum vardı benim, korkuyordum, yaptırmak istemiyordum. Korkumdan dolayı yapmıyordum, hep erteliyordum. İyi ki de yaptırmışım, iyi ki de gelmişim. Az önce bir şeyler yiyip içtim, “oh” dedim, dünya varmış; o kadar güzel bir hismiş. Bugün çok daha mutlu oldum, sonunda kavuştum dişlerime.",
   },
   {
+    id: "implant-korkusu-fiyat-blog",
+    sayfa: "tr:blog/istanbulda-dis-implant-fiyatlari-2026/",
+    title: "İmplant korkusu: bir hastamız anlatıyor",
+    description: "İmplant yaptırmaktan korkup erteleyen bir MediDent İstanbul hastası tedavi sonrasını anlatıyor.",
+    src: K + "957949d0-3796-4dee-832b-03826eaa1dac.mp4",
+    poster: K + "f0e6bc4b-709a-43a3-afce-8966075fa6cc.jpg",
+    seconds: 23,
+    uploadDate: "2026-12-07T12:00:00+03:00",
+    transcript: "Aslında implant korkum vardı benim, korkuyordum, yaptırmak istemiyordum. Korkumdan dolayı yapmıyordum, hep erteliyordum. İyi ki de yaptırmışım, iyi ki de gelmişim. Az önce bir şeyler yiyip içtim, “oh” dedim, dünya varmış; o kadar güzel bir hismiş. Bugün çok daha mutlu oldum, sonunda kavuştum dişlerime.",
+  },
+  {
     id: "almanyadan-gelen-hasta",
     sayfa: "tr:blog/dis-tedavisi-icin-istanbula-gelmek/",
     title: "Almanya'dan diş tedavisine gelen hastamız anlatıyor",
