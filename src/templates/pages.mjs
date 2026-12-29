@@ -18,9 +18,9 @@ import { contactSection, priceCalcSection, brandsSection, xraySection } from "./
 
 const src = (file) => asset(`/assets/img/${file}`);
 const crumbHome = (lang) => ({ name: i18n[lang].breadcrumbHome, href: url(lang, ""), url: site.domain + url(lang, "") });
-// Kısmi dillerde (IT) /it/ ana sayfası yok (404) → indexlenen IT sayfasında "Home" EN ana sayfasına gider (logo ile aynı).
-// Yalnız indexlenen IT SEO sayfasında (intlSeoPage) kullanılır; noindex reklam sayfalarına dokunulmaz.
-const crumbHomeIndexed = (lang) => (site.languages.includes(lang) ? crumbHome(lang) : { ...crumbHome(lang), href: url("en", ""), url: site.domain + url("en", "") });
+// 2026-12-29: IT artık gerçek bir /it/ ana sayfasına sahip (bkz. build.mjs emit("it","",homePage("it")))
+// — eskiden burada EN ana sayfasına yönlendiren 404 önleyici vardı, artık gerek yok.
+const crumbHomeIndexed = (lang) => crumbHome(lang);
 
 import { videosFor } from "../data/videos.mjs";
 
@@ -82,13 +82,15 @@ function turkeyTeethRelated(lang, selfPath = "") {
 /** İç link: hizmet sayfaları ve ilgili blog yazıları → aynı dildeki ticari sayfalar.
  *  Etiket = hedef sayfanın i18n eyebrow/H1'i (yeni metin yok). Dilde sayfa yoksa bağlantı çıkmaz. */
 
-/** reviewedBy Person: doğrulanmış hekimse /doktorlar/ profil URL'si de eklenir (E-E-A-T). */
+/** reviewedBy Person: doğrulanmış hekimse /doktorlar/ profil URL'si de eklenir (E-E-A-T).
+ * Kısmi dillerde (ör. IT) /doktorlar/ sayfası yok — 404 schema URL'si vermemek için EN'e düşer. */
 function reviewerLd(name, lang = "tr") {
   const slug = doctorSlugByName(name);
+  const docLang = site.languages.includes(lang) ? lang : "en";
   return {
     "@type": "Person",
     name: String(name).replace(/<[^>]+>/g, ""),
-    ...(slug ? { url: site.domain + url(lang, "doktorlar/" + slug + "/") } : {}),
+    ...(slug ? { url: site.domain + url(docLang, "doktorlar/" + slug + "/") } : {}),
     worksFor: { "@id": site.domain + "/#organization" },
   };
 }
