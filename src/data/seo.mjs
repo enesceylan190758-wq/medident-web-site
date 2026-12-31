@@ -297,9 +297,13 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     p.startsWith("hizmetler/") || p.startsWith("doktorlar/");
 
   if (isExactShared || isServiceOrDoctor) {
-    return Object.fromEntries(
+    const out = Object.fromEntries(
       site.languages.filter((l) => !emptyIndexPaths.has(`${l}:${withSlash}`)).map((l) => [l, withSlash])
     );
+    // IT, site.languages'ta değil (kısmi dil) ama anasayfa ve /yorumlar/ IT'de de var —
+    // bu iki kümeye elle eklenir (langSwitch de yalnız bu kümelerde IT linkini gösterir).
+    if (p === "" || p === "yorumlar") out.it = withSlash;
+    return out;
   }
 
   // Price/cost landing page — DE/EN/FR only, keyword-researched slugs differ per language
@@ -312,9 +316,9 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     return { de: "composite-bonding-tuerkei/", en: "composite-bonding-turkey/", fr: "composite-bonding-turquie/" };
   }
 
-  // Veneers commercial landing — DE + EN
-  if (p === "porzellan-veneers-istanbul" || p === "veneers-turkey") {
-    return { de: "porzellan-veneers-istanbul/", en: "veneers-turkey/" };
+  // Veneers commercial landing — DE + EN + IT (faccette+zirconio tek sayfada)
+  if (p === "porzellan-veneers-istanbul" || p === "veneers-turkey" || p === "faccette-corone-zirconio-turchia") {
+    return { de: "porzellan-veneers-istanbul/", en: "veneers-turkey/", it: "faccette-corone-zirconio-turchia/" };
   }
 
   // Dental implants cost landing page — DE/EN only
@@ -323,14 +327,14 @@ export function resolveHreflangPaths(lang, pathNoLang) {
     return { de: "zahnimplantate-tuerkei-kosten/", en: "dental-implants-turkey-cost/", it: "impianti-dentali-turchia-prezzi/" };
   }
 
-  // Hollywood Smile package/price landing page — TR/DE/EN
-  if (p === "hollywood-smile-fiyatlari" || p === "hollywood-smile-tuerkei-paket" || p === "hollywood-smile-turkey-package") {
-    return { tr: "hollywood-smile-fiyatlari/", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/" };
+  // Hollywood Smile package/price landing page — TR/DE/EN/IT
+  if (p === "hollywood-smile-fiyatlari" || p === "hollywood-smile-tuerkei-paket" || p === "hollywood-smile-turkey-package" || p === "hollywood-smile-turchia-prezzi") {
+    return { tr: "hollywood-smile-fiyatlari/", de: "hollywood-smile-tuerkei-paket/", en: "hollywood-smile-turkey-package/", it: "hollywood-smile-turchia-prezzi/" };
   }
 
-  // All-on-4 landing page — TR/DE/EN
-  if (p === "all-on-4-fiyatlari" || p === "all-on-4-zahnimplantate-tuerkei" || p === "all-on-4-turkey-package") {
-    return { tr: "all-on-4-fiyatlari/", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/" };
+  // All-on-4 landing page — TR/DE/EN/IT
+  if (p === "all-on-4-fiyatlari" || p === "all-on-4-zahnimplantate-tuerkei" || p === "all-on-4-turkey-package" || p === "all-on-4-turchia-prezzi") {
+    return { tr: "all-on-4-fiyatlari/", de: "all-on-4-zahnimplantate-tuerkei/", en: "all-on-4-turkey-package/", it: "all-on-4-turchia-prezzi/" };
   }
 
   // Blog article

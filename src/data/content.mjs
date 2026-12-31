@@ -296,14 +296,14 @@ for (const s of services) if (serviceTitlesIt[s.slug]) s.titles.it = serviceTitl
 // share one service (e.g. the estetik-dis-hekimligi ones) don't all repeat the
 // same cover image on the homepage grid.
 export const homeCards = [
-  { service: "estetik-dis-hekimligi", image: "jul-27-3.jpg", titles: { tr: "Gülüş Tasarımı", en: "Smile Design", de: "Smile Design", fr: "Design du sourire" }, short: { tr: "Yüz hatlarınıza özel, dijital planlamayla tasarlanan doğal ve dengeli gülüşler.", en: "Natural, balanced smiles designed digitally for your face.", de: "Natürliche, ausgewogene Lächeln – digital auf Ihr Gesicht abgestimmt.", fr: "Sourires naturels et équilibrés, conçus numériquement pour votre visage." }, icon: "smile" },
-  { service: "estetik-dis-hekimligi", image: "may-21-1.jpg", titles: { tr: "Porselen Lamina", en: "Porcelain Veneers", de: "Porzellan-Veneers", fr: "Facettes en porcelaine" }, short: { tr: "İnce porselen kaplamalarla minimum aşındırma, maksimum estetik.", en: "Thin porcelain veneers — minimal prep, maximum aesthetics.", de: "Dünne Porzellan-Veneers — minimale Präparation, maximale Ästhetik.", fr: "Facettes fines en porcelaine — préparation minimale, esthétique maximale." }, icon: "veneer" },
-  { service: "estetik-dis-hekimligi", image: "oct-1-3.jpg", titles: { tr: "Zirkonyum Kaplama", en: "Zirconia Crowns", de: "Zirkonkronen", fr: "Couronnes en zircone" }, short: { tr: "Dayanıklı, ışık geçirgen ve doğal görünümlü kron çözümleri.", en: "Strong, light-transmitting, natural-looking crowns.", de: "Stabile, lichtdurchlässige, natürlich wirkende Kronen.", fr: "Couronnes solides, translucides et à l'aspect naturel." }, icon: "shield" },
-  { service: "implantoloji-implant-tedavisi", image: "jun-22-1.jpg", titles: { tr: "Dental İmplant", en: "Dental Implant", de: "Zahnimplantat", fr: "Implant dentaire" }, short: { tr: "Eksik dişleriniz için kalıcı, sağlam ve doğal köke en yakın çözüm.", en: "A lasting solution closest to a natural tooth root.", de: "Dauerhafte Lösung – so nah wie möglich an der natürlichen Wurzel.", fr: "Une solution durable, la plus proche de la racine naturelle de la dent." }, icon: "implant" },
-  { service: "estetik-dis-hekimligi", image: "feb-18-1.jpg", titles: { tr: "Hollywood Smile", en: "Hollywood Smile", de: "Hollywood Smile", fr: "Hollywood Smile" }, short: { tr: "Beyaz, simetrik ve ışıltılı bir gülüş için bütünsel dönüşüm.", en: "A full smile transformation — white, symmetrical, radiant.", de: "Komplette Smile-Transformation — weiß, symmetrisch, strahlend.", fr: "Une transformation complète du sourire — blanc, symétrique, éclatant." }, icon: "sparkle" },
-  { service: "dis-beyazlatma", image: "sep-3-2.jpg", titles: { tr: "Diş Beyazlatma", en: "Teeth Whitening", de: "Zahnaufhellung", fr: "Blanchiment dentaire" }, short: { tr: "Klinik tipi profesyonel beyazlatmayla tonlarca daha parlak bir gülümseme.", en: "Professional whitening for a brighter smile.", de: "Professionelle Aufhellung für ein helleres Lächeln.", fr: "Blanchiment professionnel pour un sourire plus éclatant." }, icon: "sparkle" },
-  { service: "implantoloji-implant-tedavisi", image: "dec-27-1.jpg", titles: { tr: "All-on-4 / All-on-6", en: "All-on-4 / All-on-6", de: "All-on-4 / All-on-6", fr: "All-on-4 / All-on-6" }, short: { tr: "Tek seansta sabit dişler: tam dişsizliğe kalıcı çözüm.", en: "Fixed teeth in one session: lasting solution for full edentulism.", de: "Feste Zähne in einer Sitzung: dauerhafte Lösung bei Zahnlosigkeit.", fr: "Dents fixes en une seule séance : solution durable pour l'édentation complète." }, icon: "allon" },
-  { service: "seffaf-plaklar-invisalign", titles: { tr: "Şeffaf Plak Tedavisi", en: "Clear Aligners", de: "Transparente Schienen", fr: "Gouttières transparentes" }, short: { tr: "Görünmez plaklarla fark edilmeden düzelen diş dizilimi.", en: "Discreet alignment with clear aligners.", de: "Unauffällige Korrektur mit transparenten Schienen.", fr: "Alignement discret avec des gouttières transparentes." }, icon: "align" },
+  { service: "estetik-dis-hekimligi", image: "jul-27-3.jpg", titles: { tr: "Gülüş Tasarımı", en: "Smile Design", de: "Smile Design", fr: "Design du sourire", it: "Smile Design" }, short: { tr: "Yüz hatlarınıza özel, dijital planlamayla tasarlanan doğal ve dengeli gülüşler.", en: "Natural, balanced smiles designed digitally for your face.", de: "Natürliche, ausgewogene Lächeln – digital auf Ihr Gesicht abgestimmt.", fr: "Sourires naturels et équilibrés, conçus numériquement pour votre visage.", it: "Sorrisi naturali ed equilibrati, progettati digitalmente sui suoi lineamenti." }, icon: "smile" },
+  { service: "estetik-dis-hekimligi", image: "may-21-1.jpg", titles: { tr: "Porselen Lamina", en: "Porcelain Veneers", de: "Porzellan-Veneers", fr: "Facettes en porcelaine", it: "Faccette in porcellana" }, short: { tr: "İnce porselen kaplamalarla minimum aşındırma, maksimum estetik.", en: "Thin porcelain veneers — minimal prep, maximum aesthetics.", de: "Dünne Porzellan-Veneers — minimale Präparation, maximale Ästhetik.", fr: "Facettes fines en porcelaine — préparation minimale, esthétique maximale.", it: "Faccette sottili in porcellana — minima preparazione, massima resa estetica." }, icon: "veneer" },
+  { service: "estetik-dis-hekimligi", image: "oct-1-3.jpg", titles: { tr: "Zirkonyum Kaplama", en: "Zirconia Crowns", de: "Zirkonkronen", fr: "Couronnes en zircone", it: "Corone in zirconio" }, short: { tr: "Dayanıklı, ışık geçirgen ve doğal görünümlü kron çözümleri.", en: "Strong, light-transmitting, natural-looking crowns.", de: "Stabile, lichtdurchlässige, natürlich wirkende Kronen.", fr: "Couronnes solides, translucides et à l'aspect naturel.", it: "Corone resistenti, traslucide e dall'aspetto naturale." }, icon: "shield" },
+  { service: "implantoloji-implant-tedavisi", image: "jun-22-1.jpg", titles: { tr: "Dental İmplant", en: "Dental Implant", de: "Zahnimplantat", fr: "Implant dentaire", it: "Impianto dentale" }, short: { tr: "Eksik dişleriniz için kalıcı, sağlam ve doğal köke en yakın çözüm.", en: "A lasting solution closest to a natural tooth root.", de: "Dauerhafte Lösung – so nah wie möglich an der natürlichen Wurzel.", fr: "Une solution durable, la plus proche de la racine naturelle de la dent.", it: "Una soluzione duratura, la più vicina alla radice naturale del dente." }, icon: "implant" },
+  { service: "estetik-dis-hekimligi", image: "feb-18-1.jpg", titles: { tr: "Hollywood Smile", en: "Hollywood Smile", de: "Hollywood Smile", fr: "Hollywood Smile", it: "Hollywood Smile" }, short: { tr: "Beyaz, simetrik ve ışıltılı bir gülüş için bütünsel dönüşüm.", en: "A full smile transformation — white, symmetrical, radiant.", de: "Komplette Smile-Transformation — weiß, symmetrisch, strahlend.", fr: "Une transformation complète du sourire — blanc, symétrique, éclatant.", it: "Una trasformazione completa del sorriso — bianco, simmetrico, luminoso." }, icon: "sparkle" },
+  { service: "dis-beyazlatma", image: "sep-3-2.jpg", titles: { tr: "Diş Beyazlatma", en: "Teeth Whitening", de: "Zahnaufhellung", fr: "Blanchiment dentaire", it: "Sbiancamento dentale" }, short: { tr: "Klinik tipi profesyonel beyazlatmayla tonlarca daha parlak bir gülümseme.", en: "Professional whitening for a brighter smile.", de: "Professionelle Aufhellung für ein helleres Lächeln.", fr: "Blanchiment professionnel pour un sourire plus éclatant.", it: "Sbiancamento professionale in clinica per un sorriso più luminoso." }, icon: "sparkle" },
+  { service: "implantoloji-implant-tedavisi", image: "dec-27-1.jpg", titles: { tr: "All-on-4 / All-on-6", en: "All-on-4 / All-on-6", de: "All-on-4 / All-on-6", fr: "All-on-4 / All-on-6", it: "All-on-4 / All-on-6" }, short: { tr: "Tek seansta sabit dişler: tam dişsizliğe kalıcı çözüm.", en: "Fixed teeth in one session: lasting solution for full edentulism.", de: "Feste Zähne in einer Sitzung: dauerhafte Lösung bei Zahnlosigkeit.", fr: "Dents fixes en une seule séance : solution durable pour l'édentation complète.", it: "Denti fissi in un'unica seduta: soluzione duratura per l'edentulismo totale." }, icon: "allon" },
+  { service: "seffaf-plaklar-invisalign", titles: { tr: "Şeffaf Plak Tedavisi", en: "Clear Aligners", de: "Transparente Schienen", fr: "Gouttières transparentes", it: "Allineatori trasparenti" }, short: { tr: "Görünmez plaklarla fark edilmeden düzelen diş dizilimi.", en: "Discreet alignment with clear aligners.", de: "Unauffällige Korrektur mit transparenten Schienen.", fr: "Alignement discret avec des gouttières transparentes.", it: "Allineamento discreto con mascherine trasparenti." }, icon: "align" },
 ];
 
 /**
@@ -374,52 +374,58 @@ export const packages = [
   {
     key: "smile",
     featured: false,
-    titles: { tr: "Gülüş Tasarımı", en: "Smile Design", de: "Smile Design", fr: "Design du sourire" },
+    titles: { tr: "Gülüş Tasarımı", en: "Smile Design", de: "Smile Design", fr: "Design du sourire", it: "Smile Design" },
     leads: {
       tr: "Porselen lamina veya zirkonyum ile estetik dönüşüm.",
       en: "Aesthetic transformation with porcelain veneers or zirconia.",
       de: "Ästhetische Transformation mit Veneers oder Zirkon.",
       fr: "Transformation esthétique avec facettes en porcelaine ou zircone.",
+      it: "Trasformazione estetica con faccette in porcellana o zirconio.",
     },
     items: {
       tr: ["Dijital gülüş tasarımı & önizleme", "Üst & alt görünen dişlerde kaplama", "5 gece 5★ konaklama", "VIP transferler & tercüman"],
       en: ["Digital smile design & preview", "Veneers on visible upper & lower teeth", "5 nights 5★ hotel", "VIP transfers & interpreter"],
       de: ["Digitales Smile Design & Vorschau", "Veneers an sichtbaren Ober- & Unterkieferzähnen", "5 Nächte 5★ Hotel", "VIP-Transfer & Dolmetscher"],
       fr: ["Design numérique du sourire & aperçu", "Facettes sur les dents visibles sup. & inf.", "5 nuits hôtel 5★", "Transferts VIP & interprète"],
+      it: ["Smile design digitale & anteprima", "Faccette sui denti visibili superiori & inferiori", "5 notti in hotel 5★", "Transfer VIP & interprete"],
     },
   },
   {
     key: "hollywood",
     featured: true,
-    titles: { tr: "Hollywood Smile", en: "Hollywood Smile", de: "Hollywood Smile", fr: "Hollywood Smile" },
+    titles: { tr: "Hollywood Smile", en: "Hollywood Smile", de: "Hollywood Smile", fr: "Hollywood Smile", it: "Hollywood Smile" },
     leads: {
       tr: "Tam gülüş dönüşümü — beyaz, simetrik, ışıltılı.",
       en: "Full smile transformation — white, symmetrical, radiant.",
       de: "Komplette Smile-Transformation — weiß, symmetrisch, strahlend.",
       fr: "Transformation complète du sourire — blanc, symétrique, éclatant.",
+      it: "Trasformazione completa del sorriso — bianco, simmetrico, luminoso.",
     },
     items: {
       tr: ["28–32 dişte premium porselen", "Dijital tasarım + deneme provası", "7 gece 5★ konaklama + transferler", "Tercüman + garanti belgesi"],
       en: ["Premium porcelain on 28–32 teeth", "Digital design + try-in", "7 nights 5★ hotel + transfers", "Interpreter + warranty certificate"],
       de: ["Premium-Porzellan an 28–32 Zähnen", "Digitales Design + Anprobe", "7 Nächte 5★ Hotel + Transfer", "Dolmetscher + Garantieurkunde"],
       fr: ["Porcelaine premium sur 28 à 32 dents", "Design numérique + essayage", "7 nuits hôtel 5★ + transferts", "Interprète + certificat de garantie"],
+      it: ["Porcellana premium su 28–32 denti", "Design digitale + prova", "7 notti in hotel 5★ + transfer", "Interprete + certificato di garanzia"],
     },
   },
   {
     key: "implant",
     featured: false,
-    titles: { tr: "İmplant & All-on-4", en: "Implant & All-on-4", de: "Implantat & All-on-4", fr: "Implant & All-on-4" },
+    titles: { tr: "İmplant & All-on-4", en: "Implant & All-on-4", de: "Implantat & All-on-4", fr: "Implant & All-on-4", it: "Impianto & All-on-4" },
     leads: {
       tr: "Eksik dişler için kalıcı, sabit çözümler.",
       en: "Lasting fixed solutions for missing teeth.",
       de: "Dauerhafte festsitzende Lösungen bei fehlenden Zähnen.",
       fr: "Solutions fixes et durables pour les dents manquantes.",
+      it: "Soluzioni fisse e durature per i denti mancanti.",
     },
     items: {
       tr: ["Premium implant + sabit protez", "3D planlama & cerrahi", "Konaklama & VIP transferler", "İki aşamalı bakım & garanti"],
       en: ["Premium implant + fixed prosthesis", "3D planning & surgery", "Hotel & VIP transfers", "Two-stage care & warranty"],
       de: ["Premium-Implantat + festsitzender Zahnersatz", "3D-Planung & Chirurgie", "Hotel & VIP-Transfer", "Zweistufige Nachsorge & Garantie"],
       fr: ["Implant premium + prothèse fixe", "Planification 3D & chirurgie", "Hôtel & transferts VIP", "Suivi en deux étapes & garantie"],
+      it: ["Impianto premium + protesi fissa", "Pianificazione 3D & chirurgia", "Hotel & transfer VIP", "Assistenza in due fasi & garanzia"],
     },
   },
 ];

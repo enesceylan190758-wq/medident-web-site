@@ -123,5 +123,16 @@ export const videos = [
     uploadDate: "2026-12-24T10:00:00+03:00",
     transcript: "Bonjour, je vis en Allemagne. J'ai trouvé cette clinique sur Internet et j'ai pris rendez-vous. Le médecin m'a donné beaucoup d'idées pour soigner au mieux mes dents. J'ai fait remettre toutes mes dents en ordre et je suis très heureuse. Je peux de nouveau sourire naturellement.",
   },
+  {
+    id: "paziente-it",
+    sayfa: "it:yorumlar/",
+    title: "Una paziente racconta la sua esperienza",
+    description: "Una paziente di MediDent Istanbul, che vive in Germania, racconta il suo trattamento dentale e il risultato.",
+    src: K + "a6a57cdc-530f-4d84-87e2-a5a02202c251.mp4",
+    poster: K + "7487fde4-b1c3-4753-a6e5-dba89b6edb35.jpg",
+    seconds: 21,
+    uploadDate: "2026-12-29T10:00:00+03:00",
+    transcript: "Buongiorno, vivo in Germania. Ho trovato questa clinica su internet e ho preso un appuntamento. Il medico mi ha dato tante idee su come sistemare al meglio i miei denti. Ho fatto sistemare tutti i miei denti e sono molto felice. Ora posso di nuovo sorridere in modo naturale.",
+  },
 ];
 export const videosFor = (lang, path) => videos.filter((v) => v.sayfa === `${lang}:${path}`);

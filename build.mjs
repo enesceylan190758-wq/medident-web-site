@@ -286,9 +286,20 @@ function build() {
     if (lang === "fr") emit(lang, "implant-dentaire-turquie-offre/", implantAdPageFr(lang));
   }
 
-  // Kısmi dil IT — yalnız iki sayfa: reklam landing (noindex) + indexlenen fiyat sayfası.
+  // Kısmi dil IT — tam bir dil mimarisine geçmek yerine (content.mjs/doktorlar/blog'un
+  // tamamını İtalyancaya çevirmek bu PR'ın kapsamını aşardı — bkz. PR açıklaması), mevcut
+  // "partialLangs" standalone sayfa modeli genişletildi. Anasayfa (/it/) kendi içinde
+  // kapanan intlImplantPage şablonuyla üretilir (hizmetler/hakkimizda/galeri gibi henüz
+  // var olmayan genel sayfalara link vermez — bkz. intlDentistPage, aynı zamanda eskiden
+  // flag edilen "dentista istanbul" boşluğunu da kapatır) + /it/yorumlar/ (gerçek hasta
+  // videosuyla) + ana tedavi/fiyat sayfaları.
+  emit("it", "", intlImplantPage("it", "intlDentistPage"));
+  emit("it", "yorumlar/", reviewsPage("it"));
   emit("it", i18n.it.intlAdPage.slug, intlImplantPage("it", "intlAdPage"));
   emit("it", i18n.it.intlSeoPage.slug, intlImplantPage("it", "intlSeoPage"));
+  emit("it", i18n.it.intlAllOn4Page.slug, intlImplantPage("it", "intlAllOn4Page"));
+  emit("it", i18n.it.intlVeneersPage.slug, intlImplantPage("it", "intlVeneersPage"));
+  emit("it", i18n.it.intlHollywoodPage.slug, intlImplantPage("it", "intlHollywoodPage"));
 
   writeSitemap();
   writeRobots();
