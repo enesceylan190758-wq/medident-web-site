@@ -817,6 +817,7 @@ export const i18n = {
         { q: "Are hotel and airport transfer included in the price?", a: "Yes, for larger treatments (8+ teeth, implants, full-mouth packages) — free of charge. For smaller treatments (1–3 units) patients cover their own accommodation and transfer." },
         { q: "Is there a warranty?", a: "Implant treatments are delivered with a written warranty: lifetime coverage on the implant fixture itself. Prosthetic (crown) terms are confirmed in writing before you book — we do not publish a blanket crown duration here." },
         { q: "Is dental treatment in Turkey safe?", a: "It depends entirely on the clinic. Check for a Ministry of Health Health Tourism Authorization Certificate, real doctor credentials, and a written warranty before booking — we provide all three." },
+        { q: "What should I check before choosing a dental implant clinic in Istanbul?", a: "Ask who will actually place your implant — at MediDent Istanbul that's Dt. Metin Demir, our implantology specialist, not just a patient coordinator. Get the implant brand in writing (we use Straumann, Osstem, Neodent and ImplantSwiss) so parts are easy to source back home. Confirm the clinic holds a Ministry of Health Health Tourism Authorization Certificate. Expect two visits a few months apart for healing — be cautious of offers to finish everything in under a week. And get your price and warranty terms in writing before booking flights." },
       ],
           compareRows: [
             {
@@ -1046,6 +1047,7 @@ export const i18n = {
       faqTitle: "All-on-4 Turkey — questions people ask",
       faqs: [
         { q: "How much does All-on-4 cost in Turkey?", a: "At MediDent Istanbul, from €3,450 per jaw. Full-mouth treatment of both jaws with 10–12 implants starts from €6,900. Your exact quote follows a free assessment of your photos or X-ray." },
+        { q: "How much does All-on-4 cost in Istanbul?", a: "At MediDent Istanbul, All-on-4 starts from €3,450 per jaw, with full-mouth treatment of both jaws (10–12 implants) from €6,900 — real prices from our own list, not a broker estimate. The quote is confirmed in writing after a free review of your photos or X-ray and, before treatment, a 3D CT scan." },
         { q: "Am I a candidate for All-on-4?", a: "That depends on your bone volume, bite and overall oral health, confirmed by a CT scan — not every case qualifies for same-day fixed teeth. Send photos or imaging for an initial view." },
         { q: "Can I really get fixed teeth in one day?", a: "In suitable cases, yes — a fixed temporary bridge can be fitted the same day as implant placement. This depends on bone quality and stability confirmed at your exam, not on marketing promises." },
         { q: "How long does the whole process take?", a: "Typical travel is two visits: about 3 nights for implant placement (and a temporary bridge when suitable), then about 6 nights later for the final bridge after healing." },
